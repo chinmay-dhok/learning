@@ -1,371 +1,384 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cybersecurity Learning Roadmap with Antigravity — Interactive Academy Hub</title>
+  <title>Cybersecurity Engineering &amp; GRC — Learning Path | Cybersecurity Skills</title>
   <link rel="stylesheet" href="./assets/styles.css" />
 </head>
 <body>
 
-<div id="sidebar-backdrop" class="sidebar-backdrop" onclick="toggleMobileSidebar()"></div>
-
-<div class="app-shell">
+<div class="app-shell hub-layout">
   <aside id="sidebar" class="sidebar"></aside>
 
   <div class="main-area">
-    <header id="topbar" class="topbar"></header>
+    <!-- GOOGLE SKILLS LEARNING PATH HERO BAND -->
+    <section class="lp-hero-band">
+      <div class="lp-hero-inner">
+        <div>
+          <div class="lp-breadcrumb">
+            <span>Learning Paths</span>
+            <span class="material-symbols-outlined" style="font-size:16px">chevron_right</span>
+            <span>Security Engineering</span>
+            <span class="material-symbols-outlined" style="font-size:16px">chevron_right</span>
+            <span style="color:var(--text);font-weight:500;">Cybersecurity Engineering &amp; GRC</span>
+          </div>
 
-    <main class="content-wrap">
-      <!-- HERO BANNER -->
-      <section class="module-hero">
-        <div class="module-kicker">🛡️ Structured Study &amp; Hands-On Lab Academy</div>
-        <h2>Cybersecurity Learning Roadmap <span class="gradient-text">with Antigravity</span></h2>
-        <p>
-          A complete, zero-jargon 12-week interactive curriculum taking you from foundational software engineering skills
-          (<strong>Git &amp; GitHub</strong>, <strong>Coding &amp; Testing</strong>, <strong>Cloud Basics</strong>) into four core cybersecurity disciplines:
-          <strong>App Sec</strong>, <strong>Code Sec</strong>, <strong>GRC &amp; Compliance</strong>, and <strong>Cloud Sec</strong>—culminating in a job-ready local portfolio repository.
-        </p>
-        <div class="meta-pills">
-          <span class="meta-pill">📅 12 Weeks · ~80 Total Study Hours</span>
-          <span class="meta-pill">⏱ Routine: 5–7 Hours / Week</span>
-          <span class="meta-pill">🧪 100% Safe Local Sandbox Labs</span>
-          <span class="meta-pill">🎥 Curated Videos + GitHub Labs + Official Docs</span>
+          <div class="lp-type-row">
+            <span class="material-symbols-outlined" style="font-size:18px">route</span>
+            <span>Learning Path</span>
+            <span style="color:var(--border)">•</span>
+            <span style="color:var(--text-secondary);text-transform:none;letter-spacing:0;font-weight:500;">Beginner to Intermediate</span>
+          </div>
+
+          <h1 class="lp-title">Cybersecurity Engineering &amp; GRC</h1>
+          <p class="lp-desc">
+            Build practical cybersecurity engineering skills from scratch. Progress from core software engineering prerequisites
+            (Git, Python API testing, and Cloud IAM/VPC) into Application Security, Secure SDLC automation, GRC compliance, and Terraform cloud hardening.
+          </p>
+
+          <div class="lp-meta-strip">
+            <span class="lp-meta-item">
+              <span class="material-symbols-outlined" style="font-size:18px;color:var(--text-secondary)">schedule</span>
+              <span>80 hours · 12 weeks</span>
+            </span>
+            <span class="lp-meta-item">
+              <span class="material-symbols-outlined" style="font-size:18px;color:var(--text-secondary)">science</span>
+              <span>8 hands-on labs + capstone</span>
+            </span>
+            <span class="lp-meta-item">
+              <span class="material-symbols-outlined" style="font-size:18px;color:var(--text-secondary)">smart_display</span>
+              <span>26 curated video lessons</span>
+            </span>
+            <span class="lp-meta-item">
+              <span class="material-symbols-outlined" style="font-size:18px;color:var(--g-green)">verified</span>
+              <span>Free · 100% local sandbox</span>
+            </span>
+          </div>
+
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a id="lp-primary-cta" class="action-btn primary" href="./phase-0a-git-github.html" style="height:42px;padding:0 22px;border-radius:21px;font-size:14px;">
+              Start learning path <span class="material-symbols-outlined" style="font-size:18px">arrow_forward</span>
+            </a>
+            <a class="action-btn" href="#path-tools" onclick="switchHubTab('pace', document.getElementById('tab-btn-pace'))" style="height:42px;padding:0 18px;border-radius:21px;font-size:14px;">
+              <span class="material-symbols-outlined" style="font-size:18px">tune</span> Customize study schedule
+            </a>
+          </div>
         </div>
 
-        <div class="grid-4" style="margin-top:20px;">
-          <div class="card" style="padding:14px 16px;">
-            <span style="font-size:11.5px;color:var(--muted);font-weight:600;">OVERALL COMPLETION</span>
-            <div id="hub-progress-pct" class="outfit" style="font-size:26px;font-weight:800;color:var(--brand);margin-top:2px;">0%</div>
+        <!-- RIGHT SUMMARY CARD (GOOGLE 4-COLOR STRIPE) -->
+        <div class="lp-summary-card">
+          <div class="lp-google-stripe"><span></span><span></span><span></span><span></span></div>
+          <div style="padding:22px 24px;">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+              <span style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-secondary);">Your progress</span>
+              <span id="hub-progress-pct" class="outfit" style="font-size:22px;font-weight:700;color:var(--g-blue);">0%</span>
+            </div>
+            <div class="progress-track" style="height:6px;margin-bottom:14px;">
+              <div id="hub-progress-bar" class="progress-fill"></div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--border-subtle);">
+              <div>
+                <div style="font-size:11.5px;color:var(--muted);">Completed</div>
+                <div id="hub-modules-done" style="font-size:14px;font-weight:600;color:var(--text);">0 of 9 activities</div>
+              </div>
+              <div>
+                <div style="font-size:11.5px;color:var(--muted);">Time logged</div>
+                <div id="hub-hours-done" style="font-size:14px;font-weight:600;color:var(--text);">0.0 / 80 hrs</div>
+              </div>
+            </div>
+
+            <div style="font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:8px;">Skills you will build</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <span class="badge badge-cyan" style="text-transform:none;">Git &amp; CI Gates</span>
+              <span class="badge badge-cyan" style="text-transform:none;">Pytest Security</span>
+              <span class="badge badge-cyan" style="text-transform:none;">Cloud IAM &amp; VPC</span>
+              <span class="badge badge-emerald" style="text-transform:none;">OWASP AppSec</span>
+              <span class="badge badge-emerald" style="text-transform:none;">SAST &amp; SCA</span>
+              <span class="badge badge-amber" style="text-transform:none;">NIST CSF &amp; SOC 2</span>
+              <span class="badge badge-rose" style="text-transform:none;">Terraform Checkov</span>
+            </div>
           </div>
-          <div class="card" style="padding:14px 16px;">
-            <span style="font-size:11.5px;color:var(--muted);font-weight:600;">MODULES MASTERED</span>
-            <div id="hub-modules-done" class="outfit" style="font-size:26px;font-weight:800;color:var(--emerald);margin-top:2px;">0 / 9</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN LEARNING PATH BODY -->
+    <main class="content-wrap" style="max-width:1120px;">
+
+      <!-- SEQUENTIAL LEARNING PATH ACTIVITIES (SIGNATURE GOOGLE SKILLS TIMELINE) -->
+      <section class="section-block">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
+          <div>
+            <h2 style="font-size:22px;font-weight:600;">Learning path activities</h2>
+            <p style="font-size:14px;color:var(--text-secondary);margin-top:2px;">Complete Phase 0 prerequisites in order before advancing into the four specialized security tracks.</p>
           </div>
-          <div class="card" style="padding:14px 16px;">
-            <span style="font-size:11.5px;color:var(--muted);font-weight:600;">STUDY HOURS LOGGED</span>
-            <div id="hub-hours-done" class="outfit" style="font-size:26px;font-weight:800;color:var(--amber);margin-top:2px;">0.0 hrs</div>
-          </div>
-          <div class="card" style="padding:14px 16px;">
-            <span style="font-size:11.5px;color:var(--muted);font-weight:600;">PORTFOLIO CAPSTONE</span>
-            <div class="outfit" style="font-size:17px;font-weight:700;color:var(--purple);margin-top:7px;">Secure Notes SaaS</div>
-          </div>
+          <span style="font-size:13px;color:var(--text-secondary);">8 core modules + 1 portfolio capstone</span>
+        </div>
+
+        <div class="lp-timeline">
+          <a class="lp-step-card" href="./phase-0a-git-github.html" data-step-card="phase-0a">
+            <div class="lp-step-num">1</div>
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+                <span class="badge badge-cyan">Course + Lab</span>
+                <span style="font-size:12.5px;color:var(--text-secondary);font-weight:500;">Phase 0A · Week 1 · 6 hours</span>
+              </div>
+              <h3 style="font-size:16.5px;font-weight:600;margin-bottom:4px;">Git &amp; GitHub Basics for Security</h3>
+              <p style="font-size:13.8px;color:var(--text-secondary);">Master commits, pull request diffs, branch protection rules, preventing secret leaks with <code>.gitignore</code>, and GitHub Actions CI triggers.</p>
+            </div>
+            <span class="action-btn lp-step-cta">Start</span>
+          </a>
+
+          <a class="lp-step-card" href="./phase-0b-coding-testing.html" data-step-card="phase-0b">
+            <div class="lp-step-num">2</div>
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+                <span class="badge badge-cyan">Course + Lab</span>
+                <span style="font-size:12.5px;color:var(--text-secondary);font-weight:500;">Phase 0B · Week 2 · 6.5 hours</span>
+              </div>
+              <h3 style="font-size:16.5px;font-weight:600;margin-bottom:4px;">Coding, HTTP &amp; Negative Security Testing</h3>
+              <p style="font-size:13.8px;color:var(--text-secondary);">Build a 50-line Python FastAPI service, trace untrusted HTTP inputs end-to-end, and write unit and hostile-input <code>pytest</code> suites.</p>
+            </div>
+            <span class="action-btn lp-step-cta">Start</span>
+          </a>
+
+          <a class="lp-step-card" href="./phase-0c-cloud-basics.html" data-step-card="phase-0c">
+            <div class="lp-step-num">3</div>
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+                <span class="badge badge-cyan">Course + Readiness Gate</span>
+                <span style="font-size:12.5px;color:var(--text-secondary);font-weight:500;">Phase 0C · Week 3 · 6.5 hours</span>
+              </div>
+              <h3 style="font-size:16.5px;font-weight:600;margin-bottom:4px;">Cloud Computing Primitives (IAM, VPC &amp; Shared Responsibility)</h3>
+              <p style="font-size:13.8px;color:var(--text-secondary);">Audit offline IAM JSON policies for wildcards, inspect public vs. private VPC subnets and CIDR rules, and pass the Phase 0 Readiness Gate.</p>
+            </div>
+            <span class="action-btn lp-step-cta">Start</span>
+          </a>
+
+          <a class="lp-step-card" href="./track-1-appsec.html" data-step-card="track-1">
+            <div class="lp-step-num">4</div>
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+                <span class="badge badge-rose">Security Track 1</span>
+                <span style="font-size:12.5px;color:var(--text-secondary);font-weight:500;">Weeks 4–5 · 13 hours</span>
+              </div>
+              <h3 style="font-size:16.5px;font-weight:600;margin-bottom:4px;">Application Security (OWASP Top 10, Auth &amp; STRIDE)</h3>
+              <p style="font-size:13.8px;color:var(--text-secondary);">Reproduce IDOR, SQL injection, XSS, and SSRF against a local demo app, perform STRIDE threat modeling, and lock fixes with regression tests.</p>
+            </div>
+            <span class="action-btn lp-step-cta">Start</span>
+          </a>
+
+          <a class="lp-step-card" href="./track-2-codesec.html" data-step-card="track-2">
+            <div class="lp-step-num">5</div>
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+                <span class="badge badge-emerald">Security Track 2</span>
+                <span style="font-size:12.5px;color:var(--text-secondary);font-weight:500;">Weeks 6–7 · 13 hours</span>
+              </div>
+              <h3 style="font-size:16.5px;font-weight:600;margin-bottom:4px;">Code Security &amp; Secure SDLC Automation</h3>
+              <p style="font-size:13.8px;color:var(--text-secondary);">Integrate Gitleaks, Bandit/Semgrep SAST, and <code>pip-audit</code> SCA into GitHub Actions, and triage true vs. false positives by reachability.</p>
+            </div>
+            <span class="action-btn lp-step-cta">Start</span>
+          </a>
+
+          <a class="lp-step-card" href="./track-3-grc-compliance.html" data-step-card="track-3">
+            <div class="lp-step-num">6</div>
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+                <span class="badge badge-amber">Security Track 3</span>
+                <span style="font-size:12.5px;color:var(--text-secondary);font-weight:500;">Weeks 8–9 · 12 hours</span>
+              </div>
+              <h3 style="font-size:16.5px;font-weight:600;margin-bottom:4px;">GRC, Risk Management &amp; Compliance Automation</h3>
+              <p style="font-size:13.8px;color:var(--text-secondary);">Score SaaS risks (<code>Likelihood × Impact</code>), map controls across NIST CSF 2.0, SOC 2, and ISO 27001, and script automated Python evidence checks.</p>
+            </div>
+            <span class="action-btn lp-step-cta">Start</span>
+          </a>
+
+          <a class="lp-step-card" href="./track-4-cloudsec.html" data-step-card="track-4">
+            <div class="lp-step-num">7</div>
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+                <span class="badge badge-cyan">Security Track 4</span>
+                <span style="font-size:12.5px;color:var(--text-secondary);font-weight:500;">Weeks 10–11 · 13 hours</span>
+              </div>
+              <h3 style="font-size:16.5px;font-weight:600;margin-bottom:4px;">Cloud Security, Terraform IaC Scanning &amp; SecOps</h3>
+              <p style="font-size:13.8px;color:var(--text-secondary);">Prevent IAM privilege escalation, audit misconfigured Terraform offline with Checkov, enforce KMS encryption, and centralize Cloud Audit Logs.</p>
+            </div>
+            <span class="action-btn lp-step-cta">Start</span>
+          </a>
+
+          <a class="lp-step-card" href="./week-12-capstone.html" data-step-card="capstone">
+            <div class="lp-step-num">8</div>
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+                <span class="badge badge-emerald">Portfolio Capstone</span>
+                <span style="font-size:12.5px;color:var(--text-secondary);font-weight:500;">Week 12 · 10 hours</span>
+              </div>
+              <h3 style="font-size:16.5px;font-weight:600;margin-bottom:4px;">Capstone Project: "Secure Notes SaaS" &amp; Mock Interview</h3>
+              <p style="font-size:13.8px;color:var(--text-secondary);">Assemble all four security tracks into one portfolio repository and practice technical interview scenarios with structured model answers.</p>
+            </div>
+            <span class="action-btn lp-step-cta">Start</span>
+          </a>
         </div>
       </section>
 
-      <!-- SECTION 1: INTERACTIVE ARCHITECTURE & DEPENDENCY MAP -->
-      <section class="section-block">
-        <div class="section-title">🗺️ 1. Architecture &amp; Skill Dependency Explorer</div>
-        <p class="section-sub">Click any Phase 0 foundation or Security Track below to see <strong>why it matters</strong>, what depends on it, and jump straight to its interactive page.</p>
+      <!-- TABBED TOOLS SECTION: SCHEDULE, DEPENDENCIES, LAB SETUP & ORIENTATION -->
+      <section class="section-block" id="path-tools">
+        <h2 style="font-size:22px;font-weight:600;margin-bottom:14px;">Planning, setup &amp; orientation</h2>
 
         <div class="playground-box">
-          <div class="grid-3" style="align-items:stretch;">
-            <!-- Column 1: Lab Environment -->
-            <div class="card" style="border-color:rgba(56,189,248,0.35);">
-              <span class="badge badge-cyan">Lab Environment</span>
-              <h3 style="margin-top:8px;">🤖 Antigravity Workspace</h3>
-              <ul>
-                <li><strong>Dedicated Scratch Folder</strong> for safe experiments</li>
-                <li><strong>Terminal Sandbox ON</strong> before running scanners</li>
-                <li><code>/plan</code> step-by-step architecture guides</li>
-                <li><code>/grill-me</code> Socratic quizzes &amp; mock audits</li>
-                <li><strong>Local Apps &amp; Pytest</strong> regression suites</li>
-                <li><strong>Git Diff &amp; IaC</strong> code review instincts</li>
-              </ul>
-            </div>
-
-            <!-- Column 2: Phase 0 Prerequisites -->
-            <div style="display:flex;flex-direction:column;gap:10px;">
-              <div style="font-family:'Outfit',sans-serif;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--brand);padding-left:4px;">Phase 0 · Prerequisites (Weeks 1–3)</div>
-              <button class="tab-btn active" style="text-align:left;padding:13px 15px;" onclick="inspectArchNode('0a', this)">
-                <div style="display:flex;justify-content:space-between;"><strong>0A. Git &amp; GitHub Basics</strong><span class="mono" style="font-size:11px;">Wk 1 · 6h</span></div>
-                <span style="font-size:12px;color:var(--muted);">Commits · PRs · Actions · .gitignore</span>
-              </button>
-              <button class="tab-btn" style="text-align:left;padding:13px 15px;" onclick="inspectArchNode('0b', this)">
-                <div style="display:flex;justify-content:space-between;"><strong>0B. Coding &amp; Testing</strong><span class="mono" style="font-size:11px;">Wk 2 · 6.5h</span></div>
-                <span style="font-size:12px;color:var(--muted);">Python/FastAPI · HTTP · Negative Tests</span>
-              </button>
-              <button class="tab-btn" style="text-align:left;padding:13px 15px;" onclick="inspectArchNode('0c', this)">
-                <div style="display:flex;justify-content:space-between;"><strong>0C. Cloud Basics</strong><span class="mono" style="font-size:11px;">Wk 3 · 6.5h</span></div>
-                <span style="font-size:12px;color:var(--muted);">IAM · VPC · Storage · Shared Resp.</span>
-              </button>
-            </div>
-
-            <!-- Column 3: Phases 1–4 Cybersecurity Tracks -->
-            <div style="display:flex;flex-direction:column;gap:10px;">
-              <div style="font-family:'Outfit',sans-serif;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--purple);padding-left:4px;">Phases 1–4 · Security Tracks (Weeks 4–12)</div>
-              <button class="tab-btn" style="text-align:left;padding:11px 14px;" onclick="inspectArchNode('t1', this)">
-                <div style="display:flex;justify-content:space-between;"><strong>1. App Sec</strong><span class="mono" style="font-size:11px;">Wks 4–5 · 13h</span></div>
-                <span style="font-size:12px;color:var(--muted);">OWASP Top 10 · Auth · STRIDE</span>
-              </button>
-              <button class="tab-btn" style="text-align:left;padding:11px 14px;" onclick="inspectArchNode('t2', this)">
-                <div style="display:flex;justify-content:space-between;"><strong>2. Code Sec (Secure SDLC)</strong><span class="mono" style="font-size:11px;">Wks 6–7 · 13h</span></div>
-                <span style="font-size:12px;color:var(--muted);">SAST · SCA · Secrets · CI Gates</span>
-              </button>
-              <button class="tab-btn" style="text-align:left;padding:11px 14px;" onclick="inspectArchNode('t3', this)">
-                <div style="display:flex;justify-content:space-between;"><strong>3. GRC &amp; Compliance</strong><span class="mono" style="font-size:11px;">Wks 8–9 · 12h</span></div>
-                <span style="font-size:12px;color:var(--muted);">Risk · NIST CSF 2.0 · SOC 2 / ISO</span>
-              </button>
-              <button class="tab-btn" style="text-align:left;padding:11px 14px;" onclick="inspectArchNode('t4', this)">
-                <div style="display:flex;justify-content:space-between;"><strong>4. Cloud Sec + Capstone</strong><span class="mono" style="font-size:11px;">Wks 10–12 · 23h</span></div>
-                <span style="font-size:12px;color:var(--muted);">Least Privilege IAM · Terraform · Logs</span>
-              </button>
-            </div>
+          <div class="tab-bar" id="hub-main-tabs">
+            <button id="tab-btn-pace" class="tab-btn active" onclick="switchHubTab('pace', this)" type="button">Study pace calculator</button>
+            <button class="tab-btn" onclick="switchHubTab('deps', this)" type="button">Skill dependency map</button>
+            <button class="tab-btn" onclick="switchHubTab('setup', this)" type="button">Lab workspace setup</button>
+            <button class="tab-btn" onclick="switchHubTab('videos', this)" type="button">Orientation videos &amp; bookmarks</button>
           </div>
 
-          <div id="arch-detail-panel" class="card" style="margin-top:16px;background:var(--card-solid);"></div>
-        </div>
-      </section>
-
-      <!-- SECTION 2: INTERACTIVE TIME & WEEKLY PACE PLANNER -->
-      <section class="section-block">
-        <div class="section-title">⏱️ 2. Interactive Study Time &amp; Weekly Cadence Planner</div>
-        <p class="section-sub">Consistency beats cramming! Adjust the slider below to match your real weekly schedule and see how each week splits across 3 focused sessions.</p>
-
-        <div class="time-budget-card">
-          <div class="time-budget-head">
-            <div>
-              <strong class="outfit" style="font-size:17px;">Your Weekly Commitment: <span id="pace-hrs-val" style="color:var(--brand)">6.5 hours / week</span></strong>
-              <p style="font-size:13px;color:var(--muted);">Total Curriculum Depth: <strong>80 guided hours</strong> (Videos + Readings + Sandbox Labs + Quizzes)</p>
-            </div>
-            <div class="badge badge-emerald" id="pace-weeks-badge" style="font-size:12.5px;padding:6px 12px;">Target Finish: ~12 Weeks</div>
-          </div>
-
-          <input
-            id="pace-slider"
-            type="range"
-            min="4"
-            max="14"
-            step="0.5"
-            value="6.5"
-            oninput="updatePaceCalc(this.value)"
-            style="width:100%;accent-color:var(--brand);margin:6px 0 16px;"
-          />
-
-          <div class="time-seg-bar">
-            <div class="time-seg" style="width:32%;background:linear-gradient(90deg,#2563eb,#38bdf8);">Session 1 · Learn &amp; Watch (32%)</div>
-            <div class="time-seg" style="width:43%;background:linear-gradient(90deg,#059669,#34d399);">Session 2 · Hands-On Lab (43%)</div>
-            <div class="time-seg" style="width:25%;background:linear-gradient(90deg,#7c3aed,#c084fc);">Session 3 · /grill-me Quiz (25%)</div>
-          </div>
-
-          <div class="time-grid">
-            <div class="time-slot">
-              <strong style="color:var(--brand)">📺 Session 1 (<span id="s1-hrs">2.0 hrs</span> · e.g. Tue/Wed)</strong>
-              <span>Watch the embedded YouTube crash courses, study the visual diagrams, and ask Antigravity in Socratic Mode to clarify new terms.</span>
-            </div>
-            <div class="time-slot">
-              <strong style="color:var(--emerald)">🧪 Session 2 (<span id="s2-hrs">2.8 hrs</span> · e.g. Sat)</strong>
-              <span>Hands-On Sandbox Lab! Build, break, scan, and patch local code, IAM JSON, or Terraform configs inside Antigravity.</span>
-            </div>
-            <div class="time-slot">
-              <strong style="color:var(--purple)">🎯 Session 3 (<span id="s3-hrs">1.7 hrs</span> · e.g. Sun)</strong>
-              <span>Run <code>/grill-me</code> in Antigravity to test your reasoning under mock-interview pressure, then tick off the Mastery Checklist.</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 3: SETTING UP ANTIGRAVITY AS YOUR SAFE LEARNING LAB -->
-      <section class="section-block">
-        <div class="section-title">⚙️ 3. Setting Up Antigravity as Your Safe Learning Lab</div>
-        <div class="grid-2">
-          <div class="card">
-            <h3>🛡️ Workspace &amp; Safety Configuration</h3>
-            <ul>
-              <li><strong>Create a Dedicated Lab Folder:</strong> Open a clean project folder in your IDE/Antigravity such as <code>~/cybersec-labs</code> (macOS/Linux) or <code>C:\Users\&lt;your-username&gt;\cybersec-labs</code> (Windows).</li>
-              <li><strong>Keep Terminal Sandbox ON:</strong> In Antigravity Settings, keep <strong>Terminal Sandbox</strong> enabled while testing intentionally vulnerable demo apps and security scanners.</li>
-              <li><strong>100% Local &amp; Authorized Only:</strong> Practice exploitation, SQLi, IDOR, and scanning strictly against local <code>127.0.0.1</code> apps or approved labs (OWASP Juice Shop / PortSwigger)—<strong>never</strong> against live third-party websites or external IPs.</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3>🧠 Active Learning Habits in Antigravity</h3>
-            <ul>
-              <li><strong>Plan First (<code>/plan</code>):</strong> Break every mini-lab into architecture steps before writing code so you understand where trust boundaries sit.</li>
-              <li><strong>Test Yourself (<code>/grill-me</code>):</strong> Ask Antigravity to quiz you on threat models, IAM policies, or failing pytest assertions instead of giving away answers immediately.</li>
-              <li><strong>Inspect Every Diff (<code>git diff</code>):</strong> Review <em>Files Changed</em> after patching every bug. Senior security engineers spend half their career reading diffs!</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="warn-box">
-          <strong>🚨 Golden Rule of Ethical Security Engineering:</strong> Never test payloads against company websites, public APIs, or servers you do not explicitly own or have written authorization to test. Everything in this 12-week roadmap runs <strong>100% locally and for $0 cloud cost</strong>!
-        </div>
-      </section>
-
-      <!-- SECTION 4: 12-WEEK MASTER CURRICULUM ROADMAP TABLE -->
-      <section class="section-block">
-        <div class="section-title">📋 4. Complete 12-Week Curriculum &amp; Module Directory</div>
-        <p class="section-sub">Click any module below to open its interactive study guide with embedded YouTube tutorials, GitHub repos, simulators, and labs.</p>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Stage</th>
-                <th>Interactive Module</th>
-                <th>Target Pace &amp; Time</th>
-                <th>Primary Portfolio Milestone / Output</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><span class="badge badge-cyan">Phase 0A</span></td>
-                <td><a href="./phase-0a-git-github.html"><strong>Git &amp; GitHub Basics</strong></a></td>
-                <td class="mono">Week 1 · 6.0 hrs</td>
-                <td>Local Git repo with branching, PR workflow, <code>.gitignore</code> secret-hygiene check, and sample <code>ci.yml</code>.</td>
-                <td><span class="badge badge-indigo" data-module-status="phase-0a">Start →</span></td>
-              </tr>
-              <tr>
-                <td><span class="badge badge-cyan">Phase 0B</span></td>
-                <td><a href="./phase-0b-coding-testing.html"><strong>Coding &amp; Testing Basics</strong></a></td>
-                <td class="mono">Week 2 · 6.5 hrs</td>
-                <td>50-line Python FastAPI user-lookup service with unit + negative security tests (<code>200/400/401/404</code>).</td>
-                <td><span class="badge badge-indigo" data-module-status="phase-0b">Pending</span></td>
-              </tr>
-              <tr>
-                <td><span class="badge badge-cyan">Phase 0C</span></td>
-                <td><a href="./phase-0c-cloud-basics.html"><strong>Cloud Basics (IAM &amp; VPC)</strong></a></td>
-                <td class="mono">Week 3 · 6.5 hrs</td>
-                <td>Shared Responsibility matrix + annotated IAM JSON policies &amp; public/private subnet architecture diagram.</td>
-                <td><span class="badge badge-indigo" data-module-status="phase-0c">Pending</span></td>
-              </tr>
-              <tr>
-                <td><span class="badge badge-rose">Track 1</span></td>
-                <td><a href="./track-1-appsec.html"><strong>Application Security (App Sec)</strong></a></td>
-                <td class="mono">Weeks 4–5 · 13.0 hrs</td>
-                <td>Local vulnerable web app exploited (IDOR + SQLi + XSS), patched, threat-modeled (STRIDE), and regression-tested.</td>
-                <td><span class="badge badge-indigo" data-module-status="track-1">Pending</span></td>
-              </tr>
-              <tr>
-                <td><span class="badge badge-emerald">Track 2</span></td>
-                <td><a href="./track-2-codesec.html"><strong>Code Sec (Secure SDLC)</strong></a></td>
-                <td class="mono">Weeks 6–7 · 13.0 hrs</td>
-                <td>Semgrep/Bandit SAST, <code>pip-audit</code> SCA, Gitleaks secret check, True/False Positive triage table &amp; CI gate.</td>
-                <td><span class="badge badge-indigo" data-module-status="track-2">Pending</span></td>
-              </tr>
-              <tr>
-                <td><span class="badge badge-amber">Track 3</span></td>
-                <td><a href="./track-3-grc-compliance.html"><strong>GRC &amp; Compliance</strong></a></td>
-                <td class="mono">Weeks 8–9 · 12.0 hrs</td>
-                <td>5-item SaaS Risk Register + NIST CSF 2.0 / SOC 2 / ISO 27001 control mapping + Python audit-evidence checker.</td>
-                <td><span class="badge badge-indigo" data-module-status="track-3">Pending</span></td>
-              </tr>
-              <tr>
-                <td><span class="badge badge-purple">Track 4</span></td>
-                <td><a href="./track-4-cloudsec.html"><strong>Cloud Security &amp; IaC</strong></a></td>
-                <td class="mono">Weeks 10–11 · 13.0 hrs</td>
-                <td>Deliberately misconfigured Terraform <code>main.tf</code> audited with Checkov, hardened to least privilege, + log alerts.</td>
-                <td><span class="badge badge-indigo" data-module-status="track-4">Pending</span></td>
-              </tr>
-              <tr>
-                <td><span class="badge badge-emerald">Capstone</span></td>
-                <td><a href="./week-12-capstone.html"><strong>"Secure Notes SaaS" Portfolio</strong></a></td>
-                <td class="mono">Week 12 · 10.0 hrs</td>
-                <td>End-to-end showcase repo uniting API auth, negative tests, CI security gates, hardened Terraform &amp; GRC docs.</td>
-                <td><span class="badge badge-indigo" data-module-status="capstone">Pending</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- SECTION 5: ORIENTATION VIDEOS -->
-      <section class="section-block">
-        <div class="section-title">🎥 5. Big-Picture Orientation Videos (Watch Before Week 1 · ~35 mins)</div>
-        <p class="section-sub">Click any video card below to play directly inside the page, or open in full HD on YouTube.</p>
-
-        <div class="video-grid">
-          <div class="video-card">
-            <div class="video-stage">
-              <div class="video-poster" onclick="playYouTube('v7BNtpw53AA', this)">
-                <img src="https://i.ytimg.com/vi/v7BNtpw53AA/hqdefault.jpg" alt="Cybersecurity Roadmap Programming with Mosh" loading="lazy" />
-                <div class="play-btn-overlay"><div class="play-circle">▶</div></div>
-                <span class="video-duration-pill">⏱ ~18 min</span>
+          <!-- TAB 1: STUDY PACE -->
+          <div id="hub-pane-pace">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
+              <div>
+                <strong style="font-size:16px;color:var(--text);">Weekly commitment: <span id="pace-hrs-val" style="color:var(--g-blue);">6.5 hours / week</span></strong>
+                <p style="font-size:13.5px;color:var(--text-secondary);">Adjust the slider to match your calendar availability across the 80-hour curriculum.</p>
               </div>
+              <span class="badge badge-emerald" id="pace-weeks-badge" style="font-size:12px;padding:5px 10px;">Estimated completion: 12 weeks</span>
             </div>
-            <div class="video-body">
-              <span class="video-channel">Programming with Mosh</span>
-              <h4>The Complete Cybersecurity Roadmap for Beginners</h4>
-              <p>Clear, hype-free overview of how networking, coding, cloud fundamentals, defensive engineering, and compliance fit together in modern security roles.</p>
-              <div class="video-actions">
-                <span class="badge badge-cyan">Big Picture</span>
-                <a class="yt-ext-link" href="https://www.youtube.com/watch?v=v7BNtpw53AA" target="_blank" rel="noopener">↗ Watch on YouTube</a>
+
+            <input
+              id="pace-slider"
+              type="range"
+              min="4"
+              max="14"
+              step="0.5"
+              value="6.5"
+              oninput="updatePaceCalc(this.value)"
+              style="width:100%;accent-color:var(--g-blue);margin:4px 0 18px;"
+            />
+
+            <div class="time-grid">
+              <div class="time-slot" style="border-top:3px solid #1a73e8;">
+                <strong>Session 1 · Concepts &amp; Videos (<span id="s1-hrs">2.1 hrs</span>)</strong>
+                <span>Watch the module video lessons, trace architecture diagrams, and clarify unfamiliar terms using the Glossary or Socratic prompts.</span>
+              </div>
+              <div class="time-slot" style="border-top:3px solid #1e8e3e;">
+                <strong>Session 2 · Hands-On Lab (<span id="s2-hrs">2.8 hrs</span>)</strong>
+                <span>Build, exploit, scan, and remediate code, IAM policies, or Terraform configs locally inside your sandboxed project directory.</span>
+              </div>
+              <div class="time-slot" style="border-top:3px solid #f9ab00;">
+                <strong>Session 3 · Recall &amp; Verification (<span id="s3-hrs">1.6 hrs</span>)</strong>
+                <span>Run a mock review with <code>/grill-me</code>, inspect every <code>git diff</code>, and verify all module checkpoints before advancing.</span>
               </div>
             </div>
           </div>
 
-          <div class="video-card">
-            <div class="video-stage">
-              <div class="video-poster" onclick="playYouTube('J73MELGF6u0', this)">
-                <img src="https://i.ytimg.com/vi/J73MELGF6u0/hqdefault.jpg" alt="What is DevSecOps IBM Technology" loading="lazy" />
-                <div class="play-btn-overlay"><div class="play-circle">▶</div></div>
-                <span class="video-duration-pill">⏱ ~9 min</span>
+          <!-- TAB 2: DEPENDENCY EXPLORER -->
+          <div id="hub-pane-deps" style="display:none;">
+            <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:14px;">Select any stage below to see how foundational skills directly enable advanced security tracks:</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;" id="dep-node-btns">
+              <button class="tab-btn active" onclick="inspectArchNode('0a', this)" type="button">0A · Git &amp; GitHub</button>
+              <button class="tab-btn" onclick="inspectArchNode('0b', this)" type="button">0B · Coding &amp; Testing</button>
+              <button class="tab-btn" onclick="inspectArchNode('0c', this)" type="button">0C · Cloud Basics</button>
+              <button class="tab-btn" onclick="inspectArchNode('t1', this)" type="button">Track 1 · AppSec</button>
+              <button class="tab-btn" onclick="inspectArchNode('t2', this)" type="button">Track 2 · CodeSec</button>
+              <button class="tab-btn" onclick="inspectArchNode('t3', this)" type="button">Track 3 · GRC</button>
+              <button class="tab-btn" onclick="inspectArchNode('t4', this)" type="button">Track 4 · CloudSec</button>
+            </div>
+            <div id="arch-detail-panel" class="card" style="background:var(--bg);"></div>
+          </div>
+
+          <!-- TAB 3: WORKSPACE SETUP -->
+          <div id="hub-pane-setup" style="display:none;">
+            <div class="grid-2" style="margin-bottom:18px;">
+              <div class="card" style="background:var(--bg);">
+                <h3>Workspace &amp; Safety Rules</h3>
+                <ul>
+                  <li><strong>Dedicated Lab Directory:</strong> Create an isolated folder such as <code>~/cybersec-labs</code> (macOS/Linux) or <code>C:\Users\&lt;your-username&gt;\cybersec-labs</code> (Windows).</li>
+                  <li><strong>Terminal Sandbox Enabled:</strong> Keep sandbox protections active when running intentionally vulnerable local demo apps and scanners.</li>
+                  <li><strong>Authorized Local Testing Only:</strong> Run exploits and scanners strictly against local <code>127.0.0.1</code> services or authorized training labs—never external websites.</li>
+                </ul>
+              </div>
+              <div class="card" style="background:var(--bg);">
+                <h3>Day-1 Readiness Checklist</h3>
+                <label class="check-row">
+                  <input type="checkbox" class="mastery-cb" data-check-id="hub_1" />
+                  <span class="check-text">Created a dedicated local <code>cybersec-labs</code> directory and verified Git + Python 3 are installed.</span>
+                </label>
+                <label class="check-row">
+                  <input type="checkbox" class="mastery-cb" data-check-id="hub_2" />
+                  <span class="check-text">Created a personal GitHub account with two-factor authentication (2FA) enabled.</span>
+                </label>
+                <label class="check-row">
+                  <input type="checkbox" class="mastery-cb" data-check-id="hub_3" />
+                  <span class="check-text">Scheduled three recurring weekly blocks (Concepts, Hands-on Lab, and Review).</span>
+                </label>
               </div>
             </div>
-            <div class="video-body">
-              <span class="video-channel">IBM Technology</span>
-              <h4>What is DevSecOps? (Shift-Left Security Explained)</h4>
-              <p>Understand why modern security teams embed automated checks directly into Git, code, CI pipelines, and cloud templates instead of auditing at the very end.</p>
-              <div class="video-actions">
-                <span class="badge badge-purple">DevSecOps Mindset</span>
-                <a class="yt-ext-link" href="https://www.youtube.com/watch?v=J73MELGF6u0" target="_blank" rel="noopener">↗ Watch on YouTube</a>
+          </div>
+
+          <!-- TAB 4: ORIENTATION VIDEOS & BOOKMARKS -->
+          <div id="hub-pane-videos" style="display:none;">
+            <div class="video-grid" style="margin-bottom:18px;">
+              <div class="video-card">
+                <div class="video-stage">
+                  <div class="video-poster" onclick="playYouTube('v7BNtpw53AA', this)">
+                    <img src="https://i.ytimg.com/vi/v7BNtpw53AA/hqdefault.jpg" alt="Complete Cybersecurity Roadmap" loading="lazy" />
+                    <div class="play-btn-overlay"><div class="play-circle">▶</div></div>
+                    <span class="video-duration-pill">18:12</span>
+                  </div>
+                </div>
+                <div class="video-body">
+                  <span class="video-channel">Programming with Mosh</span>
+                  <h4>The Complete Cybersecurity Roadmap</h4>
+                  <p>Clear overview of how networking, coding, cloud fundamentals, engineering defense, and compliance fit together.</p>
+                  <div class="video-actions">
+                    <span class="badge badge-cyan">Orientation</span>
+                    <a class="yt-ext-link" href="https://www.youtube.com/watch?v=v7BNtpw53AA" target="_blank" rel="noopener">Watch on YouTube <span class="material-symbols-outlined" style="font-size:15px">open_in_new</span></a>
+                  </div>
+                </div>
               </div>
+
+              <div class="video-card">
+                <div class="video-stage">
+                  <div class="video-poster" onclick="playYouTube('J73MELGF6u0', this)">
+                    <img src="https://i.ytimg.com/vi/J73MELGF6u0/hqdefault.jpg" alt="What is DevSecOps IBM Technology" loading="lazy" />
+                    <div class="play-btn-overlay"><div class="play-circle">▶</div></div>
+                    <span class="video-duration-pill">08:54</span>
+                  </div>
+                </div>
+                <div class="video-body">
+                  <span class="video-channel">IBM Technology</span>
+                  <h4>What is DevSecOps? (Shift-Left Security)</h4>
+                  <p>Why engineering organizations embed automated checks directly into Git, CI pipelines, and cloud infrastructure templates.</p>
+                  <div class="video-actions">
+                    <span class="badge badge-emerald">Core Mindset</span>
+                    <a class="yt-ext-link" href="https://www.youtube.com/watch?v=J73MELGF6u0" target="_blank" rel="noopener">Watch on YouTube <span class="material-symbols-outlined" style="font-size:15px">open_in_new</span></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="repo-grid">
+              <a class="repo-card" href="https://roadmap.sh/cyber-security" target="_blank" rel="noopener">
+                <div class="repo-top"><span class="repo-name">roadmap.sh/cyber-security</span><span class="badge badge-cyan">Reference Map</span></div>
+                <p class="repo-desc">Community-maintained cybersecurity skill graph for cross-referencing industry domains.</p>
+                <div class="repo-meta"><span>Bookmark</span><span>Open resource →</span></div>
+              </a>
+              <a class="repo-card" href="https://github.com/OWASP/CheatSheetSeries" target="_blank" rel="noopener">
+                <div class="repo-top"><span class="repo-name">OWASP/CheatSheetSeries</span><span class="badge badge-emerald">GitHub</span></div>
+                <p class="repo-desc">Practitioner security cheat sheets covering authentication, SQL injection, XSS, JWTs, Docker, and CI/CD.</p>
+                <div class="repo-meta"><span>Used in Tracks 1–4</span><span>View repository →</span></div>
+              </a>
+              <a class="repo-card" href="https://cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate" target="_blank" rel="noopener">
+                <div class="repo-top"><span class="repo-name">Google Cloud Security Framework</span><span class="badge badge-cyan">Documentation</span></div>
+                <p class="repo-desc">Architecture reference covering Shared Responsibility, Shared Fate, Zero Trust, and defense-in-depth.</p>
+                <div class="repo-meta"><span>10 min read</span><span>Open documentation →</span></div>
+              </a>
             </div>
           </div>
         </div>
       </section>
-
-      <!-- SECTION 6: ESSENTIAL COMMUNITY BOOKMARKS & CLOUD DOCS -->
-      <section class="section-block">
-        <div class="section-title">📚 6. Essential Security Bookmarks &amp; Cloud Reference Guides</div>
-        <p class="section-sub">Keep these three evergreen community &amp; official architecture references bookmarked throughout all 12 weeks:</p>
-
-        <div class="repo-grid">
-          <a class="repo-card" href="https://roadmap.sh/cyber-security" target="_blank" rel="noopener">
-            <div class="repo-top"><span class="repo-name">roadmap.sh/cyber-security</span><span class="badge badge-cyan">Interactive Map</span></div>
-            <p class="repo-desc">Community-maintained visual skill graph to cross-reference security domains as you grow.</p>
-            <div class="repo-meta"><span>⏱ Bookmark Reference</span><span>↗ Open Guide</span></div>
-          </a>
-          <a class="repo-card" href="https://github.com/OWASP/CheatSheetSeries" target="_blank" rel="noopener">
-            <div class="repo-top"><span class="repo-name">OWASP/CheatSheetSeries</span><span class="badge badge-emerald">GitHub ★ 28k+</span></div>
-            <p class="repo-desc">Concise, battle-tested security cheat sheets written by AppSec practitioners for Auth, SQLi, XSS, JWT, Docker &amp; CI/CD.</p>
-            <div class="repo-meta"><span>⏱ Used in Tracks 1–4</span><span>↗ View on GitHub</span></div>
-          </a>
-          <a class="repo-card" href="https://cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate" target="_blank" rel="noopener">
-            <div class="repo-top"><span class="repo-name">Google Cloud Security Architecture</span><span class="badge badge-purple">Official Guide</span></div>
-            <p class="repo-desc">Official Google Cloud Architecture Framework guide covering Shared Responsibility, Shared Fate, Zero Trust, and defense-in-depth.</p>
-            <div class="repo-meta"><span>⏱ 10 min read</span><span>↗ Open Docs</span></div>
-          </a>
-        </div>
-      </section>
-
-      <!-- LAB SETUP CHECKLIST -->
-      <section class="section-block">
-        <div class="checklist-card">
-          <div class="section-title" style="margin-bottom:6px;">✅ Day-1 Lab Setup Checklist (Complete Before Starting Phase 0A)</div>
-          <p class="section-sub" style="margin-bottom:12px;">Your progress is saved automatically in your browser across all 9 pages.</p>
-
-          <label class="check-row">
-            <input type="checkbox" class="mastery-cb" data-check-id="hub_1" />
-            <span class="check-text">Created my dedicated local lab folder (e.g., <code>cybersec-labs</code>) and opened it inside Antigravity.</span>
-          </label>
-          <label class="check-row">
-            <input type="checkbox" class="mastery-cb" data-check-id="hub_2" />
-            <span class="check-text">Verified <strong>Terminal Sandbox</strong> is enabled in Antigravity Settings and installed Git + Python 3.</span>
-          </label>
-          <label class="check-row">
-            <input type="checkbox" class="mastery-cb" data-check-id="hub_3" />
-            <span class="check-text">Created a free personal GitHub account (with 2FA/MFA turned ON—your very first security control!).</span>
-          </label>
-          <label class="check-row">
-            <input type="checkbox" class="mastery-cb" data-check-id="hub_4" />
-            <span class="check-text">Blocked 3 recurring weekly calendar slots (Session 1 Learn, Session 2 Lab, Session 3 <code>/grill-me</code> Quiz).</span>
-          </label>
-        </div>
-      </section>
-
-      <div id="module-footer-nav" class="module-nav-footer"></div>
     </main>
   </div>
 </div>
@@ -375,67 +388,75 @@
   const ARCH_NODES = {
     "0a": {
       badge: "Phase 0A · Week 1 (6 hrs)",
-      title: "0A. Git & GitHub Basics → Unlocks Code Sec (Track 2) & GRC (Track 3)",
-      why: "Every modern company stores application code, cloud Terraform templates, and CI pipelines in Git. Security scanners run inside Pull Requests, and SOC 2 / ISO 27001 auditors require GitHub branch protection & PR approvals as proof of Change Management.",
+      title: "0A. Git & GitHub Basics → Enables CodeSec (Track 2) & GRC (Track 3)",
+      why: "Application code, Terraform infrastructure, and CI pipelines live in Git. Security scanners run inside Pull Requests, and SOC 2 / ISO 27001 auditors inspect GitHub branch protection and PR approvals as primary Change Management evidence.",
       href: "./phase-0a-git-github.html",
-      cta: "Open Phase 0A: Git & GitHub →"
+      cta: "Open Phase 0A"
     },
     "0b": {
       badge: "Phase 0B · Week 2 (6.5 hrs)",
-      title: "0B. Coding & Testing Basics → Unlocks App Sec (Track 1) & Code Sec (Track 2)",
-      why: "You don't need 10 years of software engineering—but you MUST trace how untrusted HTTP input (URL params, JSON, headers) flows into business logic and databases, and how negative pytest tests prove security bugs stay fixed.",
+      title: "0B. Coding & Testing → Enables AppSec (Track 1) & CodeSec (Track 2)",
+      why: "Tracing how untrusted HTTP parameters, headers, and JSON payloads reach backend logic—and writing automated negative pytest assertions—is the foundation of vulnerability discovery and verification.",
       href: "./phase-0b-coding-testing.html",
-      cta: "Open Phase 0B: Coding & Testing →"
+      cta: "Open Phase 0B"
     },
     "0c": {
       badge: "Phase 0C · Week 3 (6.5 hrs)",
-      title: "0C. Cloud Basics → Unlocks GRC (Track 3) & Cloud Sec (Track 4)",
-      why: "80% of cloud breaches come from misconfigured identities (IAM wildcards) or public network/storage rules (0.0.0.0/0). Mastering IaaS/PaaS/SaaS Shared Responsibility, VPC subnets, and IAM JSON prepares you for enterprise Cloud Security.",
+      title: "0C. Cloud Basics → Enables GRC (Track 3) & CloudSec (Track 4)",
+      why: "Most cloud incidents stem from overly broad IAM policies or exposed network/storage rules (0.0.0.0/0). Mastering Shared Responsibility, VPC subnets, and least-privilege JSON prepares you for enterprise cloud defense.",
       href: "./phase-0c-cloud-basics.html",
-      cta: "Open Phase 0C: Cloud Basics →"
+      cta: "Open Phase 0C"
     },
     "t1": {
       badge: "Track 1 · Weeks 4–5 (13 hrs)",
-      title: "Track 1: Application Security (App Sec) — Requires Phase 0B",
-      why: "Learn how real attackers exploit Broken Access Control (IDOR), SQL Injection, XSS, CSRF, SSRF, and weak JWTs—then perform STRIDE threat modeling, patch the root cause, and lock it down with automated regression tests.",
+      title: "Track 1: Application Security — Builds on Phase 0B",
+      why: "Analyze and remediate Broken Access Control (IDOR), SQL injection, XSS, CSRF, SSRF, and JWT flaws, backed by STRIDE threat modeling and regression tests.",
       href: "./track-1-appsec.html",
-      cta: "Open Track 1: App Sec →"
+      cta: "Open Track 1"
     },
     "t2": {
       badge: "Track 2 · Weeks 6–7 (13 hrs)",
-      title: "Track 2: Code Security / Secure SDLC — Requires Phase 0A + 0B",
-      why: "Scale security across hundreds of developer commits! Automate secret scanning (Gitleaks), SAST (Semgrep/Bandit), and dependency CVE checks (pip-audit/npm audit) in GitHub Actions—and master True vs. False Positive triage.",
+      title: "Track 2: Code Security (Secure SDLC) — Builds on Phase 0A + 0B",
+      why: "Automate secret detection (Gitleaks), static analysis (Bandit/Semgrep), and dependency auditing (pip-audit) in GitHub Actions while triaging alerts by reachability.",
       href: "./track-2-codesec.html",
-      cta: "Open Track 2: Code Sec →"
+      cta: "Open Track 2"
     },
     "t3": {
       badge: "Track 3 · Weeks 8–9 (12 hrs)",
-      title: "Track 3: GRC & Compliance — Requires Phase 0A + 0C",
-      why: "Bridge engineering and business leadership! Quantify cyber risk (Likelihood × Impact), distinguish Policies from Standards & Procedures, map controls to NIST CSF 2.0, SOC 2 & ISO 27001, and automate compliance evidence in Python.",
+      title: "Track 3: GRC & Compliance — Builds on Phase 0A + 0C",
+      why: "Quantify business risk (Likelihood × Impact), map technical controls to NIST CSF 2.0, SOC 2, and ISO 27001, and script automated compliance checks.",
       href: "./track-3-grc-compliance.html",
-      cta: "Open Track 3: GRC & Compliance →"
+      cta: "Open Track 3"
     },
     "t4": {
-      badge: "Track 4 + Capstone · Weeks 10–12 (23 hrs)",
-      title: "Track 4: Cloud Security & Week 12 Capstone — Integrates All Phases",
-      why: "Eliminate IAM privilege escalation, scan Terraform IaC with Checkov before deployment, centralize immutable Cloud Audit Logs for SecOps, and assemble your complete 'Secure Notes SaaS' portfolio project.",
+      badge: "Track 4 · Weeks 10–11 (13 hrs)",
+      title: "Track 4: Cloud Security & IaC — Integrates All Prerequisites",
+      why: "Eliminate IAM escalation paths, audit Terraform configurations pre-deployment with Checkov, enforce KMS key rotation, and centralize Cloud Audit Logs.",
       href: "./track-4-cloudsec.html",
-      cta: "Open Track 4: Cloud Security →"
+      cta: "Open Track 4"
     }
   };
 
+  function switchHubTab(paneKey, btn) {
+    ["pace", "deps", "setup", "videos"].forEach(k => {
+      document.getElementById("hub-pane-" + k).style.display = (k === paneKey) ? "block" : "none";
+    });
+    document.querySelectorAll("#hub-main-tabs .tab-btn").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+  }
+
   function inspectArchNode(key, btn) {
-    document.querySelectorAll(".playground-box .tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll("#dep-node-btns .tab-btn").forEach(b => b.classList.remove("active"));
     if (btn) btn.classList.add("active");
     const n = ARCH_NODES[key];
     document.getElementById("arch-detail-panel").innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;">
         <div style="max-width:740px;">
           <span class="badge badge-cyan" style="margin-bottom:8px;">${n.badge}</span>
           <h3 style="margin-bottom:6px;">${n.title}</h3>
           <p style="color:var(--text-secondary);">${n.why}</p>
         </div>
-        <a class="action-btn primary" href="${n.href}" style="margin-top:6px;">${n.cta}</a>
+        <a class="action-btn primary" href="${n.href}">${n.cta} <span class="material-symbols-outlined" style="font-size:17px">arrow_forward</span></a>
       </div>
     `;
   }
@@ -444,14 +465,14 @@
     const hrs = parseFloat(val);
     document.getElementById("pace-hrs-val").textContent = `${hrs.toFixed(1)} hours / week`;
     const weeks = Math.max(6, Math.round(80 / hrs));
-    document.getElementById("pace-weeks-badge").textContent = `Target Finish: ~${weeks} Weeks`;
+    document.getElementById("pace-weeks-badge").textContent = `Estimated completion: ${weeks} weeks`;
     document.getElementById("s1-hrs").textContent = `${(hrs * 0.32).toFixed(1)} hrs`;
     document.getElementById("s2-hrs").textContent = `${(hrs * 0.43).toFixed(1)} hrs`;
     document.getElementById("s3-hrs").textContent = `${(hrs * 0.25).toFixed(1)} hrs`;
   }
 
   initAcademyPage("hub");
-  inspectArchNode("0a");
+  inspectArchNode("0a", document.querySelector("#dep-node-btns .tab-btn"));
 </script>
 </body>
 </html>

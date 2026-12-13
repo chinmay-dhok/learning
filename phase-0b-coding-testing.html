@@ -1,389 +1,347 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Phase 0B: Coding &amp; Testing Basics — Cybersecurity Learning Academy</title>
-  <link rel="stylesheet" href="./assets/styles.css" />
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Phase 0B: Coding &amp; Testing Basics — Cybersecurity Skills</title>
+ <link rel="stylesheet" href="./assets/styles.css" />
 </head>
 <body>
 
 <div id="sidebar-backdrop" class="sidebar-backdrop" onclick="toggleMobileSidebar()"></div>
 
-<div class="app-shell">
-  <aside id="sidebar" class="sidebar"></aside>
+<div class="app-shell"><aside id="sidebar" class="sidebar"></aside>
 
-  <div class="main-area">
-    <header id="topbar" class="topbar"></header>
+ <div class="main-area"><header id="topbar" class="topbar"></header>
 
-    <main class="content-wrap">
-      <!-- HERO -->
-      <section class="module-hero">
-        <div class="module-kicker">🐍 Week 2 · Prerequisite Foundation</div>
-        <h2>Phase 0B: <span class="gradient-text">Coding &amp; Testing Basics</span></h2>
-        <p>
-          You don't need to be a 10-year software architect to excel in cybersecurity—but you <strong>must</strong> be able to trace how
-          untrusted user input travels through HTTP routes into code, read stack traces without panic, and write automated
-          <strong>negative security tests</strong> that prove bad inputs get rejected safely.
-        </p>
-        <div class="meta-pills">
-          <span class="meta-pill">⏱ Total Time: 6.5 Hours</span>
-          <span class="meta-pill">🐍 Starter Stack: Python + FastAPI + Pytest</span>
-          <span class="meta-pill">🧪 50-Line API + 4 Security Assertions</span>
-          <span class="meta-pill">🎯 Unlocks: Track 1 (App Sec) &amp; Track 2 (Code Sec)</span>
-        </div>
-      </section>
+ <main class="content-wrap">
+ <!-- HERO -->
+ <section class="module-hero">
+ <div class="module-kicker">Week 2 · Prerequisite Foundation</div>
+ <h2>Phase 0B: <span class="gradient-text">Coding &amp; Testing Basics</span></h2>
+ <p>
+ You don't need to be a 10-year software architect to excel in cybersecurity—but you <strong>must</strong> be able to trace how
+ untrusted user input travels through HTTP routes into code, read stack traces without panic, and write automated
+ <strong>negative security tests</strong> that prove bad inputs get rejected safely.
+ </p>
+ <div class="meta-pills"><span class="meta-pill">Total Time: 6.5 Hours</span>
+ <span class="meta-pill">Starter Stack: Python + FastAPI + Pytest</span>
+ <span class="meta-pill">50-Line API + 4 Security Assertions</span>
+ <span class="meta-pill">Unlocks: Track 1 (App Sec) &amp; Track 2 (Code Sec)</span>
+ </div>
+ </section>
 
-      <!-- TIME BUDGET -->
-      <section class="time-budget-card">
-        <div class="time-budget-head">
-          <strong class="outfit" style="font-size:16.5px;">⏱ Week 2 Study Plan (6.5 Hours Total)</strong>
-          <span class="badge badge-cyan">3 Sessions · Zero Prior API Experience Needed</span>
-        </div>
-        <div class="time-seg-bar">
-          <div class="time-seg" style="width:34%;background:linear-gradient(90deg,#2563eb,#38bdf8);">Session 1 · HTTP, FastAPI &amp; Pytest (2h 15m)</div>
-          <div class="time-seg" style="width:43%;background:linear-gradient(90deg,#059669,#34d399);">Session 2 · Build &amp; Break API Lab (2h 45m)</div>
-          <div class="time-seg" style="width:23%;background:linear-gradient(90deg,#7c3aed,#c084fc);">Session 3 · Negative Test Quiz (1h 30m)</div>
-        </div>
-        <div class="time-grid">
-          <div class="time-slot">
-            <strong style="color:var(--brand)">Session 1 · Watch &amp; Trace (2h 15m)</strong>
-            <span>• Traversy HTTP Crash Course (<code>35m</code>)<br/>• Pixegami Build a FastAPI API in 15m (<code>18m</code>)<br/>• Tech With Tim Pytest Tutorial (<code>32m</code>)<br/>• Practice Data Flow &amp; Stack Trace reading (<code>50m</code>)</span>
-          </div>
-          <div class="time-slot">
-            <strong style="color:var(--emerald)">Session 2 · Antigravity Lab 0B (2h 45m)</strong>
-            <span>• Build 50-line FastAPI user-lookup API (<code>1h</code>)<br/>• Write 4 <code>pytest</code> cases: <code>200</code>, <code>404</code>, <code>400/422</code>, <code>401</code> (<code>1h</code>)<br/>• Break auth check intentionally &amp; watch CI fail (<code>45m</code>)</span>
-          </div>
-          <div class="time-slot">
-            <strong style="color:var(--purple)">Session 3 · Recall &amp; Grill (1h 30m)</strong>
-            <span>• Add 2 extra negative edge-case tests (<code>40m</code>)<br/>• Run <code>/grill-me</code> on Unit vs Integration tests &amp; HTTP status codes (<code>50m</code>)</span>
-          </div>
-        </div>
-      </section>
+ <!-- TIME BUDGET -->
+ <section class="time-budget-card">
+ <div class="time-budget-head"><strong class="outfit" style="font-size:16.5px;">Week 2 Study Plan (6.5 Hours Total)</strong>
+ <span class="badge badge-cyan">3 Sessions · Zero Prior API Experience Needed</span>
+ </div>
+ <div class="time-seg-bar"><div class="time-seg" style="width:34%;background:linear-gradient(90deg,#2563eb,#38bdf8);">Session 1 · HTTP, FastAPI &amp; Pytest (2h 15m)</div>
+ <div class="time-seg" style="width:43%;background:linear-gradient(90deg,#059669,#34d399);">Session 2 · Build &amp; Break API Lab (2h 45m)</div>
+ <div class="time-seg" style="width:23%;background:linear-gradient(90deg,#7c3aed,#c084fc);">Session 3 · Negative Test Quiz (1h 30m)</div>
+ </div>
+ <div class="time-grid"><div class="time-slot"><strong style="color:var(--brand)">Session 1 · Watch &amp; Trace (2h 15m)</strong>
+ <span>• Traversy HTTP Crash Course (<code>35m</code>)<br/>• Pixegami Build a FastAPI API in 15m (<code>18m</code>)<br/>• Tech With Tim Pytest Tutorial (<code>32m</code>)<br/>• Practice Data Flow &amp; Stack Trace reading (<code>50m</code>)</span>
+ </div>
+ <div class="time-slot"><strong style="color:var(--emerald)">Session 2 · Antigravity Lab 0B (2h 45m)</strong>
+ <span>• Build 50-line FastAPI user-lookup API (<code>1h</code>)<br/>• Write 4 <code>pytest</code> cases: <code>200</code>, <code>404</code>, <code>400/422</code>, <code>401</code> (<code>1h</code>)<br/>• Break auth check intentionally &amp; watch CI fail (<code>45m</code>)</span>
+ </div>
+ <div class="time-slot"><strong style="color:var(--purple)">Session 3 · Recall &amp; Grill (1h 30m)</strong>
+ <span>• Add 2 extra negative edge-case tests (<code>40m</code>)<br/>• Run <code>/grill-me</code> on Unit vs Integration tests &amp; HTTP status codes (<code>50m</code>)</span>
+ </div>
+ </div>
+ </section>
 
-      <!-- ANALOGY -->
-      <div class="analogy-box">
-        <div class="analogy-title">🍽️ Zero-Jargon Analogy: Why Negative Testing Is Your Security Superpower</div>
-        <p>
-          Normal developers mostly test the <strong>"Happy Path"</strong>: <em>"When Alice enters user ID 101, she gets Alice's profile (200 OK)."</em>
-          Security engineers test the <strong>"Unhappy / Hostile Path" (Negative Testing)</strong>: <em>"What happens when someone sends an empty token (`401`), negative ID `-99` (`400`), a 5MB string, or `' OR 1=1--`?"</em>
-          Every security regression test is simply an automated negative test!
-        </p>
-      </div>
+ <!-- ANALOGY -->
+ <div class="analogy-box"><div class="analogy-title">Zero-Jargon Analogy: Why Negative Testing Is Your Security Superpower</div>
+ <p>
+ Normal developers mostly test the <strong>"Happy Path"</strong>: <em>"When Alice enters user ID 101, she gets Alice's profile (200 OK)."</em>
+ Security engineers test the <strong>"Unhappy / Hostile Path" (Negative Testing)</strong>: <em>"What happens when someone sends an empty token (`401`), negative ID `-99` (`400`), a 5MB string, or `' OR 1=1--`?"</em>
+ Every security regression test is simply an automated negative test!
+ </p>
+ </div>
 
-      <!-- CORE CONCEPTS -->
-      <section class="section-block">
-        <div class="section-title">🧠 1. Core Coding, HTTP &amp; Testing Concepts</div>
-        <div class="grid-2">
-          <div class="card">
-            <h3>🌐 Web &amp; Code Tracing Fundamentals</h3>
-            <ul>
-              <li><strong>Starter Language Pick — Python:</strong> Recommended for this roadmap because Python powers FastAPI web services, <code>pytest</code> security suites, Bandit SAST, and GRC cloud compliance scripts! (Node.js + Express + Vitest is a great alternative if you already know JS.)</li>
-              <li><strong>Data Flow Tracing (Source → Sink):</strong> Always follow untrusted input step-by-step:<br/><code>HTTP Input (URL / Query / JSON / Header)</code> → <code>Validation</code> → <code>Business Logic</code> → <code>Database / File Sink</code> → <code>HTTP Output</code>.</li>
-              <li><strong>HTTP Status Codes You Must Know Cold:</strong>
-                <code>200</code> OK · <code>400/422</code> Bad/Malformed Input · <code>401</code> Unauthenticated (who are you?) · <code>403</code> Forbidden (I know who you are, no access!) · <code>404</code> Not Found · <code>500</code> Unhandled Server Crash.</li>
-              <li><strong>Reading Stack Traces Bottom-Up:</strong> Look at the <em>very bottom line</em> first for the Exception type (e.g., <code>KeyError</code>, <code>ValueError</code>), then look 1–2 frames above for <em>your</em> file name and exact line number.</li>
-            </ul>
-          </div>
+ <!-- CORE CONCEPTS -->
+ <section class="section-block">
+ <div class="section-title">1. Core Coding, HTTP &amp; Testing Concepts</div>
+ <div class="grid-2"><div class="card"><h3>Web &amp; Code Tracing Fundamentals</h3>
+ <ul>
+ <li><strong>Starter Language Pick — Python:</strong> Recommended for this roadmap because Python powers FastAPI web services, <code>pytest</code> security suites, Bandit SAST, and GRC cloud compliance scripts! (Node.js + Express + Vitest is a great alternative if you already know JS.)</li>
+ <li><strong>Data Flow Tracing (Source → Sink):</strong> Always follow untrusted input step-by-step:<br/><code>HTTP Input (URL / Query / JSON / Header)</code> → <code>Validation</code> → <code>Business Logic</code> → <code>Database / File Sink</code> → <code>HTTP Output</code>.</li>
+ <li><strong>HTTP Status Codes You Must Know Cold:</strong>
+ <code>200</code> OK · <code>400/422</code> Bad/Malformed Input · <code>401</code> Unauthenticated (who are you?) · <code>403</code> Forbidden (I know who you are, no access!) · <code>404</code> Not Found · <code>500</code> Unhandled Server Crash.</li>
+ <li><strong>Reading Stack Traces Bottom-Up:</strong> Look at the <em>very bottom line</em> first for the Exception type (e.g., <code>KeyError</code>, <code>ValueError</code>), then look 1–2 frames above for <em>your</em> file name and exact line number.</li>
+ </ul>
+ </div>
 
-          <div class="card">
-            <h3>🔺 The Testing Pyramid &amp; Security Bridge</h3>
-            <ul>
-              <li><strong>1. Unit Tests (Base — Fastest):</strong> Test a single pure Python function in isolation (e.g., <code>validate_username("alice_01") == True</code>) in milliseconds.</li>
-              <li><strong>2. Integration Tests (Middle):</strong> Spin up FastAPI's <code>TestClient(app)</code> to verify HTTP routes, headers, validation, and database queries work together properly.</li>
-              <li><strong>3. End-to-End / E2E Tests (Top):</strong> Simulate a full browser/user journey from login to checkout.</li>
-              <li><strong>Assertions &amp; Fixtures:</strong> <code>assert resp.status_code == 401</code> checks expected vs. actual behavior; <code>@pytest.fixture</code> resets clean test data before each test.</li>
-              <li><strong>Mocking:</strong> Replaces external APIs (Stripe, SendGrid, AWS S3) with fake local responses during tests so tests run offline for $0!</li>
-            </ul>
-          </div>
-        </div>
-      </section>
+ <div class="card"><h3>The Testing Pyramid &amp; Security Bridge</h3>
+ <ul>
+ <li><strong>1. Unit Tests (Base — Fastest):</strong> Test a single pure Python function in isolation (e.g., <code>validate_username("alice_01") == True</code>) in milliseconds.</li>
+ <li><strong>2. Integration Tests (Middle):</strong> Spin up FastAPI's <code>TestClient(app)</code> to verify HTTP routes, headers, validation, and database queries work together properly.</li>
+ <li><strong>3. End-to-End / E2E Tests (Top):</strong> Simulate a full browser/user journey from login to checkout.</li>
+ <li><strong>Assertions &amp; Fixtures:</strong> <code>assert resp.status_code == 401</code> checks expected vs. actual behavior; <code>@pytest.fixture</code> resets clean test data before each test.</li>
+ <li><strong>Mocking:</strong> Replaces external APIs (Stripe, SendGrid, AWS S3) with fake local responses during tests so tests run offline for $0!</li>
+ </ul>
+ </div>
+ </div>
+ </section>
 
-      <!-- INTERACTIVE LIVE API & PYTEST SIMULATOR -->
-      <section class="section-block">
-        <div class="section-title">🎮 2. Live HTTP Data-Flow &amp; Negative Pytest Simulator</div>
-        <p class="section-sub">Select any of the 4 Lab 0B test cases below and click <strong>▶ Run Request &amp; Pytest Check</strong> to trace how FastAPI handles happy-path vs. hostile inputs!</p>
+ <!-- INTERACTIVE LIVE API & PYTEST SIMULATOR -->
+ <section class="section-block">
+ <div class="section-title">2. Live HTTP Data-Flow &amp; Negative Pytest Simulator</div>
+ <p class="section-sub">Select any of the 4 Lab 0B test cases below and click <strong>Run request &amp; pytest check</strong> to trace how FastAPI handles happy-path vs. hostile inputs!</p>
 
-        <div class="playground-box">
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
-            <select id="p0b-scenario" class="sim-select" style="flex:1;min-width:260px;" onchange="previewApiCase()">
-              <option value="ok_200">Test 1 (Happy Path): GET /users/101 with valid X-API-Key → Expect 200 OK</option>
-              <option value="missing_404">Test 2 (Missing ID): GET /users/999 with valid X-API-Key → Expect 404 Not Found</option>
-              <option value="bad_400">Test 3 (Negative Input): GET /users/-5 or /users/DROP_TABLE → Expect 400 Bad Request</option>
-              <option value="unauth_401">Test 4 (Security Gate): GET /users/101 WITHOUT X-API-Key → Expect 401 Unauthorized</option>
-            </select>
-            <button class="action-btn primary" onclick="executeApiCase()">▶ Run Request &amp; Pytest Check</button>
-          </div>
+ <div class="playground-box"><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;"><select id="p0b-scenario" class="sim-select" style="flex:1;min-width:260px;" onchange="previewApiCase()">
+ <option value="ok_200">Test 1 (Happy Path): GET /users/101 with valid X-API-Key → Expect 200 OK</option>
+ <option value="missing_404">Test 2 (Missing ID): GET /users/999 with valid X-API-Key → Expect 404 Not Found</option>
+ <option value="bad_400">Test 3 (Negative Input): GET /users/-5 or /users/DROP_TABLE → Expect 400 Bad Request</option>
+ <option value="unauth_401">Test 4 (Security Gate): GET /users/101 WITHOUT X-API-Key → Expect 401 Unauthorized</option>
+ </select>
+ <button class="action-btn primary" onclick="executeApiCase()">Run request &amp; pytest check</button>
+ </div>
 
-          <div class="grid-4" id="p0b-hops" style="margin-bottom:14px;">
-            <div class="card" id="p0b-h1" style="padding:12px;text-align:center;"><strong>1. HTTP Request</strong><br/><span style="font-size:12px;color:var(--muted)">Headers + URL Param</span></div>
-            <div class="card" id="p0b-h2" style="padding:12px;text-align:center;"><strong>2. Auth Guard</strong><br/><span style="font-size:12px;color:var(--muted)">Check X-API-Key</span></div>
-            <div class="card" id="p0b-h3" style="padding:12px;text-align:center;"><strong>3. Input Validator</strong><br/><span style="font-size:12px;color:var(--muted)">Positive Int ID?</span></div>
-            <div class="card" id="p0b-h4" style="padding:12px;text-align:center;"><strong>4. Lookup &amp; Output</strong><br/><span style="font-size:12px;color:var(--muted)">Safe Dict JSON</span></div>
-          </div>
+ <div class="grid-4" id="p0b-hops" style="margin-bottom:14px;"><div class="card" id="p0b-h1" style="padding:12px;text-align:center;"><strong>1. HTTP Request</strong><br/><span style="font-size:12px;color:var(--muted)">Headers + URL Param</span></div>
+ <div class="card" id="p0b-h2" style="padding:12px;text-align:center;"><strong>2. Auth Guard</strong><br/><span style="font-size:12px;color:var(--muted)">Check X-API-Key</span></div>
+ <div class="card" id="p0b-h3" style="padding:12px;text-align:center;"><strong>3. Input Validator</strong><br/><span style="font-size:12px;color:var(--muted)">Positive Int ID?</span></div>
+ <div class="card" id="p0b-h4" style="padding:12px;text-align:center;"><strong>4. Lookup &amp; Output</strong><br/><span style="font-size:12px;color:var(--muted)">Safe Dict JSON</span></div>
+ </div>
 
-          <div class="grid-2">
-            <div class="code-wrap" style="margin:0;">
-              <div class="code-header"><span>INCOMING HTTP REQUEST &amp; PYTEST ASSERTION</span></div>
-              <pre class="code-body" id="p0b-req-box"></pre>
-            </div>
-            <div class="code-wrap" style="margin:0;">
-              <div class="code-header"><span>SERVER JSON RESPONSE</span><span id="p0b-status-badge" class="badge badge-cyan">Ready</span></div>
-              <pre class="code-body" id="p0b-resp-box">// Click "▶ Run Request & Pytest Check" above!</pre>
-            </div>
-          </div>
-        </div>
-      </section>
+ <div class="grid-2"><div class="code-wrap" style="margin:0;"><div class="code-header"><span>INCOMING HTTP REQUEST &amp; PYTEST ASSERTION</span></div>
+ <pre class="code-body" id="p0b-req-box"></pre>
+ </div>
+ <div class="code-wrap" style="margin:0;"><div class="code-header"><span>SERVER JSON RESPONSE</span><span id="p0b-status-badge" class="badge badge-cyan">Ready</span></div>
+ <pre class="code-body" id="p0b-resp-box">// Click "Run request & pytest check" above!</pre>
+ </div>
+ </div>
+ </div>
+ </section>
 
-      <!-- EMBEDDED YOUTUBE VIDEOS -->
-      <section class="section-block">
-        <div class="section-title">🎥 3. Embedded Video Tutorials (Watch in Order · ~1h 25m)</div>
-        <div class="video-grid">
-          <div class="video-card">
-            <div class="video-stage">
-              <div class="video-poster" onclick="playYouTube('iYM2zFP3Zn0', this)">
-                <img src="https://i.ytimg.com/vi/iYM2zFP3Zn0/hqdefault.jpg" alt="HTTP Crash Course Traversy Media" loading="lazy" />
-                <div class="play-btn-overlay"><div class="play-circle">▶</div></div>
-                <span class="video-duration-pill">⏱ 35 min</span>
-              </div>
-            </div>
-            <div class="video-body">
-              <span class="video-channel">Traversy Media</span>
-              <h4>1. HTTP Crash Course &amp; Exploration</h4>
-              <p>Crystal-clear walkthrough of HTTP request/response anatomy, headers, cookies, HTTPS/TLS, methods, and status codes.</p>
-              <div class="video-actions">
-                <span class="badge badge-cyan">Web Foundations</span>
-                <a class="yt-ext-link" href="https://www.youtube.com/watch?v=iYM2zFP3Zn0" target="_blank" rel="noopener">↗ YouTube</a>
-              </div>
-            </div>
-          </div>
+ <!-- EMBEDDED YOUTUBE VIDEOS -->
+ <section class="section-block">
+ <div class="section-title">3. Embedded Video Tutorials (Watch in Order · ~1h 25m)</div>
+ <div class="video-grid"><div class="video-card"><div class="video-stage"><div class="video-poster" onclick="playYouTube('iYM2zFP3Zn0', this)"><img src="https://i.ytimg.com/vi/iYM2zFP3Zn0/hqdefault.jpg" alt="HTTP Crash Course Traversy Media" loading="lazy" />
+ <div class="play-btn-overlay"><div class="play-circle">&#9654;</div></div>
+ <span class="video-duration-pill">35 min</span>
+ </div>
+ </div>
+ <div class="video-body"><span class="video-channel">Traversy Media</span>
+ <h4>1. HTTP Crash Course &amp; Exploration</h4>
+ <p>Crystal-clear walkthrough of HTTP request/response anatomy, headers, cookies, HTTPS/TLS, methods, and status codes.</p>
+ <div class="video-actions"><span class="badge badge-cyan">Web Foundations</span>
+ <a class="yt-ext-link" href="https://www.youtube.com/watch?v=iYM2zFP3Zn0" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+ </div>
+ </div>
+ </div>
 
-          <div class="video-card">
-            <div class="video-stage">
-              <div class="video-poster" onclick="playYouTube('iWS9ogMPOI0', this)">
-                <img src="https://i.ytimg.com/vi/iWS9ogMPOI0/hqdefault.jpg" alt="Python FastAPI in 15 Minutes Pixegami" loading="lazy" />
-                <div class="play-btn-overlay"><div class="play-circle">▶</div></div>
-                <span class="video-duration-pill">⏱ 16 min</span>
-              </div>
-            </div>
-            <div class="video-body">
-              <span class="video-channel">pixegami</span>
-              <h4>2. Python FastAPI Tutorial: Build a REST API in 15 Minutes</h4>
-              <p>Build routes, path parameters, Pydantic validation models, and automatic Swagger UI docs (<code>/docs</code>) in pure Python.</p>
-              <div class="video-actions">
-                <span class="badge badge-emerald">Build API</span>
-                <a class="yt-ext-link" href="https://www.youtube.com/watch?v=iWS9ogMPOI0" target="_blank" rel="noopener">↗ YouTube</a>
-              </div>
-            </div>
-          </div>
+ <div class="video-card"><div class="video-stage"><div class="video-poster" onclick="playYouTube('iWS9ogMPOI0', this)"><img src="https://i.ytimg.com/vi/iWS9ogMPOI0/hqdefault.jpg" alt="Python FastAPI in 15 Minutes Pixegami" loading="lazy" />
+ <div class="play-btn-overlay"><div class="play-circle">&#9654;</div></div>
+ <span class="video-duration-pill">16 min</span>
+ </div>
+ </div>
+ <div class="video-body"><span class="video-channel">pixegami</span>
+ <h4>2. Python FastAPI Tutorial: Build a REST API in 15 Minutes</h4>
+ <p>Build routes, path parameters, Pydantic validation models, and automatic Swagger UI docs (<code>/docs</code>) in pure Python.</p>
+ <div class="video-actions"><span class="badge badge-emerald">Build API</span>
+ <a class="yt-ext-link" href="https://www.youtube.com/watch?v=iWS9ogMPOI0" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+ </div>
+ </div>
+ </div>
 
-          <div class="video-card">
-            <div class="video-stage">
-              <div class="video-poster" onclick="playYouTube('EgpLj86ZHFQ', this)">
-                <img src="https://i.ytimg.com/vi/EgpLj86ZHFQ/hqdefault.jpg" alt="Pytest Tutorial Tech With Tim" loading="lazy" />
-                <div class="play-btn-overlay"><div class="play-circle">▶</div></div>
-                <span class="video-duration-pill">⏱ 32 min</span>
-              </div>
-            </div>
-            <div class="video-body">
-              <span class="video-channel">Tech With Tim</span>
-              <h4>3. Pytest Tutorial — How to Write Unit &amp; API Tests in Python</h4>
-              <p>Learn assertions, fixtures, testing FastAPI endpoints with <code>TestClient</code>, and mocking external dependencies.</p>
-              <div class="video-actions">
-                <span class="badge badge-purple">Automated Tests</span>
-                <a class="yt-ext-link" href="https://www.youtube.com/watch?v=EgpLj86ZHFQ" target="_blank" rel="noopener">↗ YouTube</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+ <div class="video-card"><div class="video-stage"><div class="video-poster" onclick="playYouTube('EgpLj86ZHFQ', this)"><img src="https://i.ytimg.com/vi/EgpLj86ZHFQ/hqdefault.jpg" alt="Pytest Tutorial Tech With Tim" loading="lazy" />
+ <div class="play-btn-overlay"><div class="play-circle">&#9654;</div></div>
+ <span class="video-duration-pill">32 min</span>
+ </div>
+ </div>
+ <div class="video-body"><span class="video-channel">Tech With Tim</span>
+ <h4>3. Pytest Tutorial — How to Write Unit &amp; API Tests in Python</h4>
+ <p>Learn assertions, fixtures, testing FastAPI endpoints with <code>TestClient</code>, and mocking external dependencies.</p>
+ <div class="video-actions"><span class="badge badge-purple">Automated Tests</span>
+ <a class="yt-ext-link" href="https://www.youtube.com/watch?v=EgpLj86ZHFQ" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
 
-      <!-- GITHUB REPOS & OFFICIAL DOCS -->
-      <section class="section-block">
-        <div class="section-title">💻 4. GitHub Repositories &amp; Interactive References</div>
-        <div class="repo-grid">
-          <a class="repo-card" href="https://github.com/fastapi/fastapi" target="_blank" rel="noopener">
-            <div class="repo-top"><span class="repo-name">fastapi/fastapi</span><span class="badge badge-emerald">★ 80k+ Framework</span></div>
-            <p class="repo-desc">FastAPI's official repository &amp; Testing tutorial (`fastapi.tiangolo.com/tutorial/testing/`)—shows how Pydantic blocks malformed data automatically.</p>
-            <div class="repo-meta"><span>⏱ 15 min browse</span><span>↗ GitHub Repo</span></div>
-          </a>
-          <a class="repo-card" href="https://github.com/pytest-dev/pytest" target="_blank" rel="noopener">
-            <div class="repo-top"><span class="repo-name">pytest-dev/pytest</span><span class="badge badge-purple">★ 12k+ Test Runner</span></div>
-            <p class="repo-desc">Industry-standard Python testing framework used by engineering and AppSec teams to run security regression checks in CI.</p>
-            <div class="repo-meta"><span>⏱ Reference</span><span>↗ GitHub Repo</span></div>
-          </a>
-          <a class="repo-card" href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Status" target="_blank" rel="noopener">
-            <div class="repo-top"><span class="repo-name">MDN · HTTP Response Status Codes</span><span class="badge badge-cyan">Web Standard</span></div>
-            <p class="repo-desc">Authoritative quick-lookup guide for 2xx, 3xx, 4xx (client/auth errors), and 5xx (server errors)—especially `401` vs `403`!</p>
-            <div class="repo-meta"><span>⏱ 10 min read</span><span>↗ Open MDN</span></div>
-          </a>
-        </div>
-      </section>
+ <!-- GITHUB REPOS & OFFICIAL DOCS -->
+ <section class="section-block">
+ <div class="section-title">4. GitHub Repositories &amp; Interactive References</div>
+ <div class="repo-grid"><a class="repo-card" href="https://github.com/fastapi/fastapi" target="_blank" rel="noopener">
+ <div class="repo-top"><span class="repo-name">fastapi/fastapi</span><span class="badge badge-emerald">80k+ Framework</span></div>
+ <p class="repo-desc">FastAPI's official repository &amp; Testing tutorial (`fastapi.tiangolo.com/tutorial/testing/`)—shows how Pydantic blocks malformed data automatically.</p>
+ <div class="repo-meta"><span>15 min browse</span><span>↗ GitHub Repo</span></div>
+ </a>
+ <a class="repo-card" href="https://github.com/pytest-dev/pytest" target="_blank" rel="noopener">
+ <div class="repo-top"><span class="repo-name">pytest-dev/pytest</span><span class="badge badge-purple">12k+ Test Runner</span></div>
+ <p class="repo-desc">Industry-standard Python testing framework used by engineering and AppSec teams to run security regression checks in CI.</p>
+ <div class="repo-meta"><span>Reference</span><span>↗ GitHub Repo</span></div>
+ </a>
+ <a class="repo-card" href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Status" target="_blank" rel="noopener">
+ <div class="repo-top"><span class="repo-name">MDN · HTTP Response Status Codes</span><span class="badge badge-cyan">Web Standard</span></div>
+ <p class="repo-desc">Authoritative quick-lookup guide for 2xx, 3xx, 4xx (client/auth errors), and 5xx (server errors)—especially `401` vs `403`!</p>
+ <div class="repo-meta"><span>10 min read</span><span>↗ Open MDN</span></div>
+ </a>
+ </div>
+ </section>
 
-      <!-- HANDS-ON LAB 0B -->
-      <section class="section-block">
-        <div class="section-title">🧪 5. Antigravity Hands-On Lab 0B (Complete Starter Code · ~2 Hours)</div>
-        <div class="card">
-          <h3>Build the 50-Line User-Lookup API + 4 Security &amp; Functional Tests</h3>
-          <p style="margin-bottom:12px;">Create a new folder <code>phase-0b-api-lab</code> inside a Python virtual environment (<code>python3 -m venv .venv &amp;&amp; source .venv/bin/activate &amp;&amp; pip install fastapi httpx pytest uvicorn</code>), save these two files, and run <code>pytest -v</code>:</p>
+ <!-- HANDS-ON LAB 0B -->
+ <section class="section-block">
+ <div class="section-title">5. Antigravity Hands-On Lab 0B (Complete Starter Code · ~2 Hours)</div>
+ <div class="card"><h3>Build the 50-Line User-Lookup API + 4 Security &amp; Functional Tests</h3>
+ <p style="margin-bottom:12px;">Create a new folder <code>phase-0b-api-lab</code> inside a Python virtual environment (<code>python3 -m venv .venv &amp;&amp; source .venv/bin/activate &amp;&amp; pip install fastapi httpx pytest uvicorn</code>), save these two files, and run <code>pytest -v</code>:</p>
 
-          <div class="grid-2">
-            <div class="code-wrap" style="margin:0;">
-              <div class="code-header"><span>user_api.py (Tiny 35-Line FastAPI Service)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-              <pre class="code-body">from fastapi import FastAPI, Header, HTTPException
+ <div class="grid-2"><div class="code-wrap" style="margin:0;"><div class="code-header"><span>user_api.py (Tiny 35-Line FastAPI Service)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+ <pre class="code-body">from fastapi import FastAPI, Header, HTTPException
 
 app = FastAPI(title="Lab 0B User Lookup API")
 
 USERS = {
-    101: {"id": 101, "name": "Alice", "role": "security-learner"},
-    102: {"id": 102, "name": "Bob", "role": "security-engineer"},
+ 101: {"id": 101, "name": "Alice", "role": "security-learner"},
+ 102: {"id": 102, "name": "Bob", "role": "security-engineer"},
 }
 EXPECTED_KEY = "local-lab-token-2026"
 
 @app.get("/users/{raw_id}")
 def get_user(raw_id: str, x_api_key: str | None = Header(default=None)):
-    # 1. Auth Check (401 if missing/wrong token)
-    if x_api_key != EXPECTED_KEY:
-        raise HTTPException(status_code=401, detail="Unauthorized")
+ # 1. Auth Check (401 if missing/wrong token)
+ if x_api_key != EXPECTED_KEY:
+ raise HTTPException(status_code=401, detail="Unauthorized")
 
-    # 2. Input Validation (400 if non-numeric or <= 0)
-    if not raw_id.isdigit() or int(raw_id) <= 0:
-        raise HTTPException(status_code=400, detail="Malformed user ID")
+ # 2. Input Validation (400 if non-numeric or <= 0)
+ if not raw_id.isdigit() or int(raw_id) <= 0:
+ raise HTTPException(status_code=400, detail="Malformed user ID")
 
-    # 3. Lookup (404 if missing, 200 if found)
-    user = USERS.get(int(raw_id))
-    if not user:
-        raise HTTPException(status_code=404, detail="User not found")
-    return user</pre>
-            </div>
+ # 3. Lookup (404 if missing, 200 if found)
+ user = USERS.get(int(raw_id))
+ if not user:
+ raise HTTPException(status_code=404, detail="User not found")
+ return user</pre>
+ </div>
 
-            <div class="code-wrap" style="margin:0;">
-              <div class="code-header"><span>test_user_api.py (4 Positive + Negative Pytest Cases)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-              <pre class="code-body">from fastapi.testclient import TestClient
+ <div class="code-wrap" style="margin:0;"><div class="code-header"><span>test_user_api.py (4 Positive + Negative Pytest Cases)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+ <pre class="code-body">from fastapi.testclient import TestClient
 from user_api import app
 
 client = TestClient(app)
 AUTH = {"X-API-Key": "local-lab-token-2026"}
 
 def test_valid_user_returns_200():
-    r = client.get("/users/101", headers=AUTH)
-    assert r.status_code == 200
-    assert r.json()["name"] == "Alice"
+ r = client.get("/users/101", headers=AUTH)
+ assert r.status_code == 200
+ assert r.json()["name"] == "Alice"
 
 def test_missing_user_returns_404():
-    r = client.get("/users/999", headers=AUTH)
-    assert r.status_code == 404
+ r = client.get("/users/999", headers=AUTH)
+ assert r.status_code == 404
 
 def test_malformed_id_returns_400():
-    r = client.get("/users/drop-table-users", headers=AUTH)
-    assert r.status_code == 400
+ r = client.get("/users/drop-table-users", headers=AUTH)
+ assert r.status_code == 400
 
 def test_unauthorized_request_returns_401():
-    r = client.get("/users/101")  # No X-API-Key header!
-    assert r.status_code == 401</pre>
-            </div>
-          </div>
+ r = client.get("/users/101") # No X-API-Key header!
+ assert r.status_code == 401</pre>
+ </div>
+ </div>
 
-          <div class="tip-box" style="margin-top:14px;">
-            <strong>🔥 Break-It Exercise:</strong> Comment out lines 13–14 in <code>user_api.py</code> (the <code>x_api_key</code> check) and re-run <code>pytest -v</code>. Watch <code>test_unauthorized_request_returns_401</code> instantly scream RED (`AssertionError: assert 200 == 401`)! You just built your very first automated security regression gate.
-          </div>
-        </div>
-      </section>
+ <div class="tip-box" style="margin-top:14px;"><strong>Break-It Exercise:</strong> Comment out lines 13–14 in <code>user_api.py</code> (the <code>x_api_key</code> check) and re-run <code>pytest -v</code>. Watch <code>test_unauthorized_request_returns_401</code> instantly scream RED (`AssertionError: assert 200 == 401`)! You just built your very first automated security regression gate.
+ </div>
+ </div>
+ </section>
 
-      <!-- MASTERY CHECKLIST -->
-      <section class="section-block">
-        <div class="checklist-card">
-          <div class="section-title" style="margin-bottom:6px;">✅ Phase 0B Mastery Checklist</div>
-          <p class="section-sub" style="margin-bottom:12px;">Complete all 4 items to lock in Phase 0B!</p>
+ <!-- MASTERY CHECKLIST -->
+ <section class="section-block">
+ <div class="checklist-card"><div class="section-title" style="margin-bottom:6px;">Phase 0B Mastery Checklist</div>
+ <p class="section-sub" style="margin-bottom:12px;">Complete all 4 items to lock in Phase 0B!</p>
 
-          <label class="check-row">
-            <input type="checkbox" class="mastery-cb" data-check-id="p0b_1" />
-            <span class="check-text">Trace an HTTP request step-by-step from client URL/header input → validation → lookup logic → JSON return value.</span>
-          </label>
-          <label class="check-row">
-            <input type="checkbox" class="mastery-cb" data-check-id="p0b_2" />
-            <span class="check-text">Run a local test suite (<code>pytest -v</code>) and accurately read failure output &amp; Python stack traces.</span>
-          </label>
-          <label class="check-row">
-            <input type="checkbox" class="mastery-cb" data-check-id="p0b_3" />
-            <span class="check-text">Write both positive (happy-path <code>200</code>) and negative (bad-input <code>400</code> &amp; unauthorized <code>401</code>) assertions.</span>
-          </label>
-          <label class="check-row">
-            <input type="checkbox" class="mastery-cb" data-check-id="p0b_4" />
-            <span class="check-text">Explain clearly in plain language the difference between a Unit Test and an Integration Test—and <code>401</code> vs <code>403</code>.</span>
-          </label>
-        </div>
-      </section>
+ <label class="check-row">
+ <input type="checkbox" class="mastery-cb" data-check-id="p0b_1" />
+ <span class="check-text">Trace an HTTP request step-by-step from client URL/header input → validation → lookup logic → JSON return value.</span>
+ </label>
+ <label class="check-row">
+ <input type="checkbox" class="mastery-cb" data-check-id="p0b_2" />
+ <span class="check-text">Run a local test suite (<code>pytest -v</code>) and accurately read failure output &amp; Python stack traces.</span>
+ </label>
+ <label class="check-row">
+ <input type="checkbox" class="mastery-cb" data-check-id="p0b_3" />
+ <span class="check-text">Write both positive (happy-path <code>200</code>) and negative (bad-input <code>400</code> &amp; unauthorized <code>401</code>) assertions.</span>
+ </label>
+ <label class="check-row">
+ <input type="checkbox" class="mastery-cb" data-check-id="p0b_4" />
+ <span class="check-text">Explain clearly in plain language the difference between a Unit Test and an Integration Test—and <code>401</code> vs <code>403</code>.</span>
+ </label>
+ </div>
+ </section>
 
-      <div id="module-footer-nav" class="module-nav-footer"></div>
-    </main>
-  </div>
+ <div id="module-footer-nav" class="module-nav-footer"></div>
+ </main>
+ </div>
 </div>
 
 <script src="./assets/academy.js"></script>
 <script>
-  const API_CASES = {
-    ok_200: {
-      req: `GET /users/101 HTTP/1.1\nX-API-Key: local-lab-token-2026\n\n# Pytest Check:\nassert resp.status_code == 200`,
-      status: "200 OK · TEST PASSED ✓",
-      badge: "badge-emerald",
-      hops: ["emerald", "emerald", "emerald", "emerald"],
-      resp: `{\n  "id": 101,\n  "name": "Alice",\n  "role": "security-learner"\n}`
-    },
-    missing_404: {
-      req: `GET /users/999 HTTP/1.1\nX-API-Key: local-lab-token-2026\n\n# Pytest Check:\nassert resp.status_code == 404`,
-      status: "404 Not Found · TEST PASSED ✓",
-      badge: "badge-amber",
-      hops: ["emerald", "emerald", "emerald", "amber"],
-      resp: `{\n  "detail": "User not found"\n}`
-    },
-    bad_400: {
-      req: `GET /users/DROP_TABLE HTTP/1.1\nX-API-Key: local-lab-token-2026\n\n# Negative Security Test:\nassert resp.status_code == 400`,
-      status: "400 Bad Request · BLOCKED SAFELY ✓",
-      badge: "badge-cyan",
-      hops: ["emerald", "emerald", "rose", "muted"],
-      resp: `{\n  "detail": "Malformed user ID"\n}\n// Blocked at Hop 3 BEFORE touching database!`
-    },
-    unauth_401: {
-      req: `GET /users/101 HTTP/1.1\n(No X-API-Key Header Sent!)\n\n# Negative Auth Test:\nassert resp.status_code == 401`,
-      status: "401 Unauthorized · BLOCKED AT GATE ✓",
-      badge: "badge-rose",
-      hops: ["emerald", "rose", "muted", "muted"],
-      resp: `{\n  "detail": "Unauthorized"\n}\n// Blocked immediately at Hop 2 Auth Guard!`
-    }
-  };
+ const API_CASES = {
+ ok_200: {
+ req: `GET /users/101 HTTP/1.1\nX-API-Key: local-lab-token-2026\n\n# Pytest Check:\nassert resp.status_code == 200`,
+ status: "200 OK · TEST PASSED ",
+ badge: "badge-emerald",
+ hops: ["emerald", "emerald", "emerald", "emerald"],
+ resp: `{\n "id": 101,\n "name": "Alice",\n "role": "security-learner"\n}`
+ },
+ missing_404: {
+ req: `GET /users/999 HTTP/1.1\nX-API-Key: local-lab-token-2026\n\n# Pytest Check:\nassert resp.status_code == 404`,
+ status: "404 Not Found · TEST PASSED ",
+ badge: "badge-amber",
+ hops: ["emerald", "emerald", "emerald", "amber"],
+ resp: `{\n "detail": "User not found"\n}`
+ },
+ bad_400: {
+ req: `GET /users/DROP_TABLE HTTP/1.1\nX-API-Key: local-lab-token-2026\n\n# Negative Security Test:\nassert resp.status_code == 400`,
+ status: "400 Bad Request · BLOCKED SAFELY ",
+ badge: "badge-cyan",
+ hops: ["emerald", "emerald", "rose", "muted"],
+ resp: `{\n "detail": "Malformed user ID"\n}\n// Blocked at Hop 3 BEFORE touching database!`
+ },
+ unauth_401: {
+ req: `GET /users/101 HTTP/1.1\n(No X-API-Key Header Sent!)\n\n# Negative Auth Test:\nassert resp.status_code == 401`,
+ status: "401 Unauthorized · BLOCKED AT GATE ",
+ badge: "badge-rose",
+ hops: ["emerald", "rose", "muted", "muted"],
+ resp: `{\n "detail": "Unauthorized"\n}\n// Blocked immediately at Hop 2 Auth Guard!`
+ }
+ };
 
-  function previewApiCase() {
-    const c = API_CASES[document.getElementById("p0b-scenario").value];
-    document.getElementById("p0b-req-box").textContent = c.req;
-    for (let i = 1; i <= 4; i++) {
-      document.getElementById("p0b-h" + i).style.borderColor = "var(--border)";
-    }
-  }
+ function previewApiCase() {
+ const c = API_CASES[document.getElementById("p0b-scenario").value];
+ document.getElementById("p0b-req-box").textContent = c.req;
+ for (let i = 1; i <= 4; i++) {
+ document.getElementById("p0b-h" + i).style.borderColor = "var(--border)";
+ }
+ }
 
-  function executeApiCase() {
-    const c = API_CASES[document.getElementById("p0b-scenario").value];
-    const colorMap = {
-      emerald: "var(--emerald)",
-      rose: "var(--rose)",
-      amber: "var(--amber)",
-      muted: "var(--border)"
-    };
-    c.hops.forEach((col, i) => {
-      setTimeout(() => {
-        document.getElementById("p0b-h" + (i + 1)).style.borderColor = colorMap[col];
-      }, i * 140);
-    });
-    setTimeout(() => {
-      const b = document.getElementById("p0b-status-badge");
-      b.className = "badge " + c.badge;
-      b.textContent = c.status;
-      document.getElementById("p0b-resp-box").textContent = c.resp;
-    }, 560);
-  }
+ function executeApiCase() {
+ const c = API_CASES[document.getElementById("p0b-scenario").value];
+ const colorMap = {
+ emerald: "var(--emerald)",
+ rose: "var(--rose)",
+ amber: "var(--amber)",
+ muted: "var(--border)"
+ };
+ c.hops.forEach((col, i) => {
+ setTimeout(() => {
+ document.getElementById("p0b-h" + (i + 1)).style.borderColor = colorMap[col];
+ }, i * 140);
+ });
+ setTimeout(() => {
+ const b = document.getElementById("p0b-status-badge");
+ b.className = "badge " + c.badge;
+ b.textContent = c.status;
+ document.getElementById("p0b-resp-box").textContent = c.resp;
+ }, 560);
+ }
 
-  initAcademyPage("phase-0b");
-  previewApiCase();
+ initAcademyPage("phase-0b");
+ previewApiCase();
 </script>
 </body>
 </html>

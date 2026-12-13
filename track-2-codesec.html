@@ -1,410 +1,361 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Track 2: Code Security (Code Sec / Secure SDLC) — Cybersecurity Learning Academy</title>
-  <link rel="stylesheet" href="./assets/styles.css" />
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Track 2: Code Security (Code Sec / Secure SDLC) — Cybersecurity Skills</title>
+ <link rel="stylesheet" href="./assets/styles.css" />
 </head>
 <body>
 
 <div id="sidebar-backdrop" class="sidebar-backdrop" onclick="toggleMobileSidebar()"></div>
 
-<div class="app-shell">
-  <aside id="sidebar" class="sidebar"></aside>
+<div class="app-shell"><aside id="sidebar" class="sidebar"></aside>
 
-  <div class="main-area">
-    <header id="topbar" class="topbar"></header>
+ <div class="main-area"><header id="topbar" class="topbar"></header>
 
-    <main class="content-wrap">
-      <!-- HERO -->
-      <section class="module-hero">
-        <div class="module-kicker">🔬 Weeks 6–7 · Core Cybersecurity Track 2</div>
-        <h2>Track 2: <span class="gradient-text">Code Security (Secure SDLC)</span></h2>
-        <p>
-          Manual code review alone cannot keep up when 50 engineers push 200 Pull Requests a day. Code Sec scales AppSec across every commit
-          by combining <strong>Secret Scanning</strong>, <strong>SAST</strong>, <strong>Dependency Auditing (SCA)</strong>, and sharp <strong>True vs. False Positive Triage</strong> inside CI/CD gates.
-        </p>
-        <div class="meta-pills">
-          <span class="meta-pill">⏱ Total Time: 13.0 Hours (2 Weeks)</span>
-          <span class="meta-pill">🛠️ Tools: Semgrep · Bandit · pip-audit · Gitleaks</span>
-          <span class="meta-pill">🚦 Automated GitHub Actions Security Gate</span>
-          <span class="meta-pill">🎯 Triage Skill: Reachability &amp; Noise Reduction</span>
-        </div>
-      </section>
+ <main class="content-wrap">
+ <!-- HERO -->
+ <section class="module-hero">
+ <div class="module-kicker">Weeks 6–7 · Core Cybersecurity Track 2</div>
+ <h2>Track 2: <span class="gradient-text">Code Security (Secure SDLC)</span></h2>
+ <p>
+ Manual code review alone cannot keep up when 50 engineers push 200 Pull Requests a day. Code Sec scales AppSec across every commit
+ by combining <strong>Secret Scanning</strong>, <strong>SAST</strong>, <strong>Dependency Auditing (SCA)</strong>, and sharp <strong>True vs. False Positive Triage</strong> inside CI/CD gates.
+ </p>
+ <div class="meta-pills"><span class="meta-pill">Total Time: 13.0 Hours (2 Weeks)</span>
+ <span class="meta-pill">Tools: Semgrep · Bandit · pip-audit · Gitleaks</span>
+ <span class="meta-pill">Automated GitHub Actions Security Gate</span>
+ <span class="meta-pill">Triage Skill: Reachability &amp; Noise Reduction</span>
+ </div>
+ </section>
 
-      <!-- 2-WEEK TIME BREAKDOWN -->
-      <section class="time-budget-card">
-        <div class="time-budget-head">
-          <strong class="outfit" style="font-size:16.5px;">⏱ Weeks 6–7 Study Schedule (13.0 Hours Total · ~6.5 hrs/week)</strong>
-          <span class="badge badge-emerald">Week 6: SAST &amp; Secure Patterns · Week 7: SCA, Secrets &amp; CI Gate</span>
-        </div>
-        <div class="time-seg-bar">
-          <div class="time-seg" style="width:50%;background:linear-gradient(90deg,#059669,#34d399);">Week 6 · SAST (Semgrep/Bandit) &amp; Triage (6.5 hrs)</div>
-          <div class="time-seg" style="width:50%;background:linear-gradient(90deg,#4f46e5,#818cf8);">Week 7 · SCA (pip-audit), Secrets &amp; GitHub Gate (6.5 hrs)</div>
-        </div>
-        <div class="time-grid">
-          <div class="time-slot">
-            <strong style="color:var(--emerald)">Week 6 · SAST &amp; Secure Coding (6.5 hrs)</strong>
-            <span>• Watch SAST/DAST/SCA + Semgrep tutorials (<code>45m</code>)<br/>• Practice writing/running rules in Semgrep Playground (<code>1h 30m</code>)<br/>• Run Bandit &amp; Semgrep locally on sample buggy code + practice True/False Positive triage (<code>4h 15m</code>)</span>
-          </div>
-          <div class="time-slot">
-            <strong style="color:var(--indigo)">Week 7 · SCA, Secrets &amp; CI Gate (6.5 hrs)</strong>
-            <span>• Watch GitHub Secret Protection &amp; Gitleaks + read Supply Chain &amp; CI/CD Cheat Sheets (<code>1h 15m</code>)<br/>• Run <code>pip-audit</code> &amp; Gitleaks on Lab 2 repo, fix CVEs, and wire up <code>security-gate.yml</code> (<code>5h 15m</code>)</span>
-          </div>
-        </div>
-      </section>
+ <!-- 2-WEEK TIME BREAKDOWN -->
+ <section class="time-budget-card">
+ <div class="time-budget-head"><strong class="outfit" style="font-size:16.5px;">Weeks 6–7 Study Schedule (13.0 Hours Total · ~6.5 hrs/week)</strong>
+ <span class="badge badge-emerald">Week 6: SAST &amp; Secure Patterns · Week 7: SCA, Secrets &amp; CI Gate</span>
+ </div>
+ <div class="time-seg-bar"><div class="time-seg" style="width:50%;background:linear-gradient(90deg,#059669,#34d399);">Week 6 · SAST (Semgrep/Bandit) &amp; Triage (6.5 hrs)</div>
+ <div class="time-seg" style="width:50%;background:linear-gradient(90deg,#4f46e5,#818cf8);">Week 7 · SCA (pip-audit), Secrets &amp; GitHub Gate (6.5 hrs)</div>
+ </div>
+ <div class="time-grid"><div class="time-slot"><strong style="color:var(--emerald)">Week 6 · SAST &amp; Secure Coding (6.5 hrs)</strong>
+ <span>• Watch SAST/DAST/SCA + Semgrep tutorials (<code>45m</code>)<br/>• Practice writing/running rules in Semgrep Playground (<code>1h 30m</code>)<br/>• Run Bandit &amp; Semgrep locally on sample buggy code + practice True/False Positive triage (<code>4h 15m</code>)</span>
+ </div>
+ <div class="time-slot"><strong style="color:var(--indigo)">Week 7 · SCA, Secrets &amp; CI Gate (6.5 hrs)</strong>
+ <span>• Watch GitHub Secret Protection &amp; Gitleaks + read Supply Chain &amp; CI/CD Cheat Sheets (<code>1h 15m</code>)<br/>• Run <code>pip-audit</code> &amp; Gitleaks on Lab 2 repo, fix CVEs, and wire up <code>security-gate.yml</code> (<code>5h 15m</code>)</span>
+ </div>
+ </div>
+ </section>
 
-      <!-- 5-STAGE SECURE SDLC PIPELINE -->
-      <section class="section-block">
-        <div class="section-title">⛓️ 1. The 5-Stage Automated PR Security Pipeline</div>
-        <div class="grid-4" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">
-          <div class="card" style="padding:16px;">
-            <span class="badge badge-cyan">Stage 1</span>
-            <h3 style="margin-top:6px;font-size:15px;">Pull Request</h3>
-            <p style="font-size:13px;">Developer pushes feature branch + diff; triggers CI workflow.</p>
-          </div>
-          <div class="card" style="padding:16px;">
-            <span class="badge badge-rose">Stage 2</span>
-            <h3 style="margin-top:6px;font-size:15px;">Secrets Scan</h3>
-            <p style="font-size:13px;">Gitleaks / GitHub Secret Scanning blocks tokens &amp; private keys in seconds.</p>
-          </div>
-          <div class="card" style="padding:16px;">
-            <span class="badge badge-emerald">Stage 3</span>
-            <h3 style="margin-top:6px;font-size:15px;">SAST + Pytest</h3>
-            <p style="font-size:13px;">Semgrep &amp; Bandit scan AST code patterns (`eval`, `shell=True`, SQLi).</p>
-          </div>
-          <div class="card" style="padding:16px;">
-            <span class="badge badge-amber">Stage 4</span>
-            <h3 style="margin-top:6px;font-size:15px;">SCA / Deps</h3>
-            <p style="font-size:13px;"><code>pip-audit</code> / Dependabot checks lockfiles against known NVD CVEs.</p>
-          </div>
-          <div class="card" style="padding:16px;">
-            <span class="badge badge-purple">Stage 5</span>
-            <h3 style="margin-top:6px;font-size:15px;">Gate &amp; Merge</h3>
-            <p style="font-size:13px;">High/Critical findings block merge; human reviewer signs off clean PR.</p>
-          </div>
-        </div>
-      </section>
+ <!-- 5-STAGE SECURE SDLC PIPELINE -->
+ <section class="section-block">
+ <div class="section-title">1. The 5-Stage Automated PR Security Pipeline</div>
+ <div class="grid-4" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));"><div class="card" style="padding:16px;"><span class="badge badge-cyan">Stage 1</span>
+ <h3 style="margin-top:6px;font-size:15px;">Pull Request</h3>
+ <p style="font-size:13px;">Developer pushes feature branch + diff; triggers CI workflow.</p>
+ </div>
+ <div class="card" style="padding:16px;"><span class="badge badge-rose">Stage 2</span>
+ <h3 style="margin-top:6px;font-size:15px;">Secrets Scan</h3>
+ <p style="font-size:13px;">Gitleaks / GitHub Secret Scanning blocks tokens &amp; private keys in seconds.</p>
+ </div>
+ <div class="card" style="padding:16px;"><span class="badge badge-emerald">Stage 3</span>
+ <h3 style="margin-top:6px;font-size:15px;">SAST + Pytest</h3>
+ <p style="font-size:13px;">Semgrep &amp; Bandit scan AST code patterns (`eval`, `shell=True`, SQLi).</p>
+ </div>
+ <div class="card" style="padding:16px;"><span class="badge badge-amber">Stage 4</span>
+ <h3 style="margin-top:6px;font-size:15px;">SCA / Deps</h3>
+ <p style="font-size:13px;"><code>pip-audit</code> / Dependabot checks lockfiles against known NVD CVEs.</p>
+ </div>
+ <div class="card" style="padding:16px;"><span class="badge badge-purple">Stage 5</span>
+ <h3 style="margin-top:6px;font-size:15px;">Gate &amp; Merge</h3>
+ <p style="font-size:13px;">High/Critical findings block merge; human reviewer signs off clean PR.</p>
+ </div>
+ </div>
+ </section>
 
-      <!-- CORE CONCEPTS -->
-      <section class="section-block">
-        <div class="section-title">🧠 2. Core Tool Categories &amp; Secure Coding Patterns</div>
-        <div class="grid-2">
-          <div class="card">
-            <h3>🔍 SAST vs. SCA vs. DAST (Know for Every Interview!)</h3>
-            <ul>
-              <li><strong>SAST (Static Application Security Testing):</strong> Scans your own 1st-party source code <em>without running it</em> (<strong>Semgrep, Bandit, CodeQL, ESLint-plugin-security</strong>). Runs in seconds inside PRs; catches unsafe sinks like <code>eval()</code>, <code>subprocess(..., shell=True)</code>, or hardcoded secrets.</li>
-              <li><strong>SCA (Software Composition Analysis):</strong> Modern apps are ~80% open-source libraries! SCA tools (<strong><code>pip-audit</code>, <code>npm audit</code>, Trivy, Dependabot</strong>) inspect <code>requirements.txt</code> / <code>package-lock.json</code> for known CVEs and license risks.</li>
-              <li><strong>DAST (Dynamic Testing):</strong> Tests a <em>running</em> staging application from outside over HTTP (<strong>OWASP ZAP, Nuclei</strong>) to catch runtime misconfigurations &amp; missing security headers.</li>
-            </ul>
-          </div>
+ <!-- CORE CONCEPTS -->
+ <section class="section-block">
+ <div class="section-title">2. Core Tool Categories &amp; Secure Coding Patterns</div>
+ <div class="grid-2"><div class="card"><h3>SAST vs. SCA vs. DAST (Know for Every Interview!)</h3>
+ <ul>
+ <li><strong>SAST (Static Application Security Testing):</strong> Scans your own 1st-party source code <em>without running it</em> (<strong>Semgrep, Bandit, CodeQL, ESLint-plugin-security</strong>). Runs in seconds inside PRs; catches unsafe sinks like <code>eval()</code>, <code>subprocess(..., shell=True)</code>, or hardcoded secrets.</li>
+ <li><strong>SCA (Software Composition Analysis):</strong> Modern apps are ~80% open-source libraries! SCA tools (<strong><code>pip-audit</code>, <code>npm audit</code>, Trivy, Dependabot</strong>) inspect <code>requirements.txt</code> / <code>package-lock.json</code> for known CVEs and license risks.</li>
+ <li><strong>DAST (Dynamic Testing):</strong> Tests a <em>running</em> staging application from outside over HTTP (<strong>OWASP ZAP, Nuclei</strong>) to catch runtime misconfigurations &amp; missing security headers.</li>
+ </ul>
+ </div>
 
-          <div class="card">
-            <h3>🛡️ High-Signal Triage &amp; Secure Coding Defaults</h3>
-            <ul>
-              <li><strong>True Positive vs. False Positive:</strong> Developers hate noisy security teams! Before filing a ticket, verify <strong>Reachability</strong>: does untrusted user input actually reach the flagged line, or is it a hardcoded string inside <code>tests/</code>?</li>
-              <li><strong>Path Traversal Prevention:</strong> Never do <code>open("/uploads/" + filename)</code> (`../../etc/passwd` escapes the folder!). Resolve canonical path via <code>Path(base).joinpath(name).resolve()</code> and verify <code>.is_relative_to(base)</code>.</li>
-              <li><strong>Never Roll Custom Crypto:</strong> Use OS CSPRNG (`secrets.token_urlsafe(32)` instead of `random.random()`), TLS 1.3, and AES-GCM / Fernet from established libraries.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
+ <div class="card"><h3>High-Signal Triage &amp; Secure Coding Defaults</h3>
+ <ul>
+ <li><strong>True Positive vs. False Positive:</strong> Developers hate noisy security teams! Before filing a ticket, verify <strong>Reachability</strong>: does untrusted user input actually reach the flagged line, or is it a hardcoded string inside <code>tests/</code>?</li>
+ <li><strong>Path Traversal Prevention:</strong> Never do <code>open("/uploads/" + filename)</code> (`../../etc/passwd` escapes the folder!). Resolve canonical path via <code>Path(base).joinpath(name).resolve()</code> and verify <code>.is_relative_to(base)</code>.</li>
+ <li><strong>Never Roll Custom Crypto:</strong> Use OS CSPRNG (`secrets.token_urlsafe(32)` instead of `random.random()`), TLS 1.3, and AES-GCM / Fernet from established libraries.</li>
+ </ul>
+ </div>
+ </div>
+ </section>
 
-      <!-- INTERACTIVE TRIAGE WORKBENCH -->
-      <section class="section-block">
-        <div class="section-title">🎮 3. Interactive Scanner Finding Triage Workbench</div>
-        <p class="section-sub">Practice the exact Track 2 Mastery skill! Inspect each of the 5 scanner alerts below and classify it as a <strong>🚨 True Positive (Fix Now)</strong> or <strong>⚪ False Positive / Test Noise</strong>.</p>
+ <!-- INTERACTIVE TRIAGE WORKBENCH -->
+ <section class="section-block">
+ <div class="section-title">3. Interactive Scanner Finding Triage Workbench</div>
+ <p class="section-sub">Practice the exact Track 2 Mastery skill! Inspect each of the 5 scanner alerts below and classify it as a <strong>True Positive (Fix Now)</strong> or <strong>False Positive / Test Noise</strong>.</p>
 
-        <div class="playground-box">
-          <div class="tab-bar" id="triage-tabs">
-            <button class="tab-btn active" onclick="loadFinding(0, this)">Finding #1 (Bandit B602)</button>
-            <button class="tab-btn" onclick="loadFinding(1, this)">Finding #2 (Gitleaks)</button>
-            <button class="tab-btn" onclick="loadFinding(2, this)">Finding #3 (Semgrep SQL)</button>
-            <button class="tab-btn" onclick="loadFinding(3, this)">Finding #4 (Bandit B307)</button>
-            <button class="tab-btn" onclick="loadFinding(4, this)">Finding #5 (pip-audit CVE)</button>
-          </div>
-          <div id="triage-panel"></div>
-        </div>
-      </section>
+ <div class="playground-box"><div class="tab-bar" id="triage-tabs"><button class="tab-btn active" onclick="loadFinding(0, this)">Finding #1 (Bandit B602)</button>
+ <button class="tab-btn" onclick="loadFinding(1, this)">Finding #2 (Gitleaks)</button>
+ <button class="tab-btn" onclick="loadFinding(2, this)">Finding #3 (Semgrep SQL)</button>
+ <button class="tab-btn" onclick="loadFinding(3, this)">Finding #4 (Bandit B307)</button>
+ <button class="tab-btn" onclick="loadFinding(4, this)">Finding #5 (pip-audit CVE)</button>
+ </div>
+ <div id="triage-panel"></div>
+ </div>
+ </section>
 
-      <!-- EMBEDDED YOUTUBE VIDEOS -->
-      <section class="section-block">
-        <div class="section-title">🎥 4. Embedded Code Security &amp; DevSecOps Tutorials (~1h 05m)</div>
-        <div class="video-grid">
-          <div class="video-card">
-            <div class="video-stage">
-              <div class="video-poster" onclick="playYouTube('dLmFDlyR8Zo', this)">
-                <img src="https://i.ytimg.com/vi/dLmFDlyR8Zo/hqdefault.jpg" alt="SAST DAST SCA Explained" loading="lazy" />
-                <div class="play-btn-overlay"><div class="play-circle">▶</div></div>
-                <span class="video-duration-pill">⏱ 16 min</span>
-              </div>
-            </div>
-            <div class="video-body">
-              <span class="video-channel">Abhishek Veeramalla</span>
-              <h4>1. You Will Never Forget SAST, DAST, and SCA After This</h4>
-              <p>Crystal-clear pipeline walkthrough showing exactly where SAST, SCA, Secret Scanning, and DAST sit in a CI/CD workflow.</p>
-              <div class="video-actions">
-                <span class="badge badge-emerald">Core SDLC</span>
-                <a class="yt-ext-link" href="https://www.youtube.com/watch?v=dLmFDlyR8Zo" target="_blank" rel="noopener">↗ YouTube</a>
-              </div>
-            </div>
-          </div>
+ <!-- EMBEDDED YOUTUBE VIDEOS -->
+ <section class="section-block">
+ <div class="section-title">4. Embedded Code Security &amp; DevSecOps Tutorials (~1h 05m)</div>
+ <div class="video-grid"><div class="video-card"><div class="video-stage"><div class="video-poster" onclick="playYouTube('dLmFDlyR8Zo', this)"><img src="https://i.ytimg.com/vi/dLmFDlyR8Zo/hqdefault.jpg" alt="SAST DAST SCA Explained" loading="lazy" />
+ <div class="play-btn-overlay"><div class="play-circle">&#9654;</div></div>
+ <span class="video-duration-pill">16 min</span>
+ </div>
+ </div>
+ <div class="video-body"><span class="video-channel">Abhishek Veeramalla</span>
+ <h4>1. You Will Never Forget SAST, DAST, and SCA After This</h4>
+ <p>Crystal-clear pipeline walkthrough showing exactly where SAST, SCA, Secret Scanning, and DAST sit in a CI/CD workflow.</p>
+ <div class="video-actions"><span class="badge badge-emerald">Core SDLC</span>
+ <a class="yt-ext-link" href="https://www.youtube.com/watch?v=dLmFDlyR8Zo" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+ </div>
+ </div>
+ </div>
 
-          <div class="video-card">
-            <div class="video-stage">
-              <div class="video-poster" onclick="playYouTube('vMhDkt5JNN0', this)">
-                <img src="https://i.ytimg.com/vi/vMhDkt5JNN0/hqdefault.jpg" alt="GitHub Secret Protection" loading="lazy" />
-                <div class="play-btn-overlay"><div class="play-circle">▶</div></div>
-                <span class="video-duration-pill">⏱ 12 min</span>
-              </div>
-            </div>
-            <div class="video-body">
-              <span class="video-channel">GitHub Official</span>
-              <h4>2. Introduction to Secret Leaks &amp; GitHub Push Protection</h4>
-              <p>How secret leaks happen in commits and how push protection stops tokens before they ever reach remote servers.</p>
-              <div class="video-actions">
-                <span class="badge badge-rose">Secret Hygiene</span>
-                <a class="yt-ext-link" href="https://www.youtube.com/watch?v=vMhDkt5JNN0" target="_blank" rel="noopener">↗ YouTube</a>
-              </div>
-            </div>
-          </div>
+ <div class="video-card"><div class="video-stage"><div class="video-poster" onclick="playYouTube('vMhDkt5JNN0', this)"><img src="https://i.ytimg.com/vi/vMhDkt5JNN0/hqdefault.jpg" alt="GitHub Secret Protection" loading="lazy" />
+ <div class="play-btn-overlay"><div class="play-circle">&#9654;</div></div>
+ <span class="video-duration-pill">12 min</span>
+ </div>
+ </div>
+ <div class="video-body"><span class="video-channel">GitHub Official</span>
+ <h4>2. Introduction to Secret Leaks &amp; GitHub Push Protection</h4>
+ <p>How secret leaks happen in commits and how push protection stops tokens before they ever reach remote servers.</p>
+ <div class="video-actions"><span class="badge badge-rose">Secret Hygiene</span>
+ <a class="yt-ext-link" href="https://www.youtube.com/watch?v=vMhDkt5JNN0" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+ </div>
+ </div>
+ </div>
 
-          <div class="video-card">
-            <div class="video-stage">
-              <div class="video-poster" onclick="playYouTube('0UQC3Mue9rk', this)">
-                <img src="https://i.ytimg.com/vi/0UQC3Mue9rk/hqdefault.jpg" alt="Semgrep SAST Tutorial" loading="lazy" />
-                <div class="play-btn-overlay"><div class="play-circle">▶</div></div>
-                <span class="video-duration-pill">⏱ 18 min</span>
-              </div>
-            </div>
-            <div class="video-body">
-              <span class="video-channel">AppSec Hands-On</span>
-              <h4>3. What Is Semgrep? Running Fast SAST Scans on Real Code</h4>
-              <p>Install and run Semgrep CLI rulesets to catch insecure patterns across Python and JavaScript repositories in seconds.</p>
-              <div class="video-actions">
-                <span class="badge badge-cyan">SAST Lab</span>
-                <a class="yt-ext-link" href="https://www.youtube.com/watch?v=0UQC3Mue9rk" target="_blank" rel="noopener">↗ YouTube</a>
-              </div>
-            </div>
-          </div>
+ <div class="video-card"><div class="video-stage"><div class="video-poster" onclick="playYouTube('0UQC3Mue9rk', this)"><img src="https://i.ytimg.com/vi/0UQC3Mue9rk/hqdefault.jpg" alt="Semgrep SAST Tutorial" loading="lazy" />
+ <div class="play-btn-overlay"><div class="play-circle">&#9654;</div></div>
+ <span class="video-duration-pill">18 min</span>
+ </div>
+ </div>
+ <div class="video-body"><span class="video-channel">AppSec Hands-On</span>
+ <h4>3. What Is Semgrep? Running Fast SAST Scans on Real Code</h4>
+ <p>Install and run Semgrep CLI rulesets to catch insecure patterns across Python and JavaScript repositories in seconds.</p>
+ <div class="video-actions"><span class="badge badge-cyan">SAST Lab</span>
+ <a class="yt-ext-link" href="https://www.youtube.com/watch?v=0UQC3Mue9rk" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+ </div>
+ </div>
+ </div>
 
-          <div class="video-card">
-            <div class="video-stage">
-              <div class="video-poster" onclick="playYouTube('48W0zIUrS4k', this)">
-                <img src="https://i.ytimg.com/vi/48W0zIUrS4k/hqdefault.jpg" alt="Gitleaks Tutorial" loading="lazy" />
-                <div class="play-btn-overlay"><div class="play-circle">▶</div></div>
-                <span class="video-duration-pill">⏱ 15 min</span>
-              </div>
-            </div>
-            <div class="video-body">
-              <span class="video-channel">DevSecOps Tooling</span>
-              <h4>4. Gitleaks Overview: Detect &amp; Audit Secrets Across Git History</h4>
-              <p>Scan both staged commits and historical Git logs for leaked credentials and wire Gitleaks into GitHub Actions.</p>
-              <div class="video-actions">
-                <span class="badge badge-purple">Git Audit</span>
-                <a class="yt-ext-link" href="https://www.youtube.com/watch?v=48W0zIUrS4k" target="_blank" rel="noopener">↗ YouTube</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+ <div class="video-card"><div class="video-stage"><div class="video-poster" onclick="playYouTube('48W0zIUrS4k', this)"><img src="https://i.ytimg.com/vi/48W0zIUrS4k/hqdefault.jpg" alt="Gitleaks Tutorial" loading="lazy" />
+ <div class="play-btn-overlay"><div class="play-circle">&#9654;</div></div>
+ <span class="video-duration-pill">15 min</span>
+ </div>
+ </div>
+ <div class="video-body"><span class="video-channel">DevSecOps Tooling</span>
+ <h4>4. Gitleaks Overview: Detect &amp; Audit Secrets Across Git History</h4>
+ <p>Scan both staged commits and historical Git logs for leaked credentials and wire Gitleaks into GitHub Actions.</p>
+ <div class="video-actions"><span class="badge badge-purple">Git Audit</span>
+ <a class="yt-ext-link" href="https://www.youtube.com/watch?v=48W0zIUrS4k" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
 
-      <!-- GITHUB REPOS + SUPPLY CHAIN DOCS -->
-      <section class="section-block">
-        <div class="section-title">💻 5. Open-Source Scanner Repos &amp; Secure CI/CD References</div>
-        <div class="grid-2" style="margin-bottom:16px;">
-          <a class="pdf-vault-item" href="https://cloud.google.com/software-supply-chain-security/docs/overview" target="_blank" rel="noopener">
-            <div><strong class="outfit">📘 DevSecOps &amp; Software Supply Chain Security</strong><div style="font-size:12.5px;color:var(--muted);">Google Cloud Security Architecture · 10 min read</div></div>
-            <span class="badge badge-purple">Cloud Docs ↗</span>
-          </a>
-          <a class="pdf-vault-item" href="https://cheatsheetseries.owasp.org/cheatsheets/CI_CD_Security_Cheat_Sheet.html" target="_blank" rel="noopener">
-            <div><strong class="outfit">📘 OWASP CI/CD Pipeline Security Cheat Sheet</strong><div style="font-size:12.5px;color:var(--muted);">OWASP Foundation · Hardening GitHub Actions &amp; gates</div></div>
-            <span class="badge badge-purple">OWASP Guide ↗</span>
-          </a>
-        </div>
+ <!-- GITHUB REPOS + SUPPLY CHAIN DOCS -->
+ <section class="section-block">
+ <div class="section-title">5. Open-Source Scanner Repos &amp; Secure CI/CD References</div>
+ <div class="grid-2" style="margin-bottom:16px;"><a class="pdf-vault-item" href="https://cloud.google.com/software-supply-chain-security/docs/overview" target="_blank" rel="noopener">
+ <div><strong class="outfit">DevSecOps &amp; Software Supply Chain Security</strong><div style="font-size:12.5px;color:var(--muted);">Google Cloud Security Architecture · 10 min read</div></div>
+ <span class="badge badge-purple">Cloud Docs ↗</span>
+ </a>
+ <a class="pdf-vault-item" href="https://cheatsheetseries.owasp.org/cheatsheets/CI_CD_Security_Cheat_Sheet.html" target="_blank" rel="noopener">
+ <div><strong class="outfit">OWASP CI/CD Pipeline Security Cheat Sheet</strong><div style="font-size:12.5px;color:var(--muted);">OWASP Foundation · Hardening GitHub Actions &amp; gates</div></div>
+ <span class="badge badge-purple">OWASP Guide ↗</span>
+ </a>
+ </div>
 
-        <div class="repo-grid">
-          <a class="repo-card" href="https://semgrep.dev/playground/new" target="_blank" rel="noopener">
-            <div class="repo-top"><span class="repo-name">semgrep/semgrep (+ Live Playground)</span><span class="badge badge-emerald">★ 11k+ SAST</span></div>
-            <p class="repo-desc">Zero-install browser playground! Test writing pattern rules like <code>eval(...)</code> and see instant AST matches.</p>
-            <div class="repo-meta"><span>⏱ 30 min hands-on</span><span>↗ Open Playground</span></div>
-          </a>
-          <a class="repo-card" href="https://github.com/PyCQA/bandit" target="_blank" rel="noopener">
-            <div class="repo-top"><span class="repo-name">PyCQA/bandit</span><span class="badge badge-cyan">Python SAST</span></div>
-            <p class="repo-desc">Lightweight Python security linter (`pip install bandit && bandit -r .`) built specifically for catching dangerous Python calls.</p>
-            <div class="repo-meta"><span>⏱ Used in Lab 2</span><span>↗ GitHub Repo</span></div>
-          </a>
-          <a class="repo-card" href="https://github.com/pypa/pip-audit" target="_blank" rel="noopener">
-            <div class="repo-top"><span class="repo-name">pypa/pip-audit</span><span class="badge badge-amber">Python SCA</span></div>
-            <p class="repo-desc">Official Python Packaging Authority tool (`pip-audit -r requirements.txt`) auditing dependencies against the OSV vulnerability DB.</p>
-            <div class="repo-meta"><span>⏱ Used in Lab 2</span><span>↗ GitHub Repo</span></div>
-          </a>
-          <a class="repo-card" href="https://github.com/gitleaks/gitleaks" target="_blank" rel="noopener">
-            <div class="repo-top"><span class="repo-name">gitleaks/gitleaks</span><span class="badge badge-rose">★ 18k+ Secrets</span></div>
-            <p class="repo-desc">Fastest open-source secret scanner for Git repos, pre-commit hooks, and GitHub Actions CI pipelines.</p>
-            <div class="repo-meta"><span>⏱ CI Gate Tool</span><span>↗ GitHub Repo</span></div>
-          </a>
-        </div>
-      </section>
+ <div class="repo-grid"><a class="repo-card" href="https://semgrep.dev/playground/new" target="_blank" rel="noopener">
+ <div class="repo-top"><span class="repo-name">semgrep/semgrep (+ Live Playground)</span><span class="badge badge-emerald">11k+ SAST</span></div>
+ <p class="repo-desc">Zero-install browser playground! Test writing pattern rules like <code>eval(...)</code> and see instant AST matches.</p>
+ <div class="repo-meta"><span>30 min hands-on</span><span>↗ Open Playground</span></div>
+ </a>
+ <a class="repo-card" href="https://github.com/PyCQA/bandit" target="_blank" rel="noopener">
+ <div class="repo-top"><span class="repo-name">PyCQA/bandit</span><span class="badge badge-cyan">Python SAST</span></div>
+ <p class="repo-desc">Lightweight Python security linter (`pip install bandit && bandit -r .`) built specifically for catching dangerous Python calls.</p>
+ <div class="repo-meta"><span>Used in Lab 2</span><span>↗ GitHub Repo</span></div>
+ </a>
+ <a class="repo-card" href="https://github.com/pypa/pip-audit" target="_blank" rel="noopener">
+ <div class="repo-top"><span class="repo-name">pypa/pip-audit</span><span class="badge badge-amber">Python SCA</span></div>
+ <p class="repo-desc">Official Python Packaging Authority tool (`pip-audit -r requirements.txt`) auditing dependencies against the OSV vulnerability DB.</p>
+ <div class="repo-meta"><span>Used in Lab 2</span><span>↗ GitHub Repo</span></div>
+ </a>
+ <a class="repo-card" href="https://github.com/gitleaks/gitleaks" target="_blank" rel="noopener">
+ <div class="repo-top"><span class="repo-name">gitleaks/gitleaks</span><span class="badge badge-rose">18k+ Secrets</span></div>
+ <p class="repo-desc">Fastest open-source secret scanner for Git repos, pre-commit hooks, and GitHub Actions CI pipelines.</p>
+ <div class="repo-meta"><span>CI Gate Tool</span><span>↗ GitHub Repo</span></div>
+ </a>
+ </div>
+ </section>
 
-      <!-- HANDS-ON LAB 2 -->
-      <section class="section-block">
-        <div class="section-title">🧪 6. Antigravity Hands-On Lab 2: GitHub Actions Security Gate</div>
-        <div class="card">
-          <h3>Wire Up Bandit (SAST) + pip-audit (SCA) + Pytest in One CI Gate</h3>
-          <p style="margin-bottom:12px;">Install <code>pip install bandit pip-audit</code> in your lab venv, scan a sample repo containing hardcoded credentials, <code>subprocess(..., shell=True)</code>, and an old package (`werkzeug==2.2.2`), write a Markdown Triage Table, remediate the True Positives, and add this workflow:</p>
+ <!-- HANDS-ON LAB 2 -->
+ <section class="section-block">
+ <div class="section-title">6. Antigravity Hands-On Lab 2: GitHub Actions Security Gate</div>
+ <div class="card"><h3>Wire Up Bandit (SAST) + pip-audit (SCA) + Pytest in One CI Gate</h3>
+ <p style="margin-bottom:12px;">Install <code>pip install bandit pip-audit</code> in your lab venv, scan a sample repo containing hardcoded credentials, <code>subprocess(..., shell=True)</code>, and an old package (`werkzeug==2.2.2`), write a Markdown Triage Table, remediate the True Positives, and add this workflow:</p>
 
-          <div class="code-wrap">
-            <div class="code-header"><span>.github/workflows/security-gate.yml (Production-Style CI Gate)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-            <pre class="code-body">name: Secure SDLC Gate
+ <div class="code-wrap"><div class="code-header"><span>.github/workflows/security-gate.yml (Production-Style CI Gate)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+ <pre class="code-body">name: Secure SDLC Gate
 
 on:
-  pull_request:
-    branches: [ "main" ]
+ pull_request:
+ branches: [ "main" ]
 
 jobs:
-  security-checks:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+ security-checks:
+ runs-on: ubuntu-latest
+ steps:
+ - uses: actions/checkout@v4
+ with:
+ fetch-depth: 0
 
-      - name: 1. Gitleaks Secret Scan
-        uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+ - name: 1. Gitleaks Secret Scan
+ uses: gitleaks/gitleaks-action@v2
+ env:
+ GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+ - name: Set up Python 3.12
+ uses: actions/setup-python@v5
+ with:
+ python-version: "3.12"
 
-      - name: Install dependencies &amp; scanners
-        run: |
-          pip install -r requirements.txt
-          pip install bandit pip-audit pytest
+ - name: Install dependencies &amp; scanners
+ run: |
+ pip install -r requirements.txt
+ pip install bandit pip-audit pytest
 
-      - name: 2. SAST — Bandit High/Medium Severity Gate
-        run: bandit -r app/ -ll -ii
+ - name: 2. SAST — Bandit High/Medium Severity Gate
+ run: bandit -r app/ -ll -ii
 
-      - name: 3. SCA — pip-audit Known CVE Gate
-        run: pip-audit -r requirements.txt
+ - name: 3. SCA — pip-audit Known CVE Gate
+ run: pip-audit -r requirements.txt
 
-      - name: 4. Run Unit &amp; Negative Security Regression Tests
-        run: pytest -v</pre>
-          </div>
-        </div>
-      </section>
+ - name: 4. Run Unit &amp; Negative Security Regression Tests
+ run: pytest -v</pre>
+ </div>
+ </div>
+ </section>
 
-      <!-- MASTERY CHECKLIST -->
-      <section class="section-block">
-        <div class="checklist-card">
-          <div class="section-title" style="margin-bottom:6px;">✅ Track 2 Mastery Checklist</div>
-          <p class="section-sub" style="margin-bottom:12px;">Complete all 4 items to master Code Security!</p>
+ <!-- MASTERY CHECKLIST -->
+ <section class="section-block">
+ <div class="checklist-card"><div class="section-title" style="margin-bottom:6px;">Track 2 Mastery Checklist</div>
+ <p class="section-sub" style="margin-bottom:12px;">Complete all 4 items to master Code Security!</p>
 
-          <label class="check-row">
-            <input type="checkbox" class="mastery-cb" data-check-id="t2_1" />
-            <span class="check-text">Explain SAST vs. SCA vs. DAST clearly and identify the exact stage of the SDLC where each runs best.</span>
-          </label>
-          <label class="check-row">
-            <input type="checkbox" class="mastery-cb" data-check-id="t2_2" />
-            <span class="check-text">Triage 5 scanner findings into True Positives vs. False Positives with clear data-flow &amp; reachability reasoning.</span>
-          </label>
-          <label class="check-row">
-            <input type="checkbox" class="mastery-cb" data-check-id="t2_3" />
-            <span class="check-text">Remediate <code>eval()</code>, <code>subprocess(shell=True)</code>, and path traversal using safe Python standard-library APIs.</span>
-          </label>
-          <label class="check-row">
-            <input type="checkbox" class="mastery-cb" data-check-id="t2_4" />
-            <span class="check-text">Configure a GitHub Actions CI workflow that fails Pull Requests on leaked secrets, SAST bugs, or vulnerable dependencies.</span>
-          </label>
-        </div>
-      </section>
+ <label class="check-row">
+ <input type="checkbox" class="mastery-cb" data-check-id="t2_1" />
+ <span class="check-text">Explain SAST vs. SCA vs. DAST clearly and identify the exact stage of the SDLC where each runs best.</span>
+ </label>
+ <label class="check-row">
+ <input type="checkbox" class="mastery-cb" data-check-id="t2_2" />
+ <span class="check-text">Triage 5 scanner findings into True Positives vs. False Positives with clear data-flow &amp; reachability reasoning.</span>
+ </label>
+ <label class="check-row">
+ <input type="checkbox" class="mastery-cb" data-check-id="t2_3" />
+ <span class="check-text">Remediate <code>eval()</code>, <code>subprocess(shell=True)</code>, and path traversal using safe Python standard-library APIs.</span>
+ </label>
+ <label class="check-row">
+ <input type="checkbox" class="mastery-cb" data-check-id="t2_4" />
+ <span class="check-text">Configure a GitHub Actions CI workflow that fails Pull Requests on leaked secrets, SAST bugs, or vulnerable dependencies.</span>
+ </label>
+ </div>
+ </section>
 
-      <div id="module-footer-nav" class="module-nav-footer"></div>
-    </main>
-  </div>
+ <div id="module-footer-nav" class="module-nav-footer"></div>
+ </main>
+ </div>
 </div>
 
 <script src="./assets/academy.js"></script>
 <script>
-  const FINDINGS = [
-    {
-      tool: "Bandit B602 · High Severity",
-      file: "app/diagnostics.py:19",
-      snippet: `@app.get("/ping")\ndef ping_host(host: str):\n    return subprocess.check_output(f"ping -c 1 {host}", shell=True)`,
-      correct: "tp",
-      explain: "🚨 TRUE POSITIVE (Critical OS Command Injection!): Untrusted query param `host` flows directly into `shell=True`. Passing `8.8.8.8; cat /etc/passwd` runs arbitrary shell commands! Fix: pass a list `['ping', '-c', '1', host]` with `shell=False` + strict IP/hostname validation."
-    },
-    {
-      tool: "Gitleaks · Generic API Key Rule",
-      file: "tests/test_auth.py:8",
-      snippet: `MOCK_JWT_SECRET = "unit-test-dummy-key-do-not-use-in-prod-0000"`,
-      correct: "fp",
-      explain: "⚪ FALSE POSITIVE: Located inside `tests/test_auth.py` purely for offline unit tests—never used in production or valid against any live service. Add `# gitleaks:allow` or scope `.gitleaks.toml` allowlists for `tests/` fixtures while keeping real prod secret checks active!"
-    },
-    {
-      tool: "Semgrep · python.sqlalchemy.raw-query",
-      file: "app/reports.py:42",
-      snippet: `SORT_COLUMNS = {"created_at": "created_at", "title": "title"}\ncol = SORT_COLUMNS.get(user_sort, "created_at")\ndb.execute(f"SELECT id, title FROM notes ORDER BY {col} DESC")`,
-      correct: "fp",
-      explain: "⚪ FALSE POSITIVE (Mitigated via Strict Allowlist): Even though an f-string is used (because SQL column names in `ORDER BY` cannot use `?` bind params), `col` can ONLY ever equal `'created_at'` or `'title'` from the hardcoded `SORT_COLUMNS` dictionary—attacker input never touches SQL!"
-    },
-    {
-      tool: "Bandit B307 · Use of insecure eval()",
-      file: "app/calculator.py:14",
-      snippet: `@app.post("/calc")\ndef calculate(expr: str):\n    return {"result": eval(expr)}`,
-      correct: "tp",
-      explain: "🚨 TRUE POSITIVE (Critical Remote Code Execution!): Calling Python `eval()` on user input allows `__import__('os').system('whoami')`! Fix: parse numbers safely or use `ast.literal_eval()` / a dedicated math parser."
-    },
-    {
-      tool: "pip-audit · CVE-2023-45803 (urllib3)",
-      file: "requirements.txt (urllib3==1.26.15)",
-      snippet: `urllib3==1.26.15  -> Known vulnerability: Authorization header leak on cross-origin redirect`,
-      correct: "tp",
-      explain: "🚨 TRUE POSITIVE (Actionable Dependency Upgrade): `urllib3` is shipped in production `requirements.txt` and Upgrading to `urllib3>=2.0.7` (or `1.26.18`) is a clean, non-breaking 1-line patch that keeps your SCA gate green."
-    }
-  ];
+ const FINDINGS = [
+ {
+ tool: "Bandit B602 · High Severity",
+ file: "app/diagnostics.py:19",
+ snippet: `@app.get("/ping")\ndef ping_host(host: str):\n return subprocess.check_output(f"ping -c 1 {host}", shell=True)`,
+ correct: "tp",
+ explain: " TRUE POSITIVE (Critical OS Command Injection!): Untrusted query param `host` flows directly into `shell=True`. Passing `8.8.8.8; cat /etc/passwd` runs arbitrary shell commands! Fix: pass a list `['ping', '-c', '1', host]` with `shell=False` + strict IP/hostname validation."
+ },
+ {
+ tool: "Gitleaks · Generic API Key Rule",
+ file: "tests/test_auth.py:8",
+ snippet: `MOCK_JWT_SECRET = "unit-test-dummy-key-do-not-use-in-prod-0000"`,
+ correct: "fp",
+ explain: " FALSE POSITIVE: Located inside `tests/test_auth.py` purely for offline unit tests—never used in production or valid against any live service. Add `# gitleaks:allow` or scope `.gitleaks.toml` allowlists for `tests/` fixtures while keeping real prod secret checks active!"
+ },
+ {
+ tool: "Semgrep · python.sqlalchemy.raw-query",
+ file: "app/reports.py:42",
+ snippet: `SORT_COLUMNS = {"created_at": "created_at", "title": "title"}\ncol = SORT_COLUMNS.get(user_sort, "created_at")\ndb.execute(f"SELECT id, title FROM notes ORDER BY {col} DESC")`,
+ correct: "fp",
+ explain: " FALSE POSITIVE (Mitigated via Strict Allowlist): Even though an f-string is used (because SQL column names in `ORDER BY` cannot use `?` bind params), `col` can ONLY ever equal `'created_at'` or `'title'` from the hardcoded `SORT_COLUMNS` dictionary—attacker input never touches SQL!"
+ },
+ {
+ tool: "Bandit B307 · Use of insecure eval()",
+ file: "app/calculator.py:14",
+ snippet: `@app.post("/calc")\ndef calculate(expr: str):\n return {"result": eval(expr)}`,
+ correct: "tp",
+ explain: " TRUE POSITIVE (Critical Remote Code Execution!): Calling Python `eval()` on user input allows `__import__('os').system('whoami')`! Fix: parse numbers safely or use `ast.literal_eval()` / a dedicated math parser."
+ },
+ {
+ tool: "pip-audit · CVE-2023-45803 (urllib3)",
+ file: "requirements.txt (urllib3==1.26.15)",
+ snippet: `urllib3==1.26.15 -> Known vulnerability: Authorization header leak on cross-origin redirect`,
+ correct: "tp",
+ explain: " TRUE POSITIVE (Actionable Dependency Upgrade): `urllib3` is shipped in production `requirements.txt` and Upgrading to `urllib3>=2.0.7` (or `1.26.18`) is a clean, non-breaking 1-line patch that keeps your SCA gate green."
+ }
+ ];
 
-  let curFinding = 0;
+ let curFinding = 0;
 
-  function loadFinding(idx, btn) {
-    curFinding = idx;
-    document.querySelectorAll("#triage-tabs .tab-btn").forEach(b => b.classList.remove("active"));
-    if (btn) btn.classList.add("active");
-    const f = FINDINGS[idx];
-    document.getElementById("triage-panel").innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-        <span class="badge badge-amber">${f.tool}</span>
-        <code class="mono" style="font-size:12px;">${f.file}</code>
-      </div>
-      <div class="code-wrap">
-        <div class="code-header"><span>FLAGGED CODE / LOCKFILE SNIPPET</span></div>
-        <pre class="code-body">${f.snippet}</pre>
-      </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
-        <button class="action-btn" style="border-color:var(--rose);color:var(--rose)" onclick="gradeFinding('tp')">🚨 Classify: True Positive (Fix Required)</button>
-        <button class="action-btn" style="border-color:var(--cyan);color:var(--cyan)" onclick="gradeFinding('fp')">⚪ Classify: False Positive (Safe / Test Fixture)</button>
-      </div>
-      <div id="triage-verdict" style="margin-top:12px;"></div>
-    `;
-  }
+ function loadFinding(idx, btn) {
+ curFinding = idx;
+ document.querySelectorAll("#triage-tabs .tab-btn").forEach(b => b.classList.remove("active"));
+ if (btn) btn.classList.add("active");
+ const f = FINDINGS[idx];
+ document.getElementById("triage-panel").innerHTML = `
+ <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;"><span class="badge badge-amber">${f.tool}</span>
+ <code class="mono" style="font-size:12px;">${f.file}</code>
+ </div>
+ <div class="code-wrap"><div class="code-header"><span>FLAGGED CODE / LOCKFILE SNIPPET</span></div>
+ <pre class="code-body">${f.snippet}</pre>
+ </div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;"><button class="action-btn" style="border-color:var(--rose);color:var(--rose)" onclick="gradeFinding('tp')">Classify: True Positive (Fix Required)</button>
+ <button class="action-btn" style="border-color:var(--cyan);color:var(--cyan)" onclick="gradeFinding('fp')">Classify: False Positive (Safe / Test Fixture)</button>
+ </div>
+ <div id="triage-verdict" style="margin-top:12px;"></div>
+ `;
+ }
 
-  function gradeFinding(choice) {
-    const f = FINDINGS[curFinding];
-    const right = choice === f.correct;
-    document.getElementById("triage-verdict").innerHTML = `
-      <div class="${right ? 'tip-box' : 'warn-box'}" style="margin:0;">
-        <strong>${right ? '🎯 Spot On! Senior Triage Call:' : '💡 Look Closer at Reachability:'}</strong><br/>
-        ${f.explain}
-      </div>
-    `;
-  }
+ function gradeFinding(choice) {
+ const f = FINDINGS[curFinding];
+ const right = choice === f.correct;
+ document.getElementById("triage-verdict").innerHTML = `
+ <div class="${right ? 'tip-box' : 'warn-box'}" style="margin:0;"><strong>${right ? 'Correct assessment:' : 'Review reachability:'}</strong><br/>
+ ${f.explain}
+ </div>
+ `;
+ }
 
-  initAcademyPage("track-2");
-  loadFinding(0);
+ initAcademyPage("track-2");
+ loadFinding(0);
 </script>
 </body>
 </html>
