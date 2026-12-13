@@ -1,236 +1,347 @@
 /* ==========================================================================
-   Cybersecurity Skills — Google Skills Style Learning Path Engine
-   Zero-clutter Material 3 UI, Codelabs Step Rail, Lab Timer & Glossary
+   CyberSkills — Authentic Google Skills (skills.google) Learning Engine
+   Includes: 13 Full Activities/Courses, XP & Streak Gamification, Diamond
+   Skill Badges, Slim Material 3 Rail, Deep Navy Lab Header & Light/Dark Toggle
    ========================================================================== */
 
 window.ACADEMY_PAGES = [
   {
     id: "hub",
-    step: 1,
+    step: 0,
     num: "00",
-    type: "Overview",
-    group: "Learning Path",
-    title: "Path Overview & Lab Setup",
-    pace: "Orientation · 2 hours",
+    kind: "Dashboard",
+    featured: false,
+    group: "Overview",
+    title: "Dashboard & Learning Catalog",
+    pace: "13 Modules · 110 Hours Total",
     hours: 2,
-    skills: ["Workspace Safety", "Study Cadence", "Prompt Workflows"],
-    summary: "Configure your sandboxed local lab, explore the skill dependency graph, and customize your 12-week study pace.",
+    xp: 200,
+    desc: "Your central learning dashboard, study pace planner, skill badges, and full cybersecurity catalog.",
     href: "./index.html"
   },
+  /* --- 12-WEEK HANDS-ON ENGINEERING PATH --- */
   {
     id: "phase-0a",
-    step: 2,
+    step: 1,
     num: "0A",
-    type: "Course + Lab",
-    group: "Phase 0 · Foundations",
-    title: "Git & GitHub Basics",
-    pace: "Week 1 · 6 hours",
+    kind: "Lab",
+    featured: true,
+    group: "12-Week Engineering Path · Phase 0",
+    title: "Git, GitHub & Secret Hygiene",
+    pace: "6 hours · Week 1",
     hours: 6,
-    skills: ["Git Commits & Diffs", "Branch Protection", ".gitignore", "GitHub Actions"],
-    summary: "Master branching, pull request reviews, preventing secret leaks in Git history, and automated CI checks.",
+    xp: 500,
+    desc: "Master version control snapshots, pull request diffs, branch protection rules, .gitignore secret prevention, and GitHub Actions CI.",
     href: "./phase-0a-git-github.html"
   },
   {
     id: "phase-0b",
-    step: 3,
+    step: 2,
     num: "0B",
-    type: "Course + Lab",
-    group: "Phase 0 · Foundations",
-    title: "Coding & Negative Testing",
-    pace: "Week 2 · 6.5 hours",
+    kind: "Lab",
+    featured: true,
+    group: "12-Week Engineering Path · Phase 0",
+    title: "Python APIs, HTTP & Negative Testing",
+    pace: "6 hours 30 minutes · Week 2",
     hours: 6.5,
-    skills: ["Python & FastAPI", "HTTP Status Codes", "Pytest", "Negative Testing"],
-    summary: "Trace untrusted HTTP inputs through backend routes and write automated positive and hostile-input test suites.",
+    xp: 500,
+    desc: "Build a FastAPI service, trace untrusted HTTP requests from source to sink, and write automated positive and hostile-input pytest suites.",
     href: "./phase-0b-coding-testing.html"
   },
   {
     id: "phase-0c",
-    step: 4,
+    step: 3,
     num: "0C",
-    type: "Course + Lab",
-    group: "Phase 0 · Foundations",
-    title: "Cloud Basics (IAM & VPC)",
-    pace: "Week 3 · 6.5 hours",
+    kind: "Lab",
+    featured: false,
+    group: "12-Week Engineering Path · Phase 0",
+    title: "Cloud Primitives: IAM, VPC & Storage",
+    pace: "6 hours 30 minutes · Week 3",
     hours: 6.5,
-    skills: ["Shared Responsibility", "VPC & CIDR", "IAM Policies", "Least Privilege"],
-    summary: "Understand IaaS/PaaS/SaaS boundaries, public vs. private subnets, and least-privilege IAM JSON policies.",
+    xp: 500,
+    desc: "Audit IaaS/PaaS/SaaS shared responsibility, public vs. private VPC subnets, CIDR blocks, and least-privilege IAM JSON policies.",
     href: "./phase-0c-cloud-basics.html"
   },
   {
     id: "track-1",
-    step: 5,
+    step: 4,
     num: "T1",
-    type: "Security Track",
-    group: "Core Security Tracks",
-    title: "Application Security (AppSec)",
-    pace: "Weeks 4–5 · 13 hours",
+    kind: "Path",
+    featured: true,
+    group: "12-Week Engineering Path · Core Tracks",
+    title: "Application Security (OWASP & STRIDE)",
+    pace: "13 hours · Weeks 4–5",
     hours: 13,
-    skills: ["OWASP Top 10", "IDOR & SQLi", "AuthN / JWT", "STRIDE Threat Modeling"],
-    summary: "Reproduce IDOR, SQL injection, XSS, and SSRF locally, model threats with STRIDE, and verify fixes with regression tests.",
+    xp: 900,
+    desc: "Exploit and patch IDOR, SQL injection, XSS, CSRF, SSRF, and JWT pitfalls locally, backed by STRIDE threat modeling and regression tests.",
     href: "./track-1-appsec.html"
   },
   {
     id: "track-2",
-    step: 6,
+    step: 5,
     num: "T2",
-    type: "Security Track",
-    group: "Core Security Tracks",
-    title: "Code Security (Secure SDLC)",
-    pace: "Weeks 6–7 · 13 hours",
+    kind: "Path",
+    featured: true,
+    group: "12-Week Engineering Path · Core Tracks",
+    title: "Code Security & Secure SDLC Gates",
+    pace: "13 hours · Weeks 6–7",
     hours: 13,
-    skills: ["SAST (Semgrep/Bandit)", "SCA (pip-audit)", "Gitleaks", "Alert Triage"],
-    summary: "Build automated PR security gates and separate exploitable true positives from unreached false positives.",
+    xp: 900,
+    desc: "Automate Gitleaks secret scans, Bandit/Semgrep SAST, and pip-audit SCA inside GitHub Actions, and triage alerts by reachability.",
     href: "./track-2-codesec.html"
   },
   {
     id: "track-3",
-    step: 7,
+    step: 6,
     num: "T3",
-    type: "Security Track",
-    group: "Core Security Tracks",
-    title: "GRC & Compliance Engineering",
-    pace: "Weeks 8–9 · 12 hours",
+    kind: "Path",
+    featured: true,
+    group: "12-Week Engineering Path · Core Tracks",
+    title: "GRC, Risk Registers & Audit Automation",
+    pace: "12 hours · Weeks 8–9",
     hours: 12,
-    skills: ["Risk Register", "NIST CSF 2.0", "SOC 2 & ISO 27001", "Compliance-as-Code"],
-    summary: "Quantify cyber risk, map engineering controls to NIST CSF 2.0 and SOC 2, and script automated audit evidence checks.",
+    xp: 900,
+    desc: "Score SaaS risks (Likelihood × Impact), map technical controls to NIST CSF 2.0, SOC 2 & ISO 27001, and script Python compliance checks.",
     href: "./track-3-grc-compliance.html"
   },
   {
     id: "track-4",
-    step: 8,
+    step: 7,
     num: "T4",
-    type: "Security Track",
-    group: "Core Security Tracks",
-    title: "Cloud Security, IaC & SecOps",
-    pace: "Weeks 10–11 · 13 hours",
+    kind: "Path",
+    featured: false,
+    group: "12-Week Engineering Path · Core Tracks",
+    title: "Cloud Security, Terraform IaC & SIEM",
+    pace: "13 hours · Weeks 10–11",
     hours: 13,
-    skills: ["IAM Escalation", "Terraform & Checkov", "KMS Encryption", "Cloud Audit Logs"],
-    summary: "Eliminate wildcard IAM escalation paths, scan Terraform offline with Checkov, and wire Cloud Audit Logs into SIEM detection.",
+    xp: 900,
+    desc: "Block IAM privilege escalation, scan Terraform main.tf offline with Checkov, enforce KMS encryption, and monitor Cloud Audit Logs.",
     href: "./track-4-cloudsec.html"
   },
   {
     id: "capstone",
-    step: 9,
+    step: 8,
     num: "12",
-    type: "Capstone Lab",
-    group: "Portfolio Graduation",
-    title: "Capstone: Secure Notes SaaS",
-    pace: "Week 12 · 10 hours",
+    kind: "Lab",
+    featured: true,
+    group: "12-Week Engineering Path · Graduation",
+    title: "Capstone: Secure Notes SaaS & Interview",
+    pace: "10 hours · Week 12",
     hours: 10,
-    skills: ["End-to-End Portfolio", "CI Security Gate", "Hardened IaC", "Mock Interview"],
-    summary: "Combine secure API code, negative tests, CI scanners, hardened Terraform, and GRC compliance docs in one showcase repo.",
+    xp: 1200,
+    desc: "Assemble an end-to-end portfolio repo uniting secure API routes, CI security gates, hardened Terraform, and GRC compliance evidence.",
     href: "./week-12-capstone.html"
+  },
+  /* --- COMPLETE 4-COURSE CLOUD CYBERSECURITY CERTIFICATE DEEP DIVES --- */
+  {
+    id: "course-1",
+    step: 9,
+    num: "C1",
+    kind: "Course",
+    featured: true,
+    group: "Cloud Cybersecurity Deep-Dive Series",
+    title: "Course 1: Security Principles in Cloud Computing",
+    pace: "8 hours · 6 Deep-Dive Modules",
+    hours: 8,
+    xp: 800,
+    desc: "5 layers of trusted cloud infrastructure, multi-tenant Zero Trust, serverless & storage classes, defense-in-depth, supply chain shield & Terraform lab.",
+    href: "./course-1-cloud-security-principles.html"
+  },
+  {
+    id: "course-2",
+    step: 10,
+    num: "C2",
+    kind: "Course",
+    featured: true,
+    group: "Cloud Cybersecurity Deep-Dive Series",
+    title: "Course 2: Cloud Risk Management, Hierarchy & SAIF",
+    pace: "8 hours · 6 Deep-Dive Modules",
+    hours: 8,
+    xp: 800,
+    desc: "Cloud resource hierarchy inheritance, Org Policy constraints, NIST 800-53 compliance gap exemplars, CSPM, digital sovereignty & Secure AI Framework (SAIF).",
+    href: "./course-2-risk-compliance-governance.html"
+  },
+  {
+    id: "course-3",
+    step: 11,
+    num: "C3",
+    kind: "Course",
+    featured: true,
+    group: "Cloud Cybersecurity Deep-Dive Series",
+    title: "Course 3: Identity, Zero Trust, Containers & Encryption",
+    pace: "8 hours 30 minutes · 7 Modules",
+    hours: 8.5,
+    xp: 850,
+    desc: "CIA/AAA, MFA fallback breaches, predefined IAM roles, Access Context Manager, ephemerality & rehydration, container audit exemplar, KMS envelope encryption & PII.",
+    href: "./course-3-threats-identity-encryption.html"
+  },
+  {
+    id: "course-4",
+    step: 12,
+    num: "C4",
+    kind: "Course",
+    featured: true,
+    group: "Cloud Cybersecurity Deep-Dive Series",
+    title: "Course 4: SecOps, YARA-L Hunting, Forensics & BCDR",
+    pace: "8 hours 30 minutes · 7 Modules",
+    hours: 8.5,
+    xp: 850,
+    desc: "4 IR phases, Cloud Audit & VPC Flow logs, Cyber Kill Chain, RegEx & YARA-L v2.0 rules, digital evidence write-blocking, SOAR playbooks, RTO/RPO & VM Backup/DR.",
+    href: "./course-4-secops-incident-recovery.html"
   }
 ];
 
+window.SKILL_BADGES = [
+  { id: "b_foundations", title: "Phase 0 Foundations", req: ["phase-0a", "phase-0b", "phase-0c"], bg: "#fef0c7", color: "#d97706", icon: "terminal" },
+  { id: "b_appcode", title: "AppSec & SDLC Specialist", req: ["track-1", "track-2"], bg: "#e8f0fe", color: "#0b57d0", icon: "security" },
+  { id: "b_grccloud", title: "GRC & IaC Architect", req: ["track-3", "track-4"], bg: "#f3e8fd", color: "#7627bb", icon: "policy" },
+  { id: "b_cloudcert", title: "Cloud SecOps Master (C1–C4)", req: ["course-1", "course-2", "course-3", "course-4"], bg: "#e6f4ea", color: "#146c2e", icon: "cloud_done" }
+];
+
 window.CYBER_GLOSSARY = [
-  { term: "Working Directory vs. Staging Area vs. Commit", cat: "Phase 0A · Git", analogy: "Desk → Packing Box → Sealed Crate", def: "Working directory holds files you are editing; Staging (`git add`) selects changes for the next snapshot; Commit (`git commit`) records an immutable snapshot in Git history." },
-  { term: "Pull Request (PR) & Branch Protection", cat: "Phase 0A · Git", analogy: "Engineering Peer Inspection Gate", def: "A PR proposes merging a feature branch into `main`. Branch Protection enforces passing CI checks and peer review before merge—primary evidence for SOC 2 Change Management." },
-  { term: ".gitignore & Git History Persistence", cat: "Phase 0A · Secrets", analogy: "Shredding Today's Copy Doesn't Erase Yesterday's Archive", def: "`.gitignore` prevents untracked `.env` files from being staged. Once a secret is committed, deleting it in a later commit does NOT remove it from `.git` history—rotate the credential immediately." },
-  { term: "GitHub Actions (CI/CD)", cat: "Phase 0A/T2 · CI", analogy: "Automated Quality & Security Runner", def: "YAML workflows in `.github/workflows/` that boot a clean cloud runner on every `push` or `pull_request` to run unit tests, secret scans, SAST, and SCA." },
-  { term: "HTTP Methods & Status Codes", cat: "Phase 0B · Web", analogy: "Request Verbs + 3-Digit Outcomes", def: "`GET` reads, `POST` creates/computes, `PUT` updates, `DELETE` removes. `200` OK, `400` Bad Input, `401` Unauthenticated, `403` Authenticated but Forbidden, `404` Missing, `500` Server Error." },
-  { term: "Negative Security Testing", cat: "Phase 0B · Testing", analogy: "Crash-Testing Safety Controls Under Bad Inputs", def: "Automated `pytest` assertions verifying the API safely rejects empty tokens, negative IDs, oversized payloads, SQL metacharacters, and unauthorized callers." },
-  { term: "Shared Responsibility Model (IaaS / PaaS / SaaS)", cat: "Phase 0C · Cloud", analogy: "Plot of Land vs. Managed Apartment vs. Hotel", def: "Cloud providers secure physical data centers ('Security OF the Cloud'). Customers always own data, IAM identities, and access rules ('Security IN the Cloud')." },
-  { term: "VPC, Subnets & CIDR (0.0.0.0/0)", cat: "Phase 0C · Cloud", analogy: "Private Campus with Public Lobby & Internal Vault", def: "A VPC isolates cloud networking. Public subnets hold load balancers; private subnets isolate databases. `10.0.0.0/16` is private; `0.0.0.0/0` matches every IP on the internet." },
-  { term: "IAM Least Privilege & Temporary Roles", cat: "Phase 0C/T4 · IAM", analogy: "Time-Boxed Visitor Badge vs. Permanent Master Key", def: "Grant only exact actions on specific resource ARNs (never `*:*`), using short-lived IAM Roles / Workload Identity instead of long-lived static API keys." },
-  { term: "CIA Triad & AAA", cat: "Cloud Security", analogy: "Core Data Properties + Access Pillars", def: "Confidentiality, Integrity, Availability. AAA = Authentication (identity), Authorization (permissions), Auditing (tamper-evident logs)." },
-  { term: "Trust Boundary", cat: "Architecture", analogy: "Security Checkpoint Between Untrusted & Trusted Zones", def: "Any boundary where execution or data crosses from lower trust (internet/browser) to higher trust (API service/private DB). Every boundary requires strict validation and auth." },
-  { term: "AuthN vs. AuthZ", cat: "Track 1 · AppSec", analogy: "Identity Verification vs. Permission Enforcement", def: "Authentication (AuthN) verifies who you are (Argon2 password, MFA, SSO). Authorization (AuthZ) enforces what resources you may read or modify (`403 Forbidden`)." },
-  { term: "IDOR (Insecure Direct Object Reference)", cat: "Track 1 · OWASP #1", analogy: "Changing Record #101 to #102 Without Ownership Check", def: "Broken Object Level Authorization where changing `/orders/101` to `/orders/102` leaks another user's data because the server failed to verify `order.owner_id == current_user.id`." },
-  { term: "SQL Injection (SQLi)", cat: "Track 1 · OWASP", analogy: "Untrusted Data Interpreted as Database Commands", def: "Concatenating user strings into SQL queries allows attackers to alter query logic (`' OR 1=1--`). Eliminated by parameterized queries / prepared statements." },
-  { term: "XSS, CSRF & SSRF", cat: "Track 1 · OWASP", analogy: "Script Injection / Forged Browser Request / Internal Server Fetch", def: "XSS executes attacker JS in victim browsers; CSRF tricks authenticated browsers into state changes (`SameSite` cookies mitigate it); SSRF tricks the server into calling internal URLs (`169.254.169.254`)." },
-  { term: "JWT Security Pitfalls", cat: "Track 1 · Auth", analogy: "Signed Stateless Claims Token", def: "JSON Web Tokens must enforce strict signature verification, algorithm allowlists (reject `alg: none`), and short expiration (`exp`)." },
-  { term: "STRIDE Threat Modeling", cat: "Track 1 · Design", analogy: "Structured Design Review Before Writing Code", def: "Six threat categories: Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege." },
-  { term: "SAST vs. SCA vs. DAST", cat: "Track 2 · CodeSec", analogy: "Source Analysis vs. Dependency Audit vs. Runtime Scan", def: "SAST (Semgrep/Bandit) inspects first-party code; SCA (`pip-audit`/`npm audit`/Trivy) checks open-source lockfiles for CVEs; DAST (ZAP) tests a running web app externally." },
-  { term: "True Positive vs. False Positive", cat: "Track 2 · Triage", analogy: "Exploitable Path vs. Unreachable Pattern Match", def: "Triage traces whether untrusted input actually reaches a flagged sink. Dummy test strings or allowlisted variables are false positives; reachable `shell=True` inputs are critical true positives." },
-  { term: "Risk = Likelihood × Impact", cat: "Track 3 · GRC", analogy: "Probability × Business Harm", def: "Core risk formula driven by Asset, Threat, and Vulnerability. Treatments: Mitigate, Accept, Transfer, or Avoid." },
-  { term: "Policy vs. Standard vs. Procedure vs. Evidence", cat: "Track 3 · GRC", analogy: "Mandate → Specific Baseline → Runbook → Audit Proof", def: "Policy states high-level intent; Standard defines measurable criteria; Procedure documents engineer steps; Evidence provides timestamped verification." },
-  { term: "NIST CSF 2.0, SOC 2 & ISO 27001", cat: "Track 3 · Frameworks", analogy: "Blueprint (NIST) · SaaS Attestation (SOC 2) · ISMS Cert (ISO)", def: "NIST CSF 2.0 spans Govern, Identify, Protect, Detect, Respond, Recover. SOC 2 Type II audits control effectiveness over 3–12 months. ISO 27001 certifies an ISMS + Annex A controls." },
-  { term: "IaC Security (Terraform + Checkov)", cat: "Track 4 · CloudSec", analogy: "Pre-Deployment Cloud Blueprint Auditing", def: "Infrastructure as Code defines cloud resources in `.tf` files so Checkov/Trivy can block public buckets or `0.0.0.0/0` SSH rules inside Pull Requests." },
-  { term: "CSPM, Cloud Audit Logs & SIEM", cat: "Track 4 · SecOps", analogy: "Continuous Configuration Monitor + Immutable Flight Recorder", def: "CSPM detects live cloud misconfigurations; CloudTrail / Cloud Audit Logs feed a SIEM to answer who performed what action, when, and from where." }
+  { term: "Working Directory vs. Staging vs. Commit", cat: "Phase 0A · Git", analogy: "Desk → Packing Box → Sealed Snapshot", def: "Working directory holds edited files; Staging (`git add`) queues changes; Commit (`git commit`) saves an immutable snapshot in `.git`." },
+  { term: "Branch Protection & Pull Request (PR)", cat: "Phase 0A · Git", analogy: "Peer & Automated Gate Before Production", def: "Requires ≥1 human review and green CI checks before merging into `main`—primary SOC 2 CC8.1 Change Management evidence." },
+  { term: ".gitignore & Git History Persistence", cat: "Phase 0A · Secrets", analogy: "Deleting Today's File Leaves Yesterday's Archive Intact", def: "Deleting a leaked `.env` file in a new commit does NOT erase the key from earlier commits (`git log -p`). Always revoke and rotate leaked credentials immediately." },
+  { term: "Negative Security Testing", cat: "Phase 0B · Pytest", analogy: "Testing Brakes & Airbags on Hostile Inputs", def: "Automated tests proving your API rejects missing tokens (`401`), unauthorized IDs (`403`), malformed payloads (`400/422`), and SQL metacharacters." },
+  { term: "Shared Responsibility & Shared Fate", cat: "Phase 0C / C1", analogy: "Security OF the Cloud vs. Security IN the Cloud", def: "Providers secure physical racks & hypervisors; customers always secure data, IAM identities, access policies, and workload configurations." },
+  { term: "Cloud Resource Hierarchy & Inheritance", cat: "Course 2 · Cloud", analogy: "Organization → Folders → Projects → Resources", def: "Policies and Org Policy Constraints set at the Organization or Folder node cascade downward automatically—preventing rogue projects from enabling public IPs or serial consoles." },
+  { term: "Basic vs. Predefined vs. Custom IAM Roles", cat: "Course 3 · IAM", analogy: "Master Skeleton Keys vs. Job-Scoped Keycards", def: "Avoid broad legacy Basic roles (`Owner`, `Editor`, `Viewer`) in production; grant fine-grained Predefined roles (e.g. `compute.networkAdmin` vs `compute.securityAdmin`)." },
+  { term: "Context-Aware Access (Zero Trust)", cat: "Course 3 · Zero Trust", analogy: "Checking Identity + Device Posture + IP Before Every Request", def: "Enforces dynamic access levels (e.g., corporate OS patch level, IP geolocation, mTLS certificate, user identity) rather than trusting internal network IPs." },
+  { term: "IDOR (Broken Object Level Authorization)", cat: "Track 1 · OWASP #1", analogy: "Changing /orders/101 to /orders/102", def: "Occurs when an authenticated user accesses another user's record because the backend didn't verify `record.owner_id == current_user.id`." },
+  { term: "SQL Injection & Parameterized Queries", cat: "Track 1 · OWASP", analogy: "Separating SQL Code Grammar from User Data", def: "Concatenating input into SQL strings lets `' OR 1=1--` hijack queries. Parameterized placeholders (`?`) bind input strictly as literal data." },
+  { term: "STRIDE Threat Modeling", cat: "Track 1 · Design", analogy: "6 Architectural Threat Lenses", def: "Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, and Elevation of Privilege." },
+  { term: "SAST vs. SCA vs. DAST", cat: "Track 2 · SDLC", analogy: "1st-Party Code Scan vs. Open-Source CVE Check vs. Live HTTP Scan", def: "SAST (Semgrep/Bandit) checks source code; SCA (`pip-audit`/`npm audit`/Trivy) checks dependency lockfiles; DAST (ZAP) probes running web apps." },
+  { term: "Ephemerality, Immutability & Rehydration", cat: "Course 3 · CloudSec", analogy: "Replacing Sealed Containers Instead of Patching Live Servers", def: "Immutable workloads forbid manual SSH drift; to patch an OS CVE, CI builds a fresh hardened image and replaces ('rehydrates') running instances cleanly." },
+  { term: "Symmetric vs. Asymmetric & Envelope Encryption", cat: "Course 3 · Crypto", analogy: "Fast Vault Lock (DEK) Wrapped Inside KMS Master Key (KEK)", def: "Data is encrypted locally with a fast AES-256 Data Encryption Key (DEK), and the DEK itself is encrypted by a KMS Key Encryption Key (KEK) with automatic rotation." },
+  { term: "PII Tokenization vs. Masking vs. Redaction", cat: "Course 3 · Privacy", analogy: "Vault Claim Ticket vs. Partial Stars (***-1234) vs. Permanent Removal", def: "Tokenization swaps sensitive PII (like PAN/SSN) with a random surrogate token so analytics systems never touch raw PII." },
+  { term: "Google Secure AI Framework (SAIF)", cat: "Course 2 · AI Sec", analogy: "6 Pillars for Securing ML/LLM Pipelines", def: "Expands security foundations, threat detection, automated defenses, platform controls, feedback loops, and business risk context to AI systems (prompt injection, data poisoning)." },
+  { term: "Lockheed Martin Cyber Kill Chain", cat: "Course 4 · SecOps", analogy: "7 Stages of an Intrusion Campaign", def: "Reconnaissance → Weaponization → Delivery → Exploitation → Installation → Command & Control (C2) → Actions on Objectives." },
+  { term: "Cloud Audit Logs (Admin vs. Data Access)", cat: "Course 4 · Logging", analogy: "Control-Plane Ledger vs. High-Volume Read/Write Ledger", def: "Admin Activity logs (always on) record config/IAM changes; Data Access logs record who read or modified bucket objects; Policy Denied logs flag blocked attempts." },
+  { term: "YARA-L v2.0 & SIEM Threat Hunting", cat: "Course 4 · Detection", analogy: "Multi-Event Correlation Rule Language", def: "SIEM rule language for correlating events over time windows (always filter empty/zero values so `$e1.ip = $e2.ip` doesn't match two blank fields!)." },
+  { term: "Digital Evidence: Write-Blocking & Volatility", cat: "Course 4 · Forensics", analogy: "Bit-for-Bit Clone + Chain of Custody", def: "Capture most volatile memory (RAM/network) first, create a cryptographic hash (`SHA-256`) of disk images, use write-blockers, and analyze only forensic copies." },
+  { term: "SOAR: Orchestration vs. Automation", cat: "Course 4 · IR", analogy: "Connecting Multi-Vendor Tools vs. Running One Repeatable Action", def: "Orchestration coordinates SIEM, ticketing, IAM, and firewall APIs in one playbook; Automation executes deterministic tasks like revoking a compromised token." },
+  { term: "BCDR: RTO vs. RPO", cat: "Course 4 · Recovery", analogy: "Max Tolerable Downtime vs. Max Tolerable Data Loss", def: "Recovery Time Objective (RTO) measures how fast service must be restored; Recovery Point Objective (RPO) dictates backup frequency (e.g. 15-min snapshots)." }
 ];
 
 window.PROMPT_VAULT = [
   {
     tag: "Socratic Tutor",
-    title: "Learn Any Module Step-by-Step",
-    desc: "Explain one concept at a time and verify understanding with a 5-minute workspace exercise.",
-    prompt: `Teach me [Git & GitHub / Python Pytest / Cloud IAM / OWASP IDOR & SQLi] from scratch. Explain one concept at a time in plain language, give me a 5-minute hands-on exercise in my workspace, and wait for my answer before moving on.`
+    title: "Learn Any Concept Step-by-Step",
+    desc: "Explain one concept at a time with a 5-minute verification exercise.",
+    prompt: `Teach me [Git Branching / Pytest Negative Testing / Cloud IAM Inheritance / YARA-L Detection Rules] from scratch. Explain one concept at a time in plain language, give me a 5-minute workspace exercise, and wait for my answer before moving on.`
   },
   {
-    tag: "Lab Scaffolding (/plan)",
-    title: "Build a Safe Local Sandbox Lab Without Spoilers",
-    desc: "Generate a minimal local app or Terraform file with intentional flaws to hunt down yourself.",
-    prompt: `/plan Create a safe, 100% local-only lab in my workspace to practice [IDOR & SQLi / SAST triage / Terraform main.tf hardening]. Keep it under 80 lines, include intentional security flaws for me to find first, and do not reveal the fixes until I inspect the code.`
+    tag: "Lab Builder (/plan)",
+    title: "Scaffold a Safe Local Sandbox Lab Without Spoilers",
+    desc: "Create a local vulnerable app, IAM JSON, or Terraform file to audit yourself.",
+    prompt: `/plan Create a safe, 100% local-only lab in my workspace to practice [IDOR & SQLi / Bandit SAST triage / Terraform Checkov hardening / Container Dockerfile auditing]. Keep it minimal, plant 3 realistic security flaws, and wait for my audit before revealing fixes.`
   },
   {
     tag: "Mock Interview (/grill-me)",
-    title: "Pressure-Test Your Technical Reasoning",
-    desc: "Use during your weekly review session to practice clear security engineering communication.",
-    prompt: `/grill-me Act as a Senior Security Engineer reviewing my [FastAPI tests / IAM JSON policy / Semgrep triage table / SOC 2 control mapping]. Ask me 5 practical scenario questions one by one and grade my reasoning.`
+    title: "Pressure-Test Your Security Engineering Reasoning",
+    desc: "Practice clear, structured interview answers anchored in concrete examples.",
+    prompt: `/grill-me Act as a Senior Security Engineer interviewing me on [this module's lab]. Ask 5 scenario questions one by one, probe how I handle edge cases or false positives, and score my reasoning out of 10.`
   },
   {
-    tag: "Tech-to-GRC Mapping",
-    title: "Translate Engineering Controls to Audit Evidence",
-    desc: "Connect GitHub and cloud configurations directly to NIST CSF 2.0, SOC 2, and ISO 27001.",
-    prompt: `Here is a technical security control: [GitHub branch protection requiring 1 PR approval + passing Bandit/pip-audit CI checks + least-privilege IAM role]. Map it to NIST CSF 2.0, SOC 2 Trust Services Criteria, and ISO 27001 Annex A, and list the exact evidence an auditor would request.`
+    tag: "GRC & Audit Mapper",
+    title: "Map Technical Configs to NIST CSF 2.0, SOC 2 & ISO 27001",
+    desc: "Translate GitHub, IAM, KMS, and logging controls into auditor-ready evidence.",
+    prompt: `Map this technical security control — [describe your GitHub/IAM/Terraform/KMS setup] — to NIST CSF 2.0, NIST SP 800-53, SOC 2 Trust Services Criteria, and ISO 27001 Annex A, and list the exact timestamped evidence an auditor will request.`
   }
 ];
 
-/* ---------- Storage ---------- */
-const STORAGE_KEYS = {
-  theme: "cybersec_academy_theme_v1",
-  completedPages: "cybersec_academy_done_pages_v1",
-  checklists: "cybersec_academy_checks_v1",
-  studyMinutes: "cybersec_academy_minutes_v1"
+/* ---------- Persistence & Gamification ---------- */
+const KEYS = {
+  theme: "cyberskills_theme_v3",
+  done: "cyberskills_done_v3",
+  checks: "cyberskills_checks_v3",
+  mins: "cyberskills_mins_v3",
+  days: "cyberskills_days_v3",
+  claimed: "cyberskills_claimed_v3"
 };
 
 function getCompletedPages() {
-  try { return new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.completedPages) || "[]")); }
+  try { return new Set(JSON.parse(localStorage.getItem(KEYS.done) || "[]")); }
   catch { return new Set(); }
 }
 
-function saveCompletedPages(setObj) {
-  localStorage.setItem(STORAGE_KEYS.completedPages, JSON.stringify([...setObj]));
+function saveCompletedPages(s) {
+  localStorage.setItem(KEYS.done, JSON.stringify([...s]));
+  markTodayActive();
 }
 
 function getSavedChecks() {
-  try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.checklists) || "{}"); }
+  try { return JSON.parse(localStorage.getItem(KEYS.checks) || "{}"); }
   catch { return {}; }
 }
 
-function getStudyMinutes() {
-  return parseInt(localStorage.getItem(STORAGE_KEYS.studyMinutes) || "0", 10) || 0;
+function getClaimedBadges() {
+  try { return new Set(JSON.parse(localStorage.getItem(KEYS.claimed) || "[]")); }
+  catch { return new Set(); }
 }
 
-function addStudyMinutes(mins) {
-  const next = Math.max(0, getStudyMinutes() + mins);
-  localStorage.setItem(STORAGE_KEYS.studyMinutes, String(next));
+function getStudyMinutes() {
+  return parseInt(localStorage.getItem(KEYS.mins) || "0", 10) || 0;
+}
+
+function addStudyMinutes(m) {
+  localStorage.setItem(KEYS.mins, String(Math.max(0, getStudyMinutes() + m)));
+  markTodayActive();
   updateProgressUI();
 }
 
-/* ---------- Theme (Google Skills Clean Light Default, Optional Dark) ---------- */
+function getActiveWeekdays() {
+  try { return new Set(JSON.parse(localStorage.getItem(KEYS.days) || "[]")); }
+  catch { return new Set(); }
+}
+
+function markTodayActive() {
+  const days = getActiveWeekdays();
+  const jsDay = new Date().getDay(); // 0=Sun..6=Sat -> convert to Mon=0..Sun=6
+  const monIdx = (jsDay + 6) % 7;
+  days.add(monIdx);
+  localStorage.setItem(KEYS.days, JSON.stringify([...days]));
+}
+
+function calcTotalXP() {
+  const done = getCompletedPages();
+  const checks = getSavedChecks();
+  let xp = 0;
+  window.ACADEMY_PAGES.forEach(p => { if (done.has(p.id)) xp += p.xp; });
+  Object.values(checks).forEach(pageObj => {
+    Object.values(pageObj || {}).forEach(v => { if (v) xp += 50; });
+  });
+  xp += getClaimedBadges().size * 300;
+  return xp;
+}
+
+/* ---------- Theme (Explicit Light / Dark Segmented Toggle) ---------- */
 function applySavedTheme() {
-  const saved = localStorage.getItem("cybersec_gs_theme_v2") || "light";
+  const saved = localStorage.getItem(KEYS.theme) || "light";
   document.documentElement.setAttribute("data-theme", saved);
 }
 applySavedTheme();
 
-window.toggleTheme = function () {
-  const cur = document.documentElement.getAttribute("data-theme") || "light";
-  const next = cur === "light" ? "dark" : "light";
-  document.documentElement.setAttribute("data-theme", next);
-  localStorage.setItem("cybersec_gs_theme_v2", next);
-  const icon = document.getElementById("theme-icon");
-  if (icon) icon.textContent = next === "dark" ? "light_mode" : "dark_mode";
+window.setThemeMode = function (mode) {
+  document.documentElement.setAttribute("data-theme", mode);
+  localStorage.setItem(KEYS.theme, mode);
+  document.getElementById("seg-light")?.classList.toggle("active", mode === "light");
+  document.getElementById("seg-dark")?.classList.toggle("active", mode === "dark");
 };
 
-/* ---------- Page Initialization ---------- */
+window.toggleTheme = function () {
+  const cur = document.documentElement.getAttribute("data-theme") || "light";
+  window.setThemeMode(cur === "light" ? "dark" : "light");
+};
+
+/* ---------- Shell Builder ---------- */
 window.initAcademyPage = function (currentPageId) {
   window.CURRENT_PAGE_ID = currentPageId;
 
-  injectGlobalHeader(currentPageId);
-  renderSidebar(currentPageId);
+  buildSkillsShell(currentPageId);
+  if (currentPageId !== "hub") {
+    upgradeModuleHero(currentPageId);
+  }
   renderFooterNav(currentPageId);
   injectModals();
   initChecklists(currentPageId);
@@ -238,128 +349,177 @@ window.initAcademyPage = function (currentPageId) {
   renderTimerDigits();
 };
 
-function injectGlobalHeader(currentPageId) {
-  // Remove legacy inner topbar if present
-  const oldTopbar = document.getElementById("topbar");
-  if (oldTopbar) oldTopbar.style.display = "none";
-
+function buildSkillsShell(currentPageId) {
   if (document.getElementById("gs-global-header")) return;
-  const page = window.ACADEMY_PAGES.find(p => p.id === currentPageId) || window.ACADEMY_PAGES[0];
   const curTheme = document.documentElement.getAttribute("data-theme") || "light";
-  const isHub = currentPageId === "hub";
 
+  // 1. Global Header (with 4-Color Wordmark, Search Pill, XP Star, Streak, Timer & Light/Dark Toggle!)
   const header = document.createElement("header");
   header.id = "gs-global-header";
   header.className = "gs-header";
   header.innerHTML = `
     <div class="gs-header-left">
-      ${!isHub ? `<button class="mobile-menu-btn" onclick="toggleMobileSidebar()" aria-label="Open course outline"><span class="material-symbols-outlined">menu</span></button>` : ``}
-      <a class="gs-brand" href="./index.html">
-        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <path d="M14 2L4 6.5V13.5C4 19.8 8.26 25.56 14 27C19.74 25.56 24 19.8 24 13.5V6.5L14 2Z" fill="#E8F0FE" stroke="#1A73E8" stroke-width="2"/>
-          <circle cx="10.5" cy="12" r="2" fill="#EA4335"/>
-          <circle cx="17.5" cy="12" r="2" fill="#FBBC04"/>
-          <circle cx="14" cy="17.5" r="2" fill="#34A853"/>
-          <path d="M10.5 12L17.5 12L14 17.5Z" stroke="#1A73E8" stroke-width="1.4"/>
-        </svg>
-        <span class="gs-brand-title">Cybersecurity <span>Skills</span></span>
+      <a class="gs-wordmark" href="./index.html">
+        <span><span class="c-blue">C</span><span class="c-red">y</span><span class="c-yellow">b</span><span class="c-blue">e</span><span class="c-green">r</span></span>
+        <span class="c-skills">Skills</span>
       </a>
-      <span class="gs-divider"></span>
-      <span class="gs-path-crumb">${isHub ? "Learning Path · 12-Week Curriculum" : `Activity ${page.step} of ${window.ACADEMY_PAGES.length} · ${page.title}`}</span>
     </div>
 
-    <button class="gs-search-trigger" onclick="openGlossaryModal()" type="button">
-      <span class="material-symbols-outlined" style="font-size:19px">search</span>
-      <span>Search glossary, concepts, or tools...</span>
+    <button class="gs-search-pill" onclick="openGlossaryModal()" type="button">
+      <span>What do you want to learn today?</span>
+      <span class="material-symbols-outlined" style="font-size:20px">search</span>
     </button>
 
     <div class="gs-header-right">
-      <div class="gs-timer-chip" title="Lab focus timer — automatically logs study hours">
-        <span class="material-symbols-outlined" style="font-size:17px;color:var(--g-green-ink)">timer</span>
+      <div class="gs-stat-pill" title="Experience points earned from labs, courses & checkpoints">
+        <span class="material-symbols-outlined" style="font-size:18px;color:#f9ab00;font-variation-settings:'FILL' 1">star</span>
+        <span id="hdr-xp-val">0</span>
+      </div>
+
+      <div class="gs-stat-pill hide-xs" title="Active study days this week">
+        <span class="material-symbols-outlined" style="font-size:18px;color:#ea4335;font-variation-settings:'FILL' 1">local_fire_department</span>
+        <span id="hdr-streak-val">0</span>
+      </div>
+
+      <div class="gs-timer-chip hide-xs" title="Focus sprint timer">
+        <span class="material-symbols-outlined" style="font-size:16px;color:var(--g-green)">timer</span>
         <span id="study-timer-txt" class="gs-timer-digits">45:00</span>
-        <button class="gs-icon-btn" id="study-timer-btn" onclick="toggleStudyTimer()" title="Start or pause timer">
-          <span class="material-symbols-outlined" style="font-size:18px">play_arrow</span>
+        <button class="gs-icon-btn" id="study-timer-btn" onclick="toggleStudyTimer()" title="Start/Pause">
+          <span class="material-symbols-outlined" style="font-size:17px">play_arrow</span>
         </button>
-        <button class="gs-icon-btn hide-xs" onclick="cycleTimerPreset()" title="Switch 25m / 45m / 60m / 120m">
-          <span class="material-symbols-outlined" style="font-size:16px">refresh</span>
+        <button class="gs-icon-btn" onclick="cycleTimerPreset()" title="Switch 25m / 45m / 60m">
+          <span class="material-symbols-outlined" style="font-size:15px">refresh</span>
         </button>
       </div>
 
-      <button class="action-btn ghost" onclick="openPromptModal()" type="button">
-        <span class="material-symbols-outlined" style="font-size:19px">terminal</span>
-        <span class="hide-xs">Prompts</span>
-      </button>
-
-      <button class="gs-icon-btn" onclick="toggleTheme()" aria-label="Toggle color theme" style="width:36px;height:36px;">
-        <span id="theme-icon" class="material-symbols-outlined">${curTheme === "dark" ? "light_mode" : "dark_mode"}</span>
-      </button>
-
-      <a class="action-btn hide-xs" href="https://github.com/chinmay-dhok/learning" target="_blank" rel="noopener">
-        <span class="material-symbols-outlined" style="font-size:18px">code</span>
-        <span>GitHub</span>
-      </a>
+      <!-- Explicit Labeled Light / Dark Toggle -->
+      <div class="theme-seg-toggle" role="group" aria-label="Color theme toggle">
+        <button id="seg-light" class="theme-seg-opt ${curTheme === "light" ? "active" : ""}" onclick="setThemeMode('light')" type="button">
+          <span class="material-symbols-outlined" style="font-size:15px">light_mode</span>
+          <span class="hide-xs">Light</span>
+        </button>
+        <button id="seg-dark" class="theme-seg-opt ${curTheme === "dark" ? "active" : ""}" onclick="setThemeMode('dark')" type="button">
+          <span class="material-symbols-outlined" style="font-size:15px">dark_mode</span>
+          <span class="hide-xs">Dark</span>
+        </button>
+      </div>
     </div>
   `;
   document.body.insertAdjacentElement("afterbegin", header);
-}
 
-function renderSidebar(currentPageId) {
-  const host = document.getElementById("sidebar");
-  if (!host) return;
-  if (currentPageId === "hub") {
-    host.style.display = "none";
-    document.querySelector(".app-shell")?.classList.add("hub-layout");
-    return;
-  }
+  // 2. Wrap page content inside Slim 84px Material 3 Navigation Rail (.gs-layout)
+  const appShell = document.querySelector(".app-shell") || document.querySelector("main");
+  if (appShell && !document.querySelector(".gs-layout")) {
+    const layout = document.createElement("div");
+    layout.className = "gs-layout";
 
-  const done = getCompletedPages();
-  let lastGroup = "";
-  let navHtml = "";
+    const isHub = currentPageId === "hub";
+    const isCourse = currentPageId.startsWith("course-");
+    const isPath = !isHub && !isCourse;
 
-  window.ACADEMY_PAGES.forEach(p => {
-    if (p.group !== lastGroup) {
-      lastGroup = p.group;
-      navHtml += `<div class="nav-section-label">${p.group}</div>`;
-    }
-    const isAct = p.id === currentPageId ? "active" : "";
-    const isDone = done.has(p.id) ? "completed" : "";
-    const stepIndicator = done.has(p.id)
-      ? `<span class="material-symbols-outlined" style="font-size:16px">check</span>`
-      : p.step;
+    const rail = document.createElement("nav");
+    rail.className = "gs-nav-rail";
+    rail.setAttribute("aria-label", "Primary navigation");
+    rail.innerHTML = `
+      <button class="gs-rail-fab" onclick="openGlossaryModal()" title="Search Glossary & Concepts" type="button">
+        <span class="material-symbols-outlined">search</span>
+      </button>
 
-    navHtml += `
-      <a class="nav-item ${isAct} ${isDone}" href="${p.href}">
-        <span class="nav-step-circle">${stepIndicator}</span>
-        <span class="nav-meta">
-          <span class="nav-title">${p.title}</span>
-          <span class="nav-pace">${p.pace}</span>
-        </span>
+      <a class="gs-rail-item ${isHub ? "active" : ""}" href="./index.html">
+        <span class="gs-rail-pill"><span class="material-symbols-outlined">grid_view</span></span>
+        <span>Dashboard</span>
+      </a>
+
+      <a class="gs-rail-item ${isPath ? "active" : ""}" href="./index.html#catalog-section" onclick="if(window.switchDashTab)switchDashTab('path')">
+        <span class="gs-rail-pill"><span class="material-symbols-outlined">route</span></span>
+        <span>12-Wk Path</span>
+      </a>
+
+      <a class="gs-rail-item ${isCourse ? "active" : ""}" href="./course-1-cloud-security-principles.html">
+        <span class="gs-rail-pill"><span class="material-symbols-outlined">cloud_done</span></span>
+        <span>Cloud C1–C4</span>
+      </a>
+
+      <button class="gs-rail-item" onclick="openPromptModal()" type="button">
+        <span class="gs-rail-pill"><span class="material-symbols-outlined">auto_awesome</span></span>
+        <span>AI Prompts</span>
+      </button>
+
+      <button class="gs-rail-item hide-rail-sm" onclick="openGlossaryModal()" type="button">
+        <span class="gs-rail-pill"><span class="material-symbols-outlined">menu_book</span></span>
+        <span>Glossary</span>
+      </button>
+
+      <a class="gs-rail-item hide-rail-sm" href="https://github.com/chinmay-dhok/learning" target="_blank" rel="noopener" style="margin-top:auto;">
+        <span class="gs-rail-pill"><span class="material-symbols-outlined">code</span></span>
+        <span>GitHub</span>
       </a>
     `;
-  });
 
-  host.innerHTML = `
-    <div class="sidebar-progress-box">
-      <div class="sidebar-progress-top">
-        <span>Learning path progress</span>
-        <span id="sidebar-pct-txt" class="mono">0%</span>
-      </div>
-      <div class="progress-track">
-        <div id="sidebar-pct-fill" class="progress-fill"></div>
-      </div>
-      <div class="sidebar-progress-sub">
-        <span id="sidebar-mod-count">0 of 9 completed</span>
-        <span id="sidebar-hrs-logged">0.0 / 80h</span>
-      </div>
+    appShell.parentNode.insertBefore(layout, appShell);
+    layout.appendChild(rail);
+    layout.appendChild(appShell);
+  }
+}
+
+/* ---------- Screenshot 3 Deep Navy Lab Header & Contents Dropdown ---------- */
+function upgradeModuleHero(currentPageId) {
+  const hero = document.querySelector(".module-hero");
+  if (!hero) return;
+  const page = window.ACADEMY_PAGES.find(p => p.id === currentPageId) || window.ACADEMY_PAGES[1];
+
+  // Insert Breadcrumb + Floating-Label "Contents" Module Selector above Hero
+  const topNav = document.createElement("div");
+  topNav.className = "gs-lab-topbar";
+  const optionsHtml = window.ACADEMY_PAGES.slice(1).map(p =>
+    `<option value="${p.href}" ${p.id === currentPageId ? "selected" : ""}>${p.num} · ${p.title} (${p.pace.split("·")[0].trim()})</option>`
+  ).join("");
+
+  topNav.innerHTML = `
+    <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);">
+      <a href="./index.html" style="color:var(--muted);display:inline-flex;align-items:center;"><span class="material-symbols-outlined" style="font-size:18px">home</span></a>
+      <span class="material-symbols-outlined" style="font-size:16px">chevron_right</span>
+      <a href="./index.html" style="color:var(--muted);font-weight:500;">${page.group}</a>
+      <span class="material-symbols-outlined" style="font-size:16px">chevron_right</span>
+      <span style="color:var(--text);font-weight:600;">${page.title}</span>
     </div>
-    <nav class="nav-list">${navHtml}</nav>
-    <div class="sidebar-footer">
-      <a href="./index.html" style="font-weight:500;display:inline-flex;align-items:center;gap:4px;">
-        <span class="material-symbols-outlined" style="font-size:16px">arrow_back</span> All activities
-      </a>
-      <span>5–7 hrs/wk</span>
+
+    <div class="gs-contents-pill">
+      <label for="gs-module-jumper">Contents</label>
+      <select id="gs-module-jumper" onchange="if(this.value)window.location.href=this.value">
+        ${optionsHtml}
+      </select>
     </div>
   `;
+  hero.insertAdjacentElement("beforebegin", topNav);
+
+  // Add Mint-Sage Start/Complete Button + Progress Line inside Deep Navy Hero
+  if (!hero.querySelector(".gs-hero-action-bar")) {
+    const bar = document.createElement("div");
+    bar.className = "gs-hero-action-bar";
+    bar.innerHTML = `
+      <button id="hero-mint-btn" class="action-btn mint" onclick="toggleModuleComplete('${currentPageId}')" type="button">
+        <span class="material-symbols-outlined" style="font-size:19px">play_arrow</span>
+        <span>Start Activity (+${page.xp} XP)</span>
+      </button>
+      <div class="gs-hero-progress-line">
+        <div id="hero-mint-fill" class="gs-hero-progress-fill"></div>
+      </div>
+    `;
+    hero.appendChild(bar);
+  }
+
+  // Add Soft Sparkle AI Support Notice underneath Hero (Screenshot 3!)
+  const notice = document.createElement("div");
+  notice.className = "gs-ai-notice";
+  notice.innerHTML = `
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span class="material-symbols-outlined" style="color:var(--g-blue);font-variation-settings:'FILL' 1">auto_awesome</span>
+      <span>This module includes interactive simulators and active AI prompts (<code>/plan</code> &amp; <code>/grill-me</code>) to accelerate hands-on mastery.</span>
+    </div>
+    <button class="action-btn" style="height:30px;padding:0 12px;font-size:12px;" onclick="openPromptModal()" type="button">Open Prompts</button>
+  `;
+  hero.insertAdjacentElement("afterend", notice);
 }
 
 function renderFooterNav(currentPageId) {
@@ -367,31 +527,22 @@ function renderFooterNav(currentPageId) {
   if (!footer || currentPageId === "hub") return;
 
   const idx = window.ACADEMY_PAGES.findIndex(p => p.id === currentPageId);
-  const prev = idx > 0 ? window.ACADEMY_PAGES[idx - 1] : null;
+  const prev = idx > 1 ? window.ACADEMY_PAGES[idx - 1] : window.ACADEMY_PAGES[0];
   const next = idx < window.ACADEMY_PAGES.length - 1 ? window.ACADEMY_PAGES[idx + 1] : null;
   const done = getCompletedPages().has(currentPageId);
 
-  const prevHtml = prev
-    ? `<a class="action-btn" href="${prev.href}"><span class="material-symbols-outlined" style="font-size:18px">arrow_back</span> ${prev.title}</a>`
-    : `<span></span>`;
-
-  const completeBtn = `
-    <button class="action-btn ${done ? "success" : ""}" onclick="toggleModuleComplete('${currentPageId}')" type="button">
-      <span class="material-symbols-outlined" style="font-size:18px">${done ? "check_circle" : "radio_button_unchecked"}</span>
-      <span>${done ? "Completed" : "Mark as complete"}</span>
-    </button>
-  `;
-
-  const nextHtml = next
-    ? `<a class="action-btn primary" onclick="markDoneBeforeNav('${currentPageId}')" href="${next.href}">Next: ${next.title} <span class="material-symbols-outlined" style="font-size:18px">arrow_forward</span></a>`
-    : `<button class="action-btn primary" onclick="toggleModuleComplete('${currentPageId}')" type="button"><span class="material-symbols-outlined" style="font-size:18px">workspace_premium</span> ${done ? "Learning path completed" : "Complete learning path"}</button>`;
-
   footer.innerHTML = `
-    ${prevHtml}
-    <div style="display:flex;gap:10px;flex-wrap:wrap;">
-      ${completeBtn}
-      ${nextHtml}
-    </div>
+    <a class="action-btn primary" href="${prev.href}">
+      <span class="material-symbols-outlined" style="font-size:18px">chevron_left</span> Previous
+    </a>
+    <button class="action-btn ${done ? "success" : ""}" onclick="toggleModuleComplete('${currentPageId}')" type="button">
+      <span class="material-symbols-outlined" style="font-size:18px">${done ? "check_circle" : "task_alt"}</span>
+      <span>${done ? "Completed (+" + window.ACADEMY_PAGES[idx].xp + " XP)" : "Mark module complete"}</span>
+    </button>
+    ${next
+      ? `<a class="action-btn primary" onclick="markDoneBeforeNav('${currentPageId}')" href="${next.href}">Next: ${next.num} <span class="material-symbols-outlined" style="font-size:18px">chevron_right</span></a>`
+      : `<a class="action-btn primary" onclick="markDoneBeforeNav('${currentPageId}')" href="./index.html">Finish &amp; Claim Badges <span class="material-symbols-outlined" style="font-size:18px">emoji_events</span></a>`
+    }
   `;
 }
 
@@ -401,10 +552,9 @@ window.toggleModuleComplete = function (pageId) {
   if (done.has(pageId)) done.delete(pageId);
   else {
     done.add(pageId);
-    if (page && getStudyMinutes() < 30) addStudyMinutes(Math.round(page.hours * 60));
+    if (page && getStudyMinutes() < 20) addStudyMinutes(Math.round(page.hours * 60));
   }
   saveCompletedPages(done);
-  renderSidebar(window.CURRENT_PAGE_ID);
   renderFooterNav(window.CURRENT_PAGE_ID);
   updateProgressUI();
 };
@@ -413,6 +563,14 @@ window.markDoneBeforeNav = function (pageId) {
   const done = getCompletedPages();
   done.add(pageId);
   saveCompletedPages(done);
+};
+
+window.claimSkillBadge = function (badgeId) {
+  const claimed = getClaimedBadges();
+  claimed.add(badgeId);
+  localStorage.setItem(KEYS.claimed, JSON.stringify([...claimed]));
+  markTodayActive();
+  updateProgressUI();
 };
 
 /* ---------- Checklists ---------- */
@@ -430,15 +588,15 @@ function initChecklists(pageId) {
       const latest = getSavedChecks();
       latest[pageId] = latest[pageId] || {};
       latest[pageId][key] = cb.checked;
-      localStorage.setItem(STORAGE_KEYS.checklists, JSON.stringify(latest));
+      localStorage.setItem(KEYS.checks, JSON.stringify(latest));
       cb.closest(".check-row")?.classList.toggle("checked", cb.checked);
+      markTodayActive();
 
       const allTicked = [...boxes].length > 0 && [...boxes].every(b => b.checked);
       if (allTicked) {
         const done = getCompletedPages();
         done.add(pageId);
         saveCompletedPages(done);
-        renderSidebar(window.CURRENT_PAGE_ID);
         renderFooterNav(window.CURRENT_PAGE_ID);
       }
       updateProgressUI();
@@ -448,66 +606,41 @@ function initChecklists(pageId) {
 
 function updateProgressUI() {
   const done = getCompletedPages();
-  const totalMods = window.ACADEMY_PAGES.length;
-  const pct = Math.round((done.size / totalMods) * 100);
+  const activeDays = getActiveWeekdays();
+  const claimed = getClaimedBadges();
 
-  let completedHrs = 0;
-  window.ACADEMY_PAGES.forEach(p => { if (done.has(p.id)) completedHrs += p.hours; });
-  const shownHrs = Math.max(completedHrs, getStudyMinutes() / 60).toFixed(1);
+  // Header XP & Streak
+  const xpEl = document.getElementById("hdr-xp-val");
+  if (xpEl) xpEl.textContent = calcTotalXP().toLocaleString();
+  const strEl = document.getElementById("hdr-streak-val");
+  if (strEl) strEl.textContent = String(activeDays.size);
 
-  const fill = document.getElementById("sidebar-pct-fill");
-  const txt = document.getElementById("sidebar-pct-txt");
-  const count = document.getElementById("sidebar-mod-count");
-  const hrs = document.getElementById("sidebar-hrs-logged");
+  // Module Hero Mint Button & Progress Bar
+  if (window.CURRENT_PAGE_ID && window.CURRENT_PAGE_ID !== "hub") {
+    const boxes = [...document.querySelectorAll(".mastery-cb")];
+    const checkedCount = boxes.filter(b => b.checked).length;
+    const isDone = done.has(window.CURRENT_PAGE_ID);
+    const pct = isDone ? 100 : (boxes.length ? Math.max(12, Math.round((checkedCount / boxes.length) * 100)) : 18);
 
-  if (fill) fill.style.width = `${pct}%`;
-  if (txt) txt.textContent = `${pct}%`;
-  if (count) count.textContent = `${done.size} of ${totalMods} completed`;
-  if (hrs) hrs.textContent = `${shownHrs} / 80h`;
+    const fill = document.getElementById("hero-mint-fill");
+    if (fill) fill.style.width = `${pct}%`;
 
-  // Hub elements
-  const hubPct = document.getElementById("hub-progress-pct");
-  if (hubPct) hubPct.textContent = `${pct}%`;
-  const hubBar = document.getElementById("hub-progress-bar");
-  if (hubBar) hubBar.style.width = `${pct}%`;
-  const hubDone = document.getElementById("hub-modules-done");
-  if (hubDone) hubDone.textContent = `${done.size} of ${totalMods} activities`;
-  const hubHrs = document.getElementById("hub-hours-done");
-  if (hubHrs) hubHrs.textContent = `${shownHrs} / 80 hrs`;
-
-  // Primary CTA resume link on index.html
-  const primaryCta = document.getElementById("lp-primary-cta");
-  if (primaryCta) {
-    const nextIncomplete = window.ACADEMY_PAGES.slice(1).find(p => !done.has(p.id)) || window.ACADEMY_PAGES[1];
-    primaryCta.href = nextIncomplete.href;
-    primaryCta.innerHTML = done.size > 0
-      ? `Continue path: ${nextIncomplete.num} <span class="material-symbols-outlined" style="font-size:18px">arrow_forward</span>`
-      : `Start learning path <span class="material-symbols-outlined" style="font-size:18px">arrow_forward</span>`;
+    const btn = document.getElementById("hero-mint-btn");
+    const page = window.ACADEMY_PAGES.find(p => p.id === window.CURRENT_PAGE_ID);
+    if (btn && page) {
+      btn.innerHTML = isDone
+        ? `<span class="material-symbols-outlined" style="font-size:19px">check_circle</span><span>Completed (+${page.xp} XP)</span>`
+        : `<span class="material-symbols-outlined" style="font-size:19px">play_arrow</span><span>${checkedCount > 0 ? "In Progress" : "Start Activity"} (+${page.xp} XP)</span>`;
+    }
   }
 
-  // Timeline cards on index.html
-  document.querySelectorAll("[data-step-card]").forEach(card => {
-    const pid = card.getAttribute("data-step-card");
-    const numNode = card.querySelector(".lp-step-num");
-    const ctaNode = card.querySelector(".lp-step-cta");
-    if (done.has(pid)) {
-      card.classList.add("is-done");
-      if (numNode) numNode.innerHTML = `<span class="material-symbols-outlined" style="font-size:20px">check</span>`;
-      if (ctaNode) {
-        ctaNode.textContent = "Completed";
-        ctaNode.className = "action-btn success lp-step-cta";
-      }
-    }
-  });
+  // Dashboard UI updates (if on index.html)
+  if (typeof window.renderDashboardState === "function") {
+    window.renderDashboardState(done, activeDays, claimed);
+  }
 }
 
-/* ---------- Mobile Sidebar ---------- */
-window.toggleMobileSidebar = function () {
-  document.getElementById("sidebar")?.classList.toggle("mobile-open");
-  document.getElementById("sidebar-backdrop")?.classList.toggle("open");
-};
-
-/* ---------- YouTube Embed ---------- */
+/* ---------- YouTube & Utilities ---------- */
 window.playYouTube = function (videoId, posterEl) {
   const stage = posterEl.closest(".video-stage");
   if (!stage) return;
@@ -522,7 +655,6 @@ window.playYouTube = function (videoId, posterEl) {
   `;
 };
 
-/* ---------- Copy & Accordions ---------- */
 window.copyCode = function (btn) {
   const pre = btn.closest(".code-wrap")?.querySelector("pre");
   if (!pre) return;
@@ -545,7 +677,7 @@ window.toggleAcc = function (btn) {
   btn.closest(".accordion")?.classList.toggle("open");
 };
 
-/* ---------- Lab Focus Timer ---------- */
+/* ---------- Focus Timer ---------- */
 const TIMER_PRESETS = [25, 45, 60, 120];
 let presetIdx = 1;
 let secondsLeft = TIMER_PRESETS[presetIdx] * 60;
@@ -564,9 +696,11 @@ window.toggleStudyTimer = function () {
   if (timerHandle) {
     clearInterval(timerHandle);
     timerHandle = null;
-    if (btn) btn.innerHTML = `<span class="material-symbols-outlined" style="font-size:18px">play_arrow</span>`;
+    if (btn) btn.innerHTML = `<span class="material-symbols-outlined" style="font-size:17px">play_arrow</span>`;
   } else {
-    if (btn) btn.innerHTML = `<span class="material-symbols-outlined" style="font-size:18px">pause</span>`;
+    markTodayActive();
+    updateProgressUI();
+    if (btn) btn.innerHTML = `<span class="material-symbols-outlined" style="font-size:17px">pause</span>`;
     timerHandle = setInterval(() => {
       secondsLeft--;
       if (secondsLeft > 0 && secondsLeft % 60 === 0) addStudyMinutes(1);
@@ -575,8 +709,8 @@ window.toggleStudyTimer = function () {
         timerHandle = null;
         addStudyMinutes(1);
         secondsLeft = TIMER_PRESETS[presetIdx] * 60;
-        if (btn) btn.innerHTML = `<span class="material-symbols-outlined" style="font-size:18px">play_arrow</span>`;
-        alert("Study sprint complete. Take a 5-minute break, then run /grill-me to review what you built.");
+        if (btn) btn.innerHTML = `<span class="material-symbols-outlined" style="font-size:17px">play_arrow</span>`;
+        alert("Study sprint complete! +45 mins logged. Run /grill-me to test your recall.");
       }
       renderTimerDigits();
     }, 1000);
@@ -584,18 +718,13 @@ window.toggleStudyTimer = function () {
 };
 
 window.cycleTimerPreset = function () {
-  if (timerHandle) {
-    clearInterval(timerHandle);
-    timerHandle = null;
-    const btn = document.getElementById("study-timer-btn");
-    if (btn) btn.innerHTML = `<span class="material-symbols-outlined" style="font-size:18px">play_arrow</span>`;
-  }
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
   presetIdx = (presetIdx + 1) % TIMER_PRESETS.length;
   secondsLeft = TIMER_PRESETS[presetIdx] * 60;
   renderTimerDigits();
 };
 
-/* ---------- Dialogs ---------- */
+/* ---------- Searchable Catalog + Glossary Modal & Prompt Modal ---------- */
 function injectModals() {
   if (document.getElementById("glossary-modal")) return;
   const modals = document.createElement("div");
@@ -604,19 +733,19 @@ function injectModals() {
       <div class="modal-panel">
         <div class="modal-head">
           <div>
-            <h3 style="font-size:18px;font-weight:600;">Cybersecurity &amp; Cloud Glossary</h3>
-            <p style="font-size:13px;color:var(--text-secondary);">Plain-language definitions and mental models across Git, AppSec, SDLC, GRC, and Cloud</p>
+            <h3 style="font-size:19px;font-weight:700;">Search Courses, Labs &amp; Security Glossary</h3>
+            <p style="font-size:13px;color:var(--muted);">Jump to any module or search 20+ engineering, cloud, cryptographic, and SecOps concepts</p>
           </div>
           <button class="action-btn ghost" onclick="closeGlossaryModal()" type="button">Close</button>
         </div>
-        <div style="padding:12px 24px;border-bottom:1px solid var(--border-subtle);background:var(--bg);">
+        <div style="padding:14px 24px;border-bottom:1px solid var(--border-subtle);background:var(--bg);">
           <input
             id="glossary-search-input"
             type="text"
-            placeholder="Filter terms (e.g., IDOR, SAST, CIDR, Least Privilege, SOC 2, JWT)..."
+            placeholder="Type a topic (e.g., Terraform, YARA-L, KMS, SAIF, IDOR, SAST, SOC 2, Forensics)..."
             oninput="filterGlossary(this.value)"
             class="sim-input"
-            style="width:100%;font-family:'Inter',sans-serif;"
+            style="width:100%;font-family:'Inter',sans-serif;background:var(--surface);"
           />
         </div>
         <div id="glossary-list" class="modal-body"></div>
@@ -627,8 +756,8 @@ function injectModals() {
       <div class="modal-panel">
         <div class="modal-head">
           <div>
-            <h3 style="font-size:18px;font-weight:600;">Active-Learning Prompt Library</h3>
-            <p style="font-size:13px;color:var(--text-secondary);">Copy-paste Socratic, <code>/plan</code>, <code>/grill-me</code>, and compliance-mapping prompts</p>
+            <h3 style="font-size:19px;font-weight:700;">Active-Learning AI Prompt Library</h3>
+            <p style="font-size:13px;color:var(--muted);">Copy-paste Socratic, <code>/plan</code>, <code>/grill-me</code>, and compliance prompts</p>
           </div>
           <button class="action-btn ghost" onclick="closePromptModal()" type="button">Close</button>
         </div>
@@ -653,23 +782,46 @@ window.filterGlossary = function (q) {
   const needle = (q || "").trim().toLowerCase();
   const list = document.getElementById("glossary-list");
   if (!list) return;
-  const items = window.CYBER_GLOSSARY.filter(item =>
+
+  const matchedPages = needle
+    ? window.ACADEMY_PAGES.slice(1).filter(p =>
+        p.title.toLowerCase().includes(needle) || p.desc.toLowerCase().includes(needle)
+      )
+    : [];
+
+  const matchedTerms = window.CYBER_GLOSSARY.filter(item =>
     !needle ||
     item.term.toLowerCase().includes(needle) ||
     item.cat.toLowerCase().includes(needle) ||
     item.analogy.toLowerCase().includes(needle) ||
     item.def.toLowerCase().includes(needle)
   );
-  list.innerHTML = items.map(it => `
-    <div style="padding:14px 0;border-bottom:1px solid var(--border-subtle);">
+
+  let html = "";
+  if (matchedPages.length) {
+    html += `<div style="font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--g-blue);margin-bottom:8px;">Matching Courses &amp; Labs</div>`;
+    html += matchedPages.map(p => `
+      <a href="${p.href}" class="pdf-vault-item" style="margin-bottom:8px;background:var(--bg);">
+        <div><strong>${p.num} · ${p.title}</strong><div style="font-size:12.5px;color:var(--muted);">${p.pace} — ${p.desc}</div></div>
+        <span class="sky-arrow-btn" style="width:32px;height:32px;"><span class="material-symbols-outlined" style="font-size:18px">arrow_forward</span></span>
+      </a>
+    `).join("");
+    html += `<div style="height:12px;"></div>`;
+  }
+
+  html += `<div style="font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Security &amp; Cloud Concepts (${matchedTerms.length})</div>`;
+  html += matchedTerms.map(it => `
+    <div style="padding:13px 0;border-bottom:1px solid var(--border-subtle);">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
-        <strong style="font-size:15px;color:var(--text);">${it.term}</strong>
+        <strong style="font-size:14.5px;color:var(--text);">${it.term}</strong>
         <span class="badge badge-cyan">${it.cat}</span>
       </div>
-      <div style="font-size:12.5px;color:var(--g-blue-ink);font-weight:500;margin-bottom:4px;">Mental model: ${it.analogy}</div>
+      <div style="font-size:12.5px;color:var(--g-blue);font-weight:600;margin-bottom:4px;">Mental model: ${it.analogy}</div>
       <p style="font-size:13.5px;color:var(--text-secondary);margin:0;">${it.def}</p>
     </div>
-  `).join("") || `<p style="color:var(--muted);padding:16px 0;">No matching terms found.</p>`;
+  `).join("");
+
+  list.innerHTML = html;
 };
 
 window.openPromptModal = function () {
@@ -677,13 +829,13 @@ window.openPromptModal = function () {
   const list = document.getElementById("prompt-vault-list");
   modal.classList.add("open");
   list.innerHTML = window.PROMPT_VAULT.map((p, idx) => `
-    <div class="card" style="margin-bottom:14px;padding:16px 18px;">
+    <div class="card" style="margin-bottom:14px;padding:18px 20px;background:var(--bg);">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-        <span class="badge badge-cyan">${p.tag}</span>
+        <span class="badge badge-purple">${p.tag}</span>
         <button class="action-btn" style="height:30px;padding:0 12px;font-size:12px;" onclick="copyRawText(window.PROMPT_VAULT[${idx}].prompt, this)" type="button">Copy prompt</button>
       </div>
       <h4 style="font-size:15px;margin-bottom:4px;">${p.title}</h4>
-      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:10px;">${p.desc}</p>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">${p.desc}</p>
       <div class="code-wrap" style="margin:0;">
         <pre class="code-body" style="white-space:pre-wrap;">${p.prompt}</pre>
       </div>
@@ -696,8 +848,5 @@ window.closePromptModal = function () {
 };
 
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") {
-    closeGlossaryModal();
-    closePromptModal();
-  }
+  if (e.key === "Escape") { closeGlossaryModal(); closePromptModal(); }
 });

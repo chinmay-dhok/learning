@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course 1: Security Principles in Cloud Computing — CyberSkills</title>
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+
+<div class="app-shell">
+  <main class="content-wrap">
+    <!-- DEEP NAVY GOOGLE SKILLS HERO -->
+    <section class="module-hero">
+      <div class="module-kicker">Cloud Cybersecurity Series · Course 1 of 4</div>
+      <h2>Security Principles in Cloud Computing</h2>
+      <p>
+        Master the five progressive layers of hyperscale cloud security, multi-tenant Zero Trust isolation, compute and storage lifecycles,
+        defense-in-depth controls, software supply chain security, and Infrastructure as Code (Terraform) deployment auditing.
+      </p>
+      <div class="meta-pills">
+        <span class="meta-pill">800 XP</span>
+        <span class="meta-pill">8 hours</span>
+        <span class="meta-pill">Beginner</span>
+        <span class="meta-pill">6 Deep-Dive Modules + Worked Terraform Activity</span>
+      </div>
+    </section>
+
+    <!-- MODULE 1: 5 PROGRESSIVE LAYERS OF TRUSTED CLOUD INFRASTRUCTURE -->
+    <section class="section-block">
+      <div class="section-title">1. The Five Progressive Layers of Trusted Cloud Infrastructure</div>
+      <p class="section-sub">How hyperscale cloud service providers (CSPs) like Google Cloud, AWS, and Azure engineer security from physical silicon up to daily operations:</p>
+
+      <div class="playground-box">
+        <div class="tab-bar" id="c1-layer-tabs">
+          <button class="tab-btn active" onclick="showInfraLayer(0, this)" type="button">Layer 1: Physical &amp; Hardware</button>
+          <button class="tab-btn" onclick="showInfraLayer(1, this)" type="button">Layer 2: Service Deployment</button>
+          <button class="tab-btn" onclick="showInfraLayer(2, this)" type="button">Layer 3: Data Storage</button>
+          <button class="tab-btn" onclick="showInfraLayer(3, this)" type="button">Layer 4: Network &amp; Comms</button>
+          <button class="tab-btn" onclick="showInfraLayer(4, this)" type="button">Layer 5: Operational Security</button>
+        </div>
+        <div id="c1-layer-panel"></div>
+      </div>
+    </section>
+
+    <!-- MODULE 2: CLOUD BENEFITS, COMPUTE SPECTRUM & STORAGE CLASSES -->
+    <section class="section-block">
+      <div class="section-title">2. Cloud Benefits, Serverless Compute &amp; Storage Lifecycles</div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge badge-cyan">Benefits vs. Tradeoffs</span>
+          <h3 style="margin-top:8px;">Elasticity &amp; Shared Risk</h3>
+          <ul>
+            <li><strong>Security Benefits:</strong> Global DDoS absorption, instant autoscaling, automated hardware patching, geo-redundant backups, and built-in KMS encryption.</li>
+            <li><strong>Cloud Limitations to Manage:</strong> Reduced physical visibility, misconfiguration blast radius (1 bad JSON line = public bucket), vendor lock-in, and compliance data-residency boundaries.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-purple">Compute Spectrum</span>
+          <h3 style="margin-top:8px;">VMs → Containers → Serverless</h3>
+          <ul>
+            <li><strong>IaaS VMs (Compute Engine / EC2):</strong> Full OS control—customer must patch kernel, SSH, and host firewall.</li>
+            <li><strong>PaaS &amp; Containers (GKE / Cloud Run):</strong> Portable images; abstract hardware away.</li>
+            <li><strong>Serverless Functions (FaaS):</strong> Event-driven, ephemeral execution. Provider patches OS/servers; <strong>you still own IAM permissions, dependencies, and input validation!</strong></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-emerald">Object Storage Tiers</span>
+          <h3 style="margin-top:8px;">Hot vs. Cold Data Security</h3>
+          <ul>
+            <li><strong>Standard (Hot):</strong> Frequent API/website data.</li>
+            <li><strong>Nearline (30d) &amp; Coldline (90d):</strong> Monthly/quarterly backups &amp; disaster recovery snapshots.</li>
+            <li><strong>Archive (365d+):</strong> Long-term audit logs &amp; regulatory compliance records locked with <strong>Retention Policies (WORM)</strong> so ransomware cannot delete backups!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 3: DEFENSE IN DEPTH & SHARED RESPONSIBILITY -->
+    <section class="section-block">
+      <div class="section-title">3. Defense-in-Depth Controls &amp; Cloud Migration</div>
+      <p class="section-sub">Never rely on a single perimeter wall. Layer administrative, technical, and physical controls across every cloud workload:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Control Category</th>
+              <th>Purpose</th>
+              <th>Concrete Cloud Security Examples</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge badge-cyan">Preventive Controls</span></td>
+              <td>Stop unauthorized actions before they occur</td>
+              <td>IAM Least-Privilege roles, Phishing-resistant MFA, VPC Firewall deny rules, Org Policy blocking public buckets, Parameterized SQL.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-amber">Detective Controls</span></td>
+              <td>Discover attacks, drift, or policy violations in flight</td>
+              <td>Cloud Audit Logs, VPC Flow Logs, SIEM correlation alerts, CSPM (Security Command Center), Gitleaks &amp; SAST PR scans.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-emerald">Corrective &amp; Recovery</span></td>
+              <td>Contain damage and restore normal operations</td>
+              <td>SOAR auto-revoking compromised tokens, rehydrating VMs from clean golden images, restoring Cloud SQL from immutable KMS backups.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MODULE 4: DEVSECOPS, SUPPLY CHAIN SHIELD & WORKED TERRAFORM ACTIVITY -->
+    <section class="section-block">
+      <div class="section-title">4. DevSecOps, Software Supply Chain &amp; Worked Terraform Activity</div>
+      <div class="grid-2" style="margin-bottom:18px;">
+        <div class="card">
+          <h3>Strengthening the Software Supply Chain</h3>
+          <p style="margin-bottom:8px;">Attackers increasingly poison upstream dependencies, build servers, or container base images rather than attacking production directly. Modern cloud pipelines defend every hop:</p>
+          <ul>
+            <li><strong>Source Integrity:</strong> Signed commits, two-person PR reviews, secret push protection.</li>
+            <li><strong>Build Isolation (e.g. Cloud Build / GitHub Runners):</strong> Ephemeral, isolated build VMs generating a <strong>Software Bill of Materials (SBOM)</strong>.</li>
+            <li><strong>Artifact Verification (Binary Authorization / Sigstore):</strong> Cryptographically sign container images so production clusters refuse to deploy unsigned or unscanned containers!</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Cloud Security Analyst Roles &amp; Stakeholders</h3>
+          <ul>
+            <li><strong>Common Job Titles:</strong> Cloud Security Analyst, DevSecOps Engineer, Cloud IAM Specialist, Security Operations (SecOps) Analyst, Cloud GRC Analyst.</li>
+            <li><strong>Key Stakeholders You Partner With:</strong>
+              <em>Engineering/DevOps</em> (velocity + frictionless CI gates),
+              <em>Product Managers</em> (secure defaults in new features),
+              <em>Legal &amp; Privacy</em> (GDPR/DPDPA data residency &amp; breach windows),
+              <em>Executive Leadership</em> (translating technical CVEs into business risk &amp; ROI).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- WORKED ACTIVITY: ENTERPRISE BANK TERRAFORM REVIEW -->
+      <div class="card">
+        <span class="badge badge-purple" style="margin-bottom:8px;">Worked Lab Activity · Enterprise Bank Hybrid Migration</span>
+        <h3>Scenario: Reviewing a Global Retail Bank's Terraform VM Template</h3>
+        <p style="margin-bottom:12px;">
+          <strong>Scenario:</strong> An enterprise bank with 170 retail branches is migrating workloads to the cloud. Leadership is worried manual cloud console setup ("ClickOps") will cause configuration drift across regions. Inspect the annotated Terraform file below to answer the 4 analyst review questions:
+        </p>
+
+        <div class="code-wrap">
+          <div class="code-header"><span>cymbal_bank_network_vm.tf — Annotated Infrastructure as Code</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+          <pre class="code-body"># 1. Dedicated Custom VPC (disables risky auto-created world-open default firewall rules)
+resource "google_compute_network" "bank_vpc" {
+  name                    = "retail-branch-vpc"
+  auto_create_subnetworks = false
+}
+
+resource "google_compute_subnetwork" "eu_private_subnet" {
+  name                     = "subnet-eu-west1"
+  ip_cidr_range            = "10.24.0.0/24"
+  region                   = "europe-west1"        # &lt;-- Goal 3: Change region/zone here for global rollout
+  network                  = google_compute_network.bank_vpc.id
+  private_ip_google_access = true                  # Reach cloud APIs privately without public IP!
+}
+
+# 2. Hardened VM Instance (No external IP + Shielded Secure Boot + Scoped Service Account)
+resource "google_compute_instance" "pos_processor" {
+  name         = "pos-settlement-vm-01"
+  machine_type = "e2-standard-2"
+  zone         = "europe-west1-b"
+
+  shielded_instance_config {
+    enable_secure_boot          = true
+    enable_vtpm                 = true
+    enable_integrity_monitoring = true
+  }
+
+  network_interface {
+    subnetwork = google_compute_subnetwork.eu_private_subnet.id
+    # Notice: NO access_config {} block -&gt; VM receives ZERO public internet IP!
+  }
+}</pre>
+        </div>
+
+        <div class="tip-box" style="margin-bottom:0;">
+          <strong>Executive Takeaway (Why IaC Improves Security):</strong> Provisioning via Terraform eliminates human ClickOps drift, enforces identical hardened baselines (`enable_secure_boot = true`, zero public IP) across all 170 regional deployments, keeps full audit history in Git PRs, and lets automated scanners (Checkov) catch mistakes before deployment.
+        </div>
+      </div>
+    </section>
+
+    <!-- EMBEDDED VIDEOS & GITHUB -->
+    <section class="section-block">
+      <div class="section-title">5. Curated Video Lessons &amp; Reference Repositories</div>
+      <div class="video-grid" style="margin-bottom:18px;">
+        <div class="video-card">
+          <div class="video-stage">
+            <div class="video-poster" onclick="playYouTube('XRdmfo4M_YA', this)">
+              <img src="https://i.ytimg.com/vi/XRdmfo4M_YA/hqdefault.jpg" alt="IaaS PaaS Cloud Infrastructure IBM" loading="lazy" />
+              <div class="play-btn-overlay"><div class="play-circle">&#9654;</div></div>
+              <span class="video-duration-pill">08:20</span>
+            </div>
+          </div>
+          <div class="video-body">
+            <span class="video-channel">IBM Technology</span>
+            <h4>Cloud Infrastructure &amp; IaaS Security Fundamentals</h4>
+            <p>How compute, storage, hypervisors, and shared tenancy operate underneath modern cloud platforms.</p>
+            <div class="video-actions">
+              <span class="badge badge-cyan">Infrastructure</span>
+              <a class="yt-ext-link" href="https://www.youtube.com/watch?v=XRdmfo4M_YA" target="_blank" rel="noopener">YouTube ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-stage">
+            <div class="video-poster" onclick="playYouTube('tomUWcQ0P3k', this)">
+              <img src="https://i.ytimg.com/vi/tomUWcQ0P3k/hqdefault.jpg" alt="Terraform in 100 Seconds Fireship" loading="lazy" />
+              <div class="play-btn-overlay"><div class="play-circle">&#9654;</div></div>
+              <span class="video-duration-pill">02:18</span>
+            </div>
+          </div>
+          <div class="video-body">
+            <span class="video-channel">Fireship</span>
+            <h4>Terraform Explained in 100 Seconds</h4>
+            <p>Quick visual mental model of providers, declarative HCL state, `terraform plan`, and repeatable cloud provisioning.</p>
+            <div class="video-actions">
+              <span class="badge badge-purple">IaC</span>
+              <a class="yt-ext-link" href="https://www.youtube.com/watch?v=tomUWcQ0P3k" target="_blank" rel="noopener">YouTube ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="repo-grid">
+        <a class="repo-card" href="https://cloud.google.com/docs/security/infrastructure/design" target="_blank" rel="noopener">
+          <div class="repo-top"><span class="repo-name">Google Infrastructure Security Design</span><span class="badge badge-cyan">Whitepaper</span></div>
+          <p class="repo-desc">Full official whitepaper detailing the 5 layers of hardware, service deployment, storage, network, and operational security.</p>
+          <div class="repo-meta"><span>20 min deep read</span><span>Read whitepaper →</span></div>
+        </a>
+        <a class="repo-card" href="https://github.com/slsa-framework/slsa" target="_blank" rel="noopener">
+          <div class="repo-top"><span class="repo-name">slsa-framework/slsa</span><span class="badge badge-emerald">Supply Chain</span></div>
+          <p class="repo-desc">Supply-chain Levels for Software Artifacts (SLSA)—industry framework preventing tampering from Git source to production binary.</p>
+          <div class="repo-meta"><span>GitHub Standard</span><span>View repo →</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- CHECKLIST -->
+    <section class="section-block">
+      <div class="checklist-card">
+        <div class="section-title" style="margin-bottom:6px;">Course 1 Verification Checkpoints (+250 XP)</div>
+        <p class="section-sub" style="margin-bottom:12px;">Verify mastery of all 5 cloud security foundation pillars:</p>
+
+        <label class="check-row"><input type="checkbox" class="mastery-cb" data-check-id="c1_1" /><span class="check-text">Explain all 5 progressive layers of trusted cloud infrastructure (Hardware → Deployment → Storage → Network → Operations).</span></label>
+        <label class="check-row"><input type="checkbox" class="mastery-cb" data-check-id="c1_2" /><span class="check-text">Compare security responsibilities across VMs, Containers, and Serverless Functions (FaaS).</span></label>
+        <label class="check-row"><input type="checkbox" class="mastery-cb" data-check-id="c1_3" /><span class="check-text">Choose appropriate storage tiers (Hot, Coldline, Archive + WORM retention lock) for backups and audit logs.</span></label>
+        <label class="check-row"><input type="checkbox" class="mastery-cb" data-check-id="c1_4" /><span class="check-text">Read a Terraform `.tf` file to identify VPCs, regional subnets, Shielded VM flags, and external IP exposure.</span></label>
+        <label class="check-row"><input type="checkbox" class="mastery-cb" data-check-id="c1_5" /><span class="check-text">Communicate technical cloud security risks clearly to engineering, legal, and executive stakeholders.</span></label>
+      </div>
+    </section>
+
+    <div id="module-footer-nav" class="module-nav-footer"></div>
+  </main>
+</div>
+
+<script src="./assets/academy.js"></script>
+<script>
+  const INFRA_LAYERS = [
+    {
+      badge: "Layer 1 · Physical & Hardware Root of Trust",
+      title: "Biometric Data Centers & Custom Hardware Identity",
+      points: [
+        "Physical data center perimeters enforce multi-layer access: vehicle barriers, thermal cameras, metal detectors, and biometric iris/fingerprint authentication—less than 1% of CSP employees ever step onto a server floor.",
+        "Every server motherboard includes a custom hardware security chip (such as Titan / Nitro TPM) that cryptographically verifies BIOS, bootloader, and kernel signatures at boot.",
+        "Automated health & integrity telemetry continuously validates server state and decommissions failed drives (which are crushed and shredded on-site before disposal)."
+      ]
+    },
+    {
+      badge: "Layer 2 · Secure Service Deployment (Multi-Tenant Zero Trust)",
+      title: "Zero-Trust Isolation Across Shared Cloud Hardware",
+      points: [
+        "Zero Trust assumes NO implicit trust based on internal network location—every human, device, and microservice must cryptographically authenticate and authorize every call.",
+        "In multi-tenant public cloud, Tenant A and Tenant B may run VMs on the same physical host, yet hardware memory encryption and hardened hypervisors strictly isolate workloads so tenants can never read each other's memory.",
+        "All inter-service RPC calls use mutual TLS (mTLS) cryptographic identities, encrypting credentials in non-human-readable tokens."
+      ]
+    },
+    {
+      badge: "Layer 3 · Secure Data Storage & Scheduled Deletion",
+      title: "Default Encryption at Rest + Safe Deletion Lifecycles",
+      points: [
+        "All customer data in object buckets, block disks, and managed databases is chunked and encrypted at rest by default (AES-256) before touching physical SSDs.",
+        "Safe Scheduled Deletion: Instead of immediately wiping bytes on an accidental `DELETE` click or ransomware script, soft-delete and retention delays mark data for staged purge—giving admins a recovery window to rescue critical datasets!"
+      ]
+    },
+    {
+      badge: "Layer 4 · Secure Internet & Backbone Communication",
+      title: "Private Global Fiber, IP Isolation & Edge DDoS Shield",
+      points: [
+        "Internal cloud services communicate exclusively over isolated private IP spaces across private fiber backbones rather than traversing the public internet.",
+        "Global Anycast edge load balancers terminate TLS close to users and absorb multi-terabit volumetric DDoS attacks automatically."
+      ]
+    },
+    {
+      badge: "Layer 5 · Operational Security & Threat Intelligence",
+      title: "Verified Code Libraries, Phishing-Resistant MFA & Threat Hunting",
+      points: [
+        "CSPs mandate verified, XSS/SQLi-safe internal software libraries plus peer code reviews and dedicated offensive red-team testing.",
+        "Employees authenticate with hardware FIDO2 security keys on managed, continuously patched endpoints—minimizing insider and credential-phishing risk.",
+        "Dedicated Threat Intelligence teams track ransomware, spyware, supply-chain, and watering-hole campaigns to push proactive detections globally."
+      ]
+    }
+  ];
+
+  function showInfraLayer(idx, btn) {
+    document.querySelectorAll("#c1-layer-tabs .tab-btn").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    const l = INFRA_LAYERS[idx];
+    document.getElementById("c1-layer-panel").innerHTML = `
+      <span class="badge badge-cyan" style="margin-bottom:8px;">${l.badge}</span>
+      <h3 style="font-size:18px;margin-bottom:10px;">${l.title}</h3>
+      <ul style="padding-left:18px;display:flex;flex-direction:column;gap:8px;color:var(--text-body);">
+        ${l.points.map(p => `<li>${p}</li>`).join("")}
+      </ul>
+    `;
+  }
+
+  initAcademyPage("course-1");
+  showInfraLayer(0);
+</script>
+</body>
+</html>

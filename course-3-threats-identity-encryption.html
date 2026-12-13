@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course 3: Identity, Zero Trust, Containers &amp; Encryption — CyberSkills</title>
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+
+<div class="app-shell">
+  <main class="content-wrap">
+    <!-- DEEP NAVY GOOGLE SKILLS HERO -->
+    <section class="module-hero">
+      <div class="module-kicker">Cloud Cybersecurity Series · Course 3 of 4</div>
+      <h2>Cloud Security Risks: Identify &amp; Protect Against Threats</h2>
+      <p>
+        Deep dive into CIA &amp; AAA, real-world MFA bypass failures, Basic vs. Predefined IAM roles, Context-Aware Zero Trust,
+        ephemerality &amp; VM rehydration, container security auditing, DEK/KEK KMS envelope encryption, and PII tokenization.
+      </p>
+      <div class="meta-pills">
+        <span class="meta-pill">850 XP</span>
+        <span class="meta-pill">8 hours 30 minutes</span>
+        <span class="meta-pill">Intermediate</span>
+        <span class="meta-pill">Includes Worked Container Security Audit Exemplar</span>
+      </div>
+    </section>
+
+    <!-- MODULE 1: CIA, AAA, IAM ROLES & MFA BYPASS CASE STUDY -->
+    <section class="section-block">
+      <div class="section-title">1. CIA Triad, AAA, Predefined IAM Roles &amp; Access Control Failures</div>
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="card">
+          <h3>Basic vs. Predefined vs. Custom IAM Roles</h3>
+          <ul>
+            <li><strong>Legacy Basic Roles (`Owner`, `Editor`, `Viewer`):</strong> Span thousands of permissions across every service—only acceptable in disposable sandboxes, <strong>never in production</strong>!</li>
+            <li><strong>Predefined Roles (Recommended Default):</strong> Job-scoped by service. Example: grant networking engineers <code>compute.networkAdmin</code> (view instances/firewalls, manage subnets) while granting the security team <code>compute.securityAdmin</code> (modify firewall rules &amp; SSL certs).</li>
+            <li><strong>Custom Roles:</strong> Hand-picked exact permissions when no predefined role is narrow enough.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Context-Aware Zero Trust &amp; Firewall Targets</h3>
+          <ul>
+            <li><strong>Access Context Manager (BeyondCorp Zero Trust):</strong> Evaluates every request against dynamic attributes: <em>User Identity + Corporate Device OS/Patch Level + Client IP/Geolocation + Time of Day</em>.</li>
+            <li><strong>3 Ways to Target VPC Firewall Rules:</strong>
+              (1) <em>All instances in VPC</em> (broad),
+              (2) <em>Network Tags</em> (e.g. `web-tier`),
+              (3) <strong>Target Service Accounts (Strongest!):</strong> Cryptographically binds firewall rules to VMs running under a specific IAM Service Account!</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <strong>Real-World Cloud Breach Case Study — The Single-Factor Fallback Trap:</strong><br/>
+        An organization enabled MFA on its cloud admin console—yet left a legacy single-factor protocol enabled on its recovery email service. Attackers used social engineering to intercept password-reset emails in the single-factor inbox and hijacked a Super Admin account!<br/>
+        <strong>Golden Rule:</strong> <em>Combining weak single-factor fallback methods with MFA renders MFA ineffective.</em> Enforce MFA across 100% of recovery channels and disable legacy basic-auth protocols!
+      </div>
+    </section>
+
+    <!-- MODULE 2: EPHEMERALITY, IMMUTABILITY, REHYDRATION & CONTAINERS -->
+    <section class="section-block">
+      <div class="section-title">2. Ephemerality, Immutability, Rehydration &amp; Container Hardening</div>
+      <p class="section-sub">Cloud-native workloads treat servers like disposable cattle, not hand-crafted pets:</p>
+
+      <div class="grid-3" style="margin-bottom:18px;">
+        <div class="card">
+          <span class="badge badge-cyan">Immutability</span>
+          <h3 style="margin-top:8px;">Zero Live Changes</h3>
+          <p>Once a container or VM boots in production, nobody SSHes in to install packages. Any manual change is blocked to prevent configuration drift and hidden backdoors.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-emerald">Ephemerality &amp; TTL</span>
+          <h3 style="margin-top:8px;">Short-Lived Lifespans</h3>
+          <p>Workloads, credentials, and temp files carry strict Time-To-Live (TTL) policies—evicting stealthy attackers who rely on long-lived persistence on a single host.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-purple">Rehydration</span>
+          <h3 style="margin-top:8px;">Patch by Replacement</h3>
+          <p>To patch an OS CVE, CI builds a clean, scanned golden image and replaces running instances on a rolling schedule (e.g. every 7–14 days).</p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE CONTAINER AUDIT EXEMPLAR -->
+      <div class="playground-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <strong class="outfit" style="font-size:16.5px;">Worked Activity Exemplar: Auditing an Insecure Container Spec</strong>
+          <span class="badge badge-rose">4 Critical Dockerfile Flaws Fixed</span>
+        </div>
+        <div class="grid-2">
+          <div class="code-wrap" style="margin:0;border-color:var(--g-red);">
+            <div class="code-header"><span style="color:#f28b82">INSECURE DOCKERFILE (4 VIOLATIONS)</span></div>
+            <pre class="code-body">FROM python:latest              # 1. Unpinned mutable tag!
+WORKDIR /app
+COPY . .                        # 2. Copies .env &amp; .git into image!
+ENV DB_PASS="ProdSecret99!"     # 3. Plaintext secret baked in layer!
+# 4. No USER directive -&gt; runs as UID 0 (root) inside container!
+CMD ["python", "server.py"]</pre>
+          </div>
+          <div class="code-wrap" style="margin:0;border-color:var(--g-green);">
+            <div class="code-header"><span style="color:#81c995">HARDENED PRODUCTION DOCKERFILE</span></div>
+            <pre class="code-body">FROM python:3.12.7-slim@sha256:9c2d...  # 1. Minimal slim + pinned SHA!
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt \
+    &amp;&amp; useradd --create-home --uid 10001 appuser
+COPY app/ ./app/                        # 2. Explicit app dir + .dockerignore
+USER 10001                              # 3. Non-root least-privilege UID!
+# 4. Secrets injected at runtime via Cloud Secret Manager, never ENV!
+CMD ["python", "-m", "app.server"]</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 3: ENCRYPTION, KMS ENVELOPE KEYS & PII PROTECTION -->
+    <section class="section-block">
+      <div class="section-title">3. Cryptography, KMS Envelope Encryption &amp; PII Protection</div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Symmetric vs. Asymmetric &amp; Envelope Encryption</h3>
+          <ul>
+            <li><strong>Symmetric Encryption (`AES-256-GCM`):</strong> Same shared secret key encrypts and decrypts. Blazingly fast—used for bulk storage, databases, and disks at rest.</li>
+            <li><strong>Asymmetric Encryption (`RSA` / `ECDSA` / `Ed25519`):</strong> Public key encrypts or verifies; Private key decrypts or signs. Powers TLS handshakes, SSH keys, and container code signing.</li>
+            <li><strong>KMS Envelope Encryption (DEK + KEK):</strong> Cloud storage generates a unique local <strong>Data Encryption Key (DEK)</strong> for each data chunk, then wraps (encrypts) that DEK using a master <strong>Key Encryption Key (KEK)</strong> stored inside Cloud KMS / Hardware Security Module (HSM) with automatic 90-day rotation!</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Protecting PII (Tokenization, Masking &amp; Redaction)</h3>
+          <ul>
+            <li><strong>Redaction:</strong> Completely strips sensitive text (`[REDACTED]`) before logs or ML training datasets are saved.</li>
+            <li><strong>Dynamic Masking:</strong> Hides partial digits for customer support screens (`***-**-4821`) while preserving format.</li>
+            <li><strong>Cryptographic Tokenization (Format-Preserving):</strong> Replaces a 16-digit credit card PAN or SSN with a random surrogate token (`TKN-8841-9920`) stored in a hardened vault—so BigQuery/analytics pipelines can join records with <strong>zero PII exposure</strong>!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEOS & REPOS -->
+    <section class="section-block">
+      <div class="section-title">4. Curated Video Lessons &amp; Cloud Hardening Repositories</div>
+      <div class="video-grid" style="margin-bottom:18px;">
+        <div class="video-card">
+          <div class="video-stage">
+            <div class="video-poster" onclick="playYouTube('xQClVtAECdg', this)">
+              <img src="https://i.ytimg.com/vi/xQClVtAECdg/hqdefault.jpg" alt="Google Cloud IAM" loading="lazy" />
+              <div class="play-btn-overlay"><div class="play-circle">&#9654;</div></div>
+              <span class="video-duration-pill">06:12</span>
+            </div>
+          </div>
+          <div class="video-body">
+            <span class="video-channel">Google Cloud Tech</span>
+            <h4>Cloud IAM Roles, Principals &amp; Least Privilege</h4>
+            <p>Visual breakdown of basic, predefined, and custom roles plus service account best practices.</p>
+            <div class="video-actions"><span class="badge badge-cyan">IAM</span><a class="yt-ext-link" href="https://www.youtube.com/watch?v=xQClVtAECdg" target="_blank" rel="noopener">YouTube ↗</a></div>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-stage">
+            <div class="video-poster" onclick="playYouTube('Gjnup-PuquQ', this)">
+              <img src="https://i.ytimg.com/vi/Gjnup-PuquQ/hqdefault.jpg" alt="Docker in 100 Seconds Fireship" loading="lazy" />
+              <div class="play-btn-overlay"><div class="play-circle">&#9654;</div></div>
+              <span class="video-duration-pill">02:10</span>
+            </div>
+          </div>
+          <div class="video-body">
+            <span class="video-channel">Fireship</span>
+            <h4>Containers &amp; Docker Explained in 100 Seconds</h4>
+            <p>Understand images, layers, Dockerfiles, and isolated container runtimes before auditing container security.</p>
+            <div class="video-actions"><span class="badge badge-emerald">Containers</span><a class="yt-ext-link" href="https://www.youtube.com/watch?v=Gjnup-PuquQ" target="_blank" rel="noopener">YouTube ↗</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="repo-grid">
+        <a class="repo-card" href="https://github.com/GoogleCloudPlatform/Sensitive-Data-Protection-Samples" target="_blank" rel="noopener">
+          <div class="repo-top"><span class="repo-name">Sensitive-Data-Protection / DLP</span><span class="badge badge-purple">PII De-ID</span></div>
+          <p class="repo-desc">Official patterns for discovering, redacting, masking, and tokenizing PII across buckets and databases.</p>
+          <div class="repo-meta"><span>Google Cloud GitHub</span><span>View repo →</span></div>
+        </a>
+        <a class="repo-card" href="https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html" target="_blank" rel="noopener">
+          <div class="repo-top"><span class="repo-name">OWASP Cryptographic Storage</span><span class="badge badge-emerald">Crypto Guide</span></div>
+          <p class="repo-desc">Clear rules on AES-256-GCM, envelope encryption, KMS/HSM key separation, and safe key rotation.</p>
+          <div class="repo-meta"><span>12 min read</span><span>Open guide →</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- CHECKLIST -->
+    <section class="section-block">
+      <div class="checklist-card">
+        <div class="section-title" style="margin-bottom:6px;">Course 3 Verification Checkpoints (+250 XP)</div>
+        <p class="section-sub" style="margin-bottom:12px;">Confirm mastery of identity controls, container immutability, and data protection:</p>
+
+        <label class="check-row"><input type="checkbox" class="mastery-cb" data-check-id="c3_1" /><span class="check-text">Explain why Predefined IAM roles (`networkAdmin` vs `securityAdmin`) and Service-Account-targeted firewalls beat broad Basic roles.</span></label>
+        <label class="check-row"><input type="checkbox" class="mastery-cb" data-check-id="c3_2" /><span class="check-text">Explain how leaving a single-factor recovery channel active defeats MFA—and how Context-Aware Zero Trust mitigates credential theft.</span></label>
+        <label class="check-row"><input type="checkbox" class="mastery-cb" data-check-id="c3_3" /><span class="check-text">Define Ephemerality, Immutability, and Rehydration in cloud-native patching workflows.</span></label>
+        <label class="check-row"><input type="checkbox" class="mastery-cb" data-check-id="c3_4" /><span class="check-text">Audit a `Dockerfile` to fix root `USER`, `:latest` tags, and hardcoded `ENV` secrets.</span></label>
+        <label class="check-row"><input type="checkbox" class="mastery-cb" data-check-id="c3_5" /><span class="check-text">Explain DEK/KEK Envelope Encryption in KMS and choose between PII Redaction, Masking, and Tokenization.</span></label>
+      </div>
+    </section>
+
+    <div id="module-footer-nav" class="module-nav-footer"></div>
+  </main>
+</div>
+
+<script src="./assets/academy.js"></script>
+<script>initAcademyPage("course-3");</script>
+</body>
+</html>

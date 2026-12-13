@@ -1,46 +1,45 @@
-# 🛡️ Cybersecurity Learning Academy (12-Week Interactive Curriculum)
+# CyberSkills — Interactive Cybersecurity & Cloud Security Platform
 
-[![Live Academy](https://img.shields.io/badge/Live_Academy-chinmay--dhok.github.io%2Flearning-2563eb?style=for-the-badge)](https://chinmay-dhok.github.io/learning/)
-[![Curriculum](https://img.shields.io/badge/Duration-12_Weeks_%C2%B7_80_Hours-0ea5e9?style=for-the-badge)](https://chinmay-dhok.github.io/learning/)
-[![Cost](https://img.shields.io/badge/Labs-100%25_Free_%26_Local-10b981?style=for-the-badge)](https://chinmay-dhok.github.io/learning/)
+[![Live Platform](https://img.shields.io/badge/Live_Platform-chinmay--dhok.github.io%2Flearning-0b57d0?style=for-the-badge)](https://chinmay-dhok.github.io/learning/)
+[![Curriculum](https://img.shields.io/badge/12_Modules_%26_Courses-113_Guided_Hours-1a73e8?style=for-the-badge)](https://chinmay-dhok.github.io/learning/)
+[![Labs](https://img.shields.io/badge/100%25_Free-Hands--On_Sandboxes_%26_Simulators-146c2e?style=for-the-badge)](https://chinmay-dhok.github.io/learning/)
 
-An open, zero-jargon, hands-on **12-Week Cybersecurity Engineering & GRC Academy** taking beginners from foundational software engineering skills (**Git & GitHub**, **Coding & Negative Testing**, **Cloud Primitives**) into four core security disciplines (**App Sec**, **Code Sec / Secure SDLC**, **GRC & Compliance**, and **Cloud Sec & IaC**) — culminating in an end-to-end portfolio repository.
+An open, self-paced **Cybersecurity Engineering, GRC & Cloud Security Learning Platform** featuring a **12-Week Hands-On Engineering Path** plus a **4-Course Cloud Cybersecurity Deep-Dive Series** — complete with interactive simulators, embedded video lessons, worked audit exemplars, XP/streak tracking, claimable skill badges, and Light/Dark themes.
 
-👉 **Start Learning Live:** **[https://chinmay-dhok.github.io/learning/](https://chinmay-dhok.github.io/learning/)**
+👉 **Launch Live Platform:** **[https://chinmay-dhok.github.io/learning/](https://chinmay-dhok.github.io/learning/)**
 
 ---
 
-## 🗺️ 12-Week Curriculum Overview
+## Part 1: 12-Week Cybersecurity Engineering Path (80 Hours)
 
-| Stage | Module | Target Pace | Interactive Simulator & Hands-On Output |
+| Code | Activity | Pace | Interactive Lab & Milestone |
 | :--- | :--- | :--- | :--- |
-| **00** | [Roadmap Hub & Lab Setup](https://chinmay-dhok.github.io/learning/index.html) | Orientation · 2h | Skill Dependency Map + Weekly Study Pace Calculator |
-| **Phase 0A** | [Git & GitHub Basics](https://chinmay-dhok.github.io/learning/phase-0a-git-github.html) | Week 1 · 6.0h | `.env` Secret Staging Rescue Simulator + Starter `ci.yml` |
-| **Phase 0B** | [Coding & Testing Basics](https://chinmay-dhok.github.io/learning/phase-0b-coding-testing.html) | Week 2 · 6.5h | Live HTTP & Negative `pytest` Simulator (`200/400/401/404`) |
-| **Phase 0C** | [Cloud Basics (IAM & VPC)](https://chinmay-dhok.github.io/learning/phase-0c-cloud-basics.html) | Week 3 · 6.5h | Shared Responsibility Matrix + IAM Wildcard & Port Auditor |
-| **Track 1** | [Application Security (App Sec)](https://chinmay-dhok.github.io/learning/track-1-appsec.html) | Weeks 4–5 · 13.0h | Side-by-Side Vulnerable vs. Patched Code Diff Explorer (IDOR, SQLi, XSS, SSRF) |
-| **Track 2** | [Code Security (Secure SDLC)](https://chinmay-dhok.github.io/learning/track-2-codesec.html) | Weeks 6–7 · 13.0h | 5-Finding SAST/SCA/Secrets Triage Workbench + GitHub Actions Gate |
-| **Track 3** | [GRC & Compliance](https://chinmay-dhok.github.io/learning/track-3-grc-compliance.html) | Weeks 8–9 · 12.0h | Live 5×5 Cyber Risk Calculator + SOC 2 / NIST CSF 2.0 / ISO 27001 Evidence Table |
-| **Track 4** | [Cloud Security & IaC](https://chinmay-dhok.github.io/learning/track-4-cloudsec.html) | Weeks 10–11 · 13.0h | Interactive Terraform (`main.tf`) Checkov Misconfiguration Auditor |
-| **Week 12** | [Capstone: "Secure Notes SaaS"](https://chinmay-dhok.github.io/learning/week-12-capstone.html) | Week 12 · 10.0h | Full Portfolio Blueprint Explorer + Mock Security Interview Q&A Deck |
+| **0A** | [Git, GitHub & Secret Hygiene](https://chinmay-dhok.github.io/learning/phase-0a-git-github.html) | Week 1 · 6h | `.env` staging rescue simulator + starter `ci.yml` |
+| **0B** | [Python APIs, HTTP & Negative Testing](https://chinmay-dhok.github.io/learning/phase-0b-coding-testing.html) | Week 2 · 6.5h | Live HTTP & hostile-input `pytest` simulator (`200/400/401/404`) |
+| **0C** | [Cloud Primitives: IAM, VPC & Storage](https://chinmay-dhok.github.io/learning/phase-0c-cloud-basics.html) | Week 3 · 6.5h | Shared Responsibility matrix + IAM wildcard & port auditor |
+| **T1** | [Application Security (OWASP & STRIDE)](https://chinmay-dhok.github.io/learning/track-1-appsec.html) | Weeks 4–5 · 13h | Vulnerable vs. Patched Diff Explorer (IDOR, SQLi, XSS, SSRF) |
+| **T2** | [Code Security & Secure SDLC Gates](https://chinmay-dhok.github.io/learning/track-2-codesec.html) | Weeks 6–7 · 13h | 5-Finding SAST/SCA/Secrets triage workbench + GitHub Actions gate |
+| **T3** | [GRC, Risk Registers & Audit Automation](https://chinmay-dhok.github.io/learning/track-3-grc-compliance.html) | Weeks 8–9 · 12h | 5×5 Cyber Risk Calculator + NIST CSF 2.0 / SOC 2 / ISO 27001 mapper |
+| **T4** | [Cloud Security, Terraform IaC & SIEM](https://chinmay-dhok.github.io/learning/track-4-cloudsec.html) | Weeks 10–11 · 13h | Terraform (`main.tf`) Checkov misconfiguration auditor |
+| **12** | [Capstone: Secure Notes SaaS & Interview](https://chinmay-dhok.github.io/learning/week-12-capstone.html) | Week 12 · 10h | Full portfolio repo blueprint + mock security interview Q&A |
 
 ---
 
-## ✨ Built-In Interactive Features
+## Part 2: Cloud Cybersecurity Deep-Dive Series (Courses 1–4 · 33 Hours)
 
-- **🎥 26 Curated & Verified Embedded Video Lessons** across Git, HTTP, FastAPI, Pytest, Cloud IAM/VPC, OWASP Top 10, STRIDE, Semgrep, Gitleaks, NIST CSF 2.0, SOC 2, Terraform, Checkov, CSPM, and SIEM.
-- **⏱️ Built-In Focus Sprint Timer (`25m / 45m / 60m / 120m`)** + persistent `localStorage` module progress & mastery checklists (100% client-side, zero tracking).
-- **📖 Searchable Zero-Jargon Cybersecurity Dictionary** translating 25+ engineering, cloud, and GRC terms into everyday mental models.
-- **🤖 Active-Learning AI Prompt Vault** with 1-click copy Socratic, `/plan`, `/grill-me`, and Tech-to-GRC prompts.
-- **🌗 Dark & Light Glassmorphism Theme** + clean `@media print` stylesheet.
+| Course | Deep-Dive Curriculum | Duration | Core Topics & Worked Exemplars |
+| :--- | :--- | :--- | :--- |
+| **C1** | [Security Principles in Cloud Computing](https://chinmay-dhok.github.io/learning/course-1-cloud-security-principles.html) | 8.0h | 5 layers of trusted cloud infra, multi-tenant Zero Trust, serverless/storage tiers, supply chain SLSA, retail bank Terraform audit |
+| **C2** | [Cloud Risk Management, Hierarchy & SAIF](https://chinmay-dhok.github.io/learning/course-2-risk-compliance-governance.html) | 8.0h | Org → Folder → Project inheritance, Org Policy constraints, Digital Sovereignty, Secure AI Framework (SAIF), 2 NIST 800-53 exemplars |
+| **C3** | [Identity, Zero Trust, Containers & Encryption](https://chinmay-dhok.github.io/learning/course-3-threats-identity-encryption.html) | 8.5h | Basic vs. Predefined IAM, MFA fallback breaches, Access Context Manager, rehydration, Dockerfile audit, DEK/KEK KMS & PII tokenization |
+| **C4** | [SecOps, YARA-L Hunting, Forensics & BCDR](https://chinmay-dhok.github.io/learning/course-4-secops-incident-recovery.html) | 8.5h | 4 Audit Log types, Cyber Kill Chain, YARA-L v2.0 correlation rules, forensic write-blocking, SOAR playbooks, RTO/RPO & VM Backup/DR |
 
 ---
 
-## 🚀 Run Locally (Zero Dependencies)
+## Run Locally
 
 ```bash
 git clone https://github.com/chinmay-dhok/learning.git
 cd learning
 python3 start_academy.py
-# Opens http://127.0.0.1:8765/index.html
 ```
