@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 12 Capstone: "Secure Notes SaaS" &amp; Mock Interview — Cybersecurity Academy</title>
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+
+<div id="sidebar-backdrop" class="sidebar-backdrop" onclick="toggleMobileSidebar()"></div>
+
+<div class="app-shell">
+  <aside id="sidebar" class="sidebar"></aside>
+
+  <div class="main-area">
+    <header id="topbar" class="topbar"></header>
+
+    <main class="content-wrap">
+      <!-- HERO -->
+      <section class="module-hero">
+        <div class="module-kicker">🎓 Week 12 · Portfolio Graduation Project</div>
+        <h2>Capstone: <span class="gradient-text">"Secure Notes SaaS" (All 4 Tracks in One Repo)</span></h2>
+        <p>
+          Instead of finishing with passive certificates alone, you will unite <strong>Phase 0</strong>, <strong>App Sec</strong>, <strong>Code Sec</strong>,
+          <strong>GRC</strong>, and <strong>Cloud Sec</strong> into one clean, 100% local &amp; GitHub-publishable portfolio repository that proves to hiring managers
+          you can build, break, automate, harden, and audit end-to-end!
+        </p>
+        <div class="meta-pills">
+          <span class="meta-pill">⏱ Total Time: 10.0 Hours (4 Build Sprints)</span>
+          <span class="meta-pill">💼 Resume-Ready GitHub Showcase</span>
+          <span class="meta-pill">🎤 Interactive 6-Card Mock Interview Deck</span>
+          <span class="meta-pill">💰 100% Local · $0 Cloud Cost</span>
+        </div>
+      </section>
+
+      <!-- 10-HOUR CAPSTONE SPRINT BREAKDOWN -->
+      <section class="time-budget-card">
+        <div class="time-budget-head">
+          <strong class="outfit" style="font-size:16.5px;">⏱ Week 12 Capstone Build Plan (10.0 Hours Total)</strong>
+          <span class="badge badge-emerald">4 Structured 2.5-Hour Sprints</span>
+        </div>
+        <div class="time-seg-bar">
+          <div class="time-seg" style="width:25%;background:#2563eb;">Sprint 1 · API &amp; Auth (2.5h)</div>
+          <div class="time-seg" style="width:25%;background:#059669;">Sprint 2 · Tests &amp; CI Gate (2.5h)</div>
+          <div class="time-seg" style="width:25%;background:#d97706;">Sprint 3 · Terraform &amp; GRC (2.5h)</div>
+          <div class="time-seg" style="width:25%;background:#7c3aed;">Sprint 4 · README &amp; Interview (2.5h)</div>
+        </div>
+        <div class="time-grid">
+          <div class="time-slot">
+            <strong style="color:var(--brand)">Sprint 1 · App Sec + Git (2.5h)</strong>
+            <span>Init repo + <code>.gitignore</code>; build FastAPI login + per-user Notes CRUD with Argon2/bcrypt password hashing, ownership checks (no IDOR!), &amp; parameterized SQLite queries.</span>
+          </div>
+          <div class="time-slot">
+            <strong style="color:var(--emerald)">Sprint 2 · Code Sec + Tests (2.5h)</strong>
+            <span>Write 8+ positive &amp; negative <code>pytest</code> security tests + wire <code>.github/workflows/security-gate.yml</code> running Gitleaks, Bandit, <code>pip-audit</code>, and Checkov!</span>
+          </div>
+          <div class="time-slot">
+            <strong style="color:var(--amber)">Sprint 3 · Cloud Sec + GRC (2.5h)</strong>
+            <span>Write hardened <code>infra/main.tf</code> + least-privilege IAM JSON + <code>SECURITY_COMPLIANCE.md</code> (STRIDE Threat Model, 5-Risk Register, NIST CSF 2.0 &amp; SOC 2 mapping).</span>
+          </div>
+          <div class="time-slot">
+            <strong style="color:var(--purple)">Sprint 4 · Polish &amp; Interview (2.5h)</strong>
+            <span>Write a crisp executive <code>README.md</code>, push to GitHub with green CI badge, and run a 30-minute <code>/grill-me</code> mock security interview!</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE REPO BLUEPRINT EXPLORER -->
+      <section class="section-block">
+        <div class="section-title">🗂️ 1. Interactive Capstone Repository Architecture Explorer</div>
+        <p class="section-sub">Click any file in the <code>secure-notes-saas/</code> tree below to view what goes inside it and which track it proves!</p>
+
+        <div class="playground-box">
+          <div class="tab-bar" id="cap-tree-tabs">
+            <button class="tab-btn active" onclick="showCapFile(0, this)">📁 Repo Tree</button>
+            <button class="tab-btn" onclick="showCapFile(1, this)">🐍 app/main.py</button>
+            <button class="tab-btn" onclick="showCapFile(2, this)">🧪 tests/test_security.py</button>
+            <button class="tab-btn" onclick="showCapFile(3, this)">⚙️ security-gate.yml</button>
+            <button class="tab-btn" onclick="showCapFile(4, this)">🏗️ infra/main.tf</button>
+            <button class="tab-btn" onclick="showCapFile(5, this)">⚖️ SECURITY_COMPLIANCE.md</button>
+          </div>
+          <div id="cap-file-viewer"></div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE MOCK INTERVIEW FLASHCARDS -->
+      <section class="section-block">
+        <div class="section-title">🎤 2. Security Engineer Mock Interview Deck (Click to Reveal Model Answers)</div>
+        <p class="section-sub">Practice answering each question aloud in 60–90 seconds BEFORE clicking to reveal the senior engineer framing! (<em>Pro Interview Tip: Always walk through your thought process step-by-step and anchor every answer with a concrete example from your Capstone repo!</em>)</p>
+
+        <div class="accordion">
+          <button class="accordion-head" onclick="toggleAcc(this)">
+            <span>Q1 (Git &amp; Incident Triage): "A developer accidentally committed an AWS secret key 3 commits ago, then deleted `.env` in their latest commit. Are we safe?"</span>
+            <span class="badge badge-cyan">Phase 0A + Track 2</span>
+          </button>
+          <div class="accordion-body">
+            <strong>Model Answer:</strong> "No—we must treat that key as <strong>immediately compromised</strong>. Deleting a file in Commit #4 only updates the latest snapshot; anyone with repo read access can run <code>git log -p</code> and read the plaintext secret in Commit #1. My immediate steps: <strong>(1)</strong> Revoke and rotate the AWS credential in IAM immediately, <strong>(2)</strong> Check CloudTrail audit logs for any unauthorized API calls made with that key ID, <strong>(3)</strong> Add <code>.env</code> to <code>.gitignore</code> and enable Gitleaks / GitHub Push Protection in CI so secrets are blocked before push."
+          </div>
+        </div>
+
+        <div class="accordion">
+          <button class="accordion-head" onclick="toggleAcc(this)">
+            <span>Q2 (App Sec): "Our API already checks a valid JWT token on `GET /api/notes/{id}`. How could an attacker still steal another customer's private notes?"</span>
+            <span class="badge badge-rose">Track 1 · IDOR</span>
+          </button>
+          <div class="accordion-body">
+            <strong>Model Answer:</strong> "That's the classic difference between <strong>Authentication (AuthN)</strong> and <strong>Object-Level Authorization (AuthZ / IDOR)</strong>. A valid JWT only proves the caller is logged in as User #102. If the SQL query fetches <code>WHERE id = ?</code> without also enforcing <code>AND owner_id = current_user.id</code>, User #102 can iterate `/api/notes/1` through `/api/notes/5000` and dump every customer's notes. In my Secure Notes Capstone, I enforced ownership in the query layer AND wrote a negative <code>pytest</code> test asserting User B receives <code>403 Forbidden</code> when requesting User A's note."
+          </div>
+        </div>
+
+        <div class="accordion">
+          <button class="accordion-head" onclick="toggleAcc(this)">
+            <span>Q3 (Code Sec): "Bandit and Semgrep flagged 40 issues on a legacy repo, and developers are ignoring all alerts. How do you fix this?"</span>
+            <span class="badge badge-emerald">Track 2 · Triage</span>
+          </button>
+          <div class="accordion-body">
+            <strong>Model Answer:</strong> "Alert fatigue kills DevSecOps adoption. First, I triage by <strong>Severity and Reachability</strong>—separating real exploitable sinks (like user input reaching <code>subprocess(shell=True)</code> or SQL string formatting) from noisy False Positives (like dummy tokens inside <code>tests/</code>). Second, I tune scanner config rules to exclude test fixtures and enforce <strong>PR Diff Gating</strong> on High-confidence rules first so developers never get blocked on low-signal noise, while burning down genuine backlog bugs by risk tier."
+          </div>
+        </div>
+
+        <div class="accordion">
+          <button class="accordion-head" onclick="toggleAcc(this)">
+            <span>Q4 (GRC &amp; Compliance): "How do your GitHub Actions CI checks and Terraform files help pass a SOC 2 Type II or ISO 27001 audit?"</span>
+            <span class="badge badge-amber">Track 3 · GRC Bridge</span>
+          </button>
+          <div class="accordion-body">
+            <strong>Model Answer:</strong> "SOC 2 Type II auditors don't just want written policies—they test <em>operating effectiveness</em> over 3–12 months. Enforcing GitHub Branch Protection (requiring ≥1 peer approval + passing Bandit, <code>pip-audit</code>, Checkov, and <code>pytest</code> gates) generates automatic, immutable, timestamped evidence for <strong>Change Management (CC8.1)</strong> and <strong>Vulnerability Management (CC7.1)</strong> on every single deployment—zero manual screenshot chasing!"
+          </div>
+        </div>
+
+        <div class="accordion">
+          <button class="accordion-head" onclick="toggleAcc(this)">
+            <span>Q5 (Cloud Sec): "Why is `Action: s3:*` or `iam:PassRole` with `Resource: *` dangerous even on an internal backend service?"</span>
+            <span class="badge badge-purple">Track 4 · Cloud Sec</span>
+          </button>
+          <div class="accordion-body">
+            <strong>Model Answer:</strong> "Because of <strong>blast radius and privilege escalation</strong>. Under Zero Trust, we assume an application tier could eventually suffer an SSRF or dependency compromise. If its Service Account only has <code>s3:GetObject</code> on one specific bucket ARN, the attacker is contained. With <code>s3:*</code> on <code>*</code>—or <code>iam:PassRole</code>—they can exfiltrate or delete company-wide backups or spin up compute attached to an Admin role. Plus, we always bind short-lived IAM roles rather than static access keys."
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERVIEW & TESTING GUIDES -->
+      <section class="section-block">
+        <div class="section-title">📚 3. Portfolio Polish &amp; Security Testing References</div>
+        <div class="grid-2">
+          <a class="pdf-vault-item" href="https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html" target="_blank" rel="noopener">
+            <div><strong class="outfit">📘 OWASP Threat Modeling Cheat Sheet</strong><div style="font-size:12.5px;color:var(--muted);">Structure your Capstone's SECURITY_COMPLIANCE.md threat section</div></div>
+            <span class="badge badge-purple">OWASP Guide ↗</span>
+          </a>
+          <a class="pdf-vault-item" href="https://github.com/OWASP/wstg" target="_blank" rel="noopener">
+            <div><strong class="outfit">📘 OWASP Web Security Testing Guide (WSTG)</strong><div style="font-size:12.5px;color:var(--muted);">Comprehensive open-source checklist for auditing your Capstone app</div></div>
+            <span class="badge badge-purple">GitHub Repo ↗</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- FINAL REMINDER -->
+      <div class="analogy-box">
+        <div class="analogy-title">🌟 Final Reminder from Your Roadmap</div>
+        <p>
+          <strong>Consistency beats speed.</strong> Spending 45 focused minutes writing and breaking a real local <code>pytest</code> security check,
+          triaging a Bandit finding, or hardening a Terraform IAM policy will teach you 10× more than passively skimming 20 checklists!
+        </p>
+      </div>
+
+      <!-- CAPSTONE GRADUATION CHECKLIST -->
+      <section class="section-block">
+        <div class="checklist-card">
+          <div class="section-title" style="margin-bottom:6px;">🎓 Week 12 Capstone Graduation Gate</div>
+          <p class="section-sub" style="margin-bottom:12px;">Tick off all 5 deliverables once your <code>secure-notes-saas</code> portfolio repo is green and complete!</p>
+
+          <label class="check-row">
+            <input type="checkbox" class="mastery-cb" data-check-id="cap_1" />
+            <span class="check-text"><strong>Phase 0 Foundation:</strong> Clean feature-branch commit history, strict <code>.gitignore</code> (zero leaked secrets), and passing positive + negative <code>pytest</code> suite.</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" class="mastery-cb" data-check-id="cap_2" />
+            <span class="check-text"><strong>Track 1 (App Sec):</strong> Password hashing + per-user Notes API enforcing object ownership (`403` on IDOR), parameterized SQL queries, and documented STRIDE Threat Model.</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" class="mastery-cb" data-check-id="cap_3" />
+            <span class="check-text"><strong>Track 2 (Code Sec):</strong> <code>.github/workflows/security-gate.yml</code> automatically running Gitleaks, Bandit SAST, <code>pip-audit</code> SCA, and Checkov on every PR.</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" class="mastery-cb" data-check-id="cap_4" />
+            <span class="check-text"><strong>Track 3 (GRC):</strong> <code>SECURITY_COMPLIANCE.md</code> with 5-row SaaS Risk Register + NIST CSF 2.0 &amp; SOC 2 Control Mapping + working <code>scripts/audit_evidence.py</code>.</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" class="mastery-cb" data-check-id="cap_5" />
+            <span class="check-text"><strong>Track 4 (Cloud Sec):</strong> Hardened <code>infra/main.tf</code> &amp; least-privilege IAM JSON passing Checkov with zero Critical/High misconfigurations + completed 30-min <code>/grill-me</code> mock interview!</span>
+          </label>
+        </div>
+      </section>
+
+      <div id="module-footer-nav" class="module-nav-footer"></div>
+    </main>
+  </div>
+</div>
+
+<script src="./assets/academy.js"></script>
+<script>
+  const CAP_FILES = [
+    {
+      title: "secure-notes-saas/ — Complete Portfolio Repository Layout",
+      track: "All Phases Unified",
+      code: `secure-notes-saas/
+├── .github/workflows/
+│   └── security-gate.yml       # Track 2: Gitleaks + Bandit + pip-audit + Checkov + Pytest
+├── app/
+│   ├── main.py                 # Track 1: FastAPI routes with AuthZ ownership checks
+│   ├── auth.py                 # Track 1: Argon2/bcrypt hashing + JWT expiry validation
+│   └── db.py                   # Track 1: Parameterized SQLite queries (zero raw SQL strings)
+├── infra/
+│   ├── main.tf                 # Track 4: Checkov-clean private bucket, KMS DB, private SG
+│   └── iam_least_privilege.json# Phase 0C + Track 4: Scoped role policy
+├── scripts/
+│   └── audit_evidence.py       # Track 3: Automated SOC 2 / NIST CSF evidence verifier
+├── tests/
+│   └── test_security.py        # Phase 0B + Track 1: Happy-path + IDOR 403 + SQLi negative tests
+├── .gitignore                  # Phase 0A: Blocks .env, *.db, *.pem, .venv/
+├── requirements.txt            # Pinned CVE-free dependencies verified by pip-audit
+├── SECURITY_COMPLIANCE.md      # Track 1 STRIDE + Track 3 Risk Register & SOC 2 Matrix
+└── README.md                   # Architecture diagram, how to run tests & scanners locally`
+    },
+    {
+      title: "app/main.py — Ownership-Checked & Parameterized Notes Endpoint",
+      track: "Track 1 · App Sec",
+      code: `@app.get("/notes/{note_id}")
+def read_note(note_id: int, current_user: User = Depends(require_jwt_user)):
+    # Parameterized SQL prevents SQL Injection
+    row = db.execute("SELECT id, owner_id, title, body FROM notes WHERE id = ?", (note_id,)).fetchone()
+    if not row:
+        raise HTTPException(status_code=404, detail="Note not found")
+    # Strict Object-Level Authorization prevents IDOR (OWASP #1)
+    if row["owner_id"] != current_user.id:
+        raise HTTPException(status_code=403, detail="Forbidden: cannot read another user's note")
+    return dict(row)`
+    },
+    {
+      title: "tests/test_security.py — Automated Security Regression Suite",
+      track: "Phase 0B + Track 1",
+      code: `def test_idor_blocked_between_users(client, alice_token, bob_token):
+    created = client.post("/notes", json={"title": "Secret", "body": "My tax PIN"}, headers=alice_token)
+    note_id = created.json()["id"]
+    # Negative AuthZ test: Bob MUST get 403 when requesting Alice's note!
+    attack = client.get(f"/notes/{note_id}", headers=bob_token)
+    assert attack.status_code == 403
+
+def test_sqli_payload_treated_as_literal_text(client, alice_token):
+    r = client.get("/notes/search", params={"q": "' OR '1'='1"}, headers=alice_token)
+    assert r.status_code == 200
+    assert r.json() == []`
+    },
+    {
+      title: ".github/workflows/security-gate.yml — Unified CI Security Gate",
+      track: "Track 2 · Secure SDLC",
+      code: `steps:
+  - uses: actions/checkout@v4
+  - name: 1. Secrets Gate (Gitleaks)
+    uses: gitleaks/gitleaks-action@v2
+  - name: 2. Python SAST Gate (Bandit)
+    run: bandit -r app/ -ll
+  - name: 3. Dependency CVE Gate (pip-audit)
+    run: pip-audit -r requirements.txt
+  - name: 4. Terraform IaC Gate (Checkov)
+    run: checkov -d infra/ --compact
+  - name: 5. Security Regression Suite (Pytest)
+    run: pytest -v`
+    },
+    {
+      title: "infra/main.tf — Hardened Cloud Infrastructure Blueprint",
+      track: "Track 4 · Cloud Sec",
+      code: `# Every resource passes Checkov:
+# ✓ S3/GCS bucket with Public Access Block + KMS SSE encryption + Versioning
+# ✓ PostgreSQL RDS in private subnet, storage_encrypted = true, publicly_accessible = false
+# ✓ Security Group allowing TCP 5432 ONLY from app_sg (zero 0.0.0.0/0 SSH/DB rules)
+# ✓ CloudTrail / Audit Log sink enabled with 365-day retention`
+    },
+    {
+      title: "SECURITY_COMPLIANCE.md — STRIDE + Risk Register + SOC 2 Mapping",
+      track: "Track 1 + Track 3 GRC",
+      code: `# Security & Compliance Dossier — Secure Notes SaaS
+## 1. STRIDE Threat Model (Login + Notes CRUD)
+## 2. SaaS Risk Register (5 Scored Risks: Asset, Threat, L×I Score, Treatment, Owner)
+## 3. Framework Control Matrix (6 Repo Controls -> NIST CSF 2.0, SOC 2 TSC & ISO 27001)
+## 4. How to Run Automated Audit Evidence Script: \`python3 scripts/audit_evidence.py\``
+    }
+  ];
+
+  function showCapFile(idx, btn) {
+    document.querySelectorAll("#cap-tree-tabs .tab-btn").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    const f = CAP_FILES[idx];
+    document.getElementById("cap-file-viewer").innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+        <strong class="outfit" style="font-size:16px;">${f.title}</strong>
+        <span class="badge badge-emerald">${f.track}</span>
+      </div>
+      <div class="code-wrap" style="margin:0;">
+        <div class="code-header"><span>BLUEPRINT PREVIEW</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre class="code-body">${f.code}</pre>
+      </div>
+    `;
+  }
+
+  initAcademyPage("capstone");
+  showCapFile(0);
+</script>
+</body>
+</html>

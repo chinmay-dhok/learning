@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track 4: Cloud Security &amp; IaC Hardening — Cybersecurity Learning Academy</title>
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+
+<div id="sidebar-backdrop" class="sidebar-backdrop" onclick="toggleMobileSidebar()"></div>
+
+<div class="app-shell">
+  <aside id="sidebar" class="sidebar"></aside>
+
+  <div class="main-area">
+    <header id="topbar" class="topbar"></header>
+
+    <main class="content-wrap">
+      <!-- HERO -->
+      <section class="module-hero">
+        <div class="module-kicker">🛡️ Weeks 10–11 · Core Cybersecurity Track 4</div>
+        <h2>Track 4: <span class="gradient-text">Cloud Security, IaC &amp; SecOps</span></h2>
+        <p>
+          Cloud Security hardens identities against privilege escalation, locks down virtual networks and KMS-encrypted storage, shifts
+          cloud misconfiguration checks left into <strong>Terraform (IaC)</strong> with <strong>Checkov</strong>, and wires <strong>Cloud Audit Logs</strong> into SecOps detection!
+        </p>
+        <div class="meta-pills">
+          <span class="meta-pill">⏱ Total Time: 13.0 Hours (2 Weeks)</span>
+          <span class="meta-pill">🏗️ Shift-Left IaC: Terraform + Checkov</span>
+          <span class="meta-pill">🔎 CSPM + Cloud Audit Logs + Incident Response</span>
+          <span class="meta-pill">📚 Official KMS, Container &amp; NIST IR Guides</span>
+        </div>
+      </section>
+
+      <!-- 2-WEEK TIME BREAKDOWN -->
+      <section class="time-budget-card">
+        <div class="time-budget-head">
+          <strong class="outfit" style="font-size:16.5px;">⏱ Weeks 10–11 Study Schedule (13.0 Hours Total · ~6.5 hrs/week)</strong>
+          <span class="badge badge-purple">Week 10: IAM, Network &amp; KMS · Week 11: Terraform IaC Scanning &amp; SecOps Logs</span>
+        </div>
+        <div class="time-seg-bar">
+          <div class="time-seg" style="width:50%;background:linear-gradient(90deg,#7c3aed,#c084fc);">Week 10 · IAM Escalation, Perimeter &amp; KMS (6.5 hrs)</div>
+          <div class="time-seg" style="width:50%;background:linear-gradient(90deg,#0284c7,#38bdf8);">Week 11 · Terraform + Checkov Lab &amp; Audit Logs (6.5 hrs)</div>
+        </div>
+        <div class="time-grid">
+          <div class="time-slot">
+            <strong style="color:var(--purple)">Week 10 · Cloud Hardening Pillars (6.5 hrs)</strong>
+            <span>• Watch CSPM &amp; Terraform tutorials (<code>35m</code>)<br/>• Study KMS Encryption, Container Security &amp; Zero Trust guides below (<code>1h 45m</code>)<br/>• Explore IAM Privilege Escalation paths (<code>iam:PassRole</code>, SA Impersonation) (<code>4h 10m</code>)</span>
+          </div>
+          <div class="time-slot">
+            <strong style="color:var(--brand)">Week 11 · IaC Audit + SecOps Detection (6.5 hrs)</strong>
+            <span>• Watch Checkov IaC Scan + SIEM tutorials + NIST Incident Response guide (<code>1h 30m</code>)<br/>• Antigravity Lab 4: Build misconfigured <code>main.tf</code>, scan with Checkov, harden all 4 resources &amp; run <code>/grill-me</code> (<code>5h</code>)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 CLOUD SECURITY PILLARS -->
+      <section class="section-block">
+        <div class="section-title">🧱 1. The 5 Core Cloud Security Pillars</div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>🔑 1. IAM Hardening &amp; Privilege Escalation</h3>
+            <ul>
+              <li><strong>Dangerous Escalation Permissions:</strong> Even without <code>*:*</code>, permissions like AWS <code>iam:PassRole</code> + <code>ec2:RunInstances</code> or GCP <code>iam.serviceAccounts.getAccessToken</code> let a low-privilege user hijack an Admin Service Account!</li>
+              <li><strong>Golden Defenses:</strong> Scoped resource ARNs, Permission Boundaries / GCP Organization Policy Constraints, Workload Identity Federation (zero JSON key files!), and Just-In-Time (JIT) PAM elevation.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>🌐 2. Network, Data &amp; KMS Secrets Hardening</h3>
+            <ul>
+              <li><strong>Network Perimeter:</strong> Databases strictly in private subnets; zero <code>0.0.0.0/0</code> on SSH (`22`), RDP (`3389`), or DB ports; TLS 1.2/1.3 everywhere; Cloud Armor / WAF at the edge.</li>
+              <li><strong>Storage &amp; KMS:</strong> Enforce Org-wide <em>Block Public Access</em> on S3/GCS buckets, enable Customer-Managed Encryption Keys (CMEK) with automatic 90/365-day KMS rotation, and isolate <code>dev</code> vs. <code>prod</code> accounts/projects!</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>🏗️ 3. Shift-Left IaC Security (Terraform + Checkov)</h3>
+            <ul>
+              <li>Instead of clicking around cloud consoles ("ClickOps"), teams define buckets, VPCs, and IAM in <strong>Terraform (<code>main.tf</code>)</strong>.</li>
+              <li><strong>Checkov / Trivy (`tfsec`)</strong> scans <code>main.tf</code> offline in 3 seconds inside GitHub Actions—catching public buckets and unencrypted DBs <em>before infrastructure is ever deployed</em>!</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>📡 4. Logging, SIEM &amp; Incident Response (SecOps)</h3>
+            <ul>
+              <li><strong>Control-Plane Audit Logs:</strong> Centralize AWS CloudTrail / GCP Cloud Audit Logs into an immutable, locked log bucket to answer: <em>Who did what, when, and from what IP?</em></li>
+              <li><strong>NIST / GCP IR Lifecycle:</strong> (1) Preparation → (2) Detection &amp; Analysis (triage SIEM alerts &amp; IoCs) → (3) Containment, Eradication &amp; Recovery (revoke token, rehydrate immutable VM from clean image) → (4) Post-Incident RCA!</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE TERRAFORM MISCONFIGURATION AUDITOR -->
+      <section class="section-block">
+        <div class="section-title">🎮 2. Interactive Lab 4 Auditor: Harden the Vulnerable <code>main.tf</code>!</div>
+        <p class="section-sub">Click each of the 4 intentional Lab 4 Terraform flaws below to see the <strong>Checkov Failure ID</strong> and the <strong>Hardened HCL Fix</strong>:</p>
+
+        <div class="playground-box">
+          <div class="tab-bar">
+            <button class="tab-btn active" onclick="showTfBug(0, this)">1. Public S3/GCS Bucket</button>
+            <button class="tab-btn" onclick="showTfBug(1, this)">2. Wildcard *:* IAM Policy</button>
+            <button class="tab-btn" onclick="showTfBug(2, this)">3. Unencrypted Database</button>
+            <button class="tab-btn" onclick="showTfBug(3, this)">4. SSH 22 Open to 0.0.0.0/0</button>
+          </div>
+          <div id="tf-audit-viewer"></div>
+        </div>
+      </section>
+
+      <!-- EMBEDDED YOUTUBE VIDEOS -->
+      <section class="section-block">
+        <div class="section-title">🎥 3. Embedded Cloud Security, Terraform &amp; SIEM Videos (~52 mins)</div>
+        <div class="video-grid">
+          <div class="video-card">
+            <div class="video-stage">
+              <div class="video-poster" onclick="playYouTube('l5k1ai_GBDE', this)">
+                <img src="https://i.ytimg.com/vi/l5k1ai_GBDE/hqdefault.jpg" alt="Terraform in 15 mins TechWorld with Nana" loading="lazy" />
+                <div class="play-btn-overlay"><div class="play-circle">▶</div></div>
+                <span class="video-duration-pill">⏱ 15 min</span>
+              </div>
+            </div>
+            <div class="video-body">
+              <span class="video-channel">TechWorld with Nana</span>
+              <h4>1. Terraform Explained in 15 Minutes (IaC Fundamentals)</h4>
+              <p>Learn declarative HCL syntax (`resource`, `provider`, `plan`, `apply`) so you can read and harden any Terraform file confidently.</p>
+              <div class="video-actions">
+                <span class="badge badge-purple">IaC Basics</span>
+                <a class="yt-ext-link" href="https://www.youtube.com/watch?v=l5k1ai_GBDE" target="_blank" rel="noopener">↗ YouTube</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div class="video-stage">
+              <div class="video-poster" onclick="playYouTube('Ivl7HMEeCiQ', this)">
+                <img src="https://i.ytimg.com/vi/Ivl7HMEeCiQ/hqdefault.jpg" alt="Checkov IaC Security Scan" loading="lazy" />
+                <div class="play-btn-overlay"><div class="play-circle">▶</div></div>
+                <span class="video-duration-pill">⏱ 17 min</span>
+              </div>
+            </div>
+            <div class="video-body">
+              <span class="video-channel">DevSecOps Tutorials</span>
+              <h4>2. Checkov IaC Security Scan: Auditing Terraform Locally &amp; in CI</h4>
+              <p>Install Checkov (`pip install checkov && checkov -d .`) and watch it flag misconfigured cloud resources offline for $0.</p>
+              <div class="video-actions">
+                <span class="badge badge-emerald">Lab 4 Tool</span>
+                <a class="yt-ext-link" href="https://www.youtube.com/watch?v=Ivl7HMEeCiQ" target="_blank" rel="noopener">↗ YouTube</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div class="video-stage">
+              <div class="video-poster" onclick="playYouTube('V4wmb5KVmKM', this)">
+                <img src="https://i.ytimg.com/vi/V4wmb5KVmKM/hqdefault.jpg" alt="What is CSPM IBM Technology" loading="lazy" />
+                <div class="play-btn-overlay"><div class="play-circle">▶</div></div>
+                <span class="video-duration-pill">⏱ 10 min</span>
+              </div>
+            </div>
+            <div class="video-body">
+              <span class="video-channel">IBM Technology</span>
+              <h4>3. What Is CSPM (Cloud Security Posture Management)?</h4>
+              <p>How runtime tools like GCP Security Command Center &amp; Prowler catch live cloud drift and feed compliance dashboards.</p>
+              <div class="video-actions">
+                <span class="badge badge-cyan">Posture Mgmt</span>
+                <a class="yt-ext-link" href="https://www.youtube.com/watch?v=V4wmb5KVmKM" target="_blank" rel="noopener">↗ YouTube</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div class="video-stage">
+              <div class="video-poster" onclick="playYouTube('9RfsRn7m7OE', this)">
+                <img src="https://i.ytimg.com/vi/9RfsRn7m7OE/hqdefault.jpg" alt="What is SIEM IBM Technology" loading="lazy" />
+                <div class="play-btn-overlay"><div class="play-circle">▶</div></div>
+                <span class="video-duration-pill">⏱ 10 min</span>
+              </div>
+            </div>
+            <div class="video-body">
+              <span class="video-channel">IBM Technology</span>
+              <h4>4. What Is SIEM? (Centralized Audit Logs &amp; Threat Detection)</h4>
+              <p>How Cloud Audit Logs, VPC Flow Logs, and Auth events correlate inside a SIEM to detect IAM or bucket tampering in minutes.</p>
+              <div class="video-actions">
+                <span class="badge badge-amber">SecOps &amp; Logs</span>
+                <a class="yt-ext-link" href="https://www.youtube.com/watch?v=9RfsRn7m7OE" target="_blank" rel="noopener">↗ YouTube</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLOUD SECURITY DEEP-DIVE GUIDES + GITHUB -->
+      <section class="section-block">
+        <div class="section-title">📚 4. Official Cloud Hardening, KMS &amp; Incident Response Guides + GitHub Repos</div>
+        <div class="grid-2" style="margin-bottom:16px;">
+          <a class="pdf-vault-item" href="https://cloud.google.com/kms/docs/key-rotation" target="_blank" rel="noopener">
+            <div><strong class="outfit">📘 Cryptographic Keys (KMS) &amp; Automatic Key Rotation</strong><div style="font-size:12.5px;color:var(--muted);">Google Cloud KMS Docs · Encryption at rest &amp; CMEK</div></div>
+            <span class="badge badge-purple">Cloud Docs ↗</span>
+          </a>
+          <a class="pdf-vault-item" href="https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html" target="_blank" rel="noopener">
+            <div><strong class="outfit">📘 Container &amp; Docker Security Hardening</strong><div style="font-size:12.5px;color:var(--muted);">OWASP Cheat Sheet · Non-root users, read-only FS &amp; immutability</div></div>
+            <span class="badge badge-purple">OWASP Guide ↗</span>
+          </a>
+          <a class="pdf-vault-item" href="https://cloud.google.com/kubernetes-engine/docs/concepts/security-overview" target="_blank" rel="noopener">
+            <div><strong class="outfit">📘 Cloud Workload &amp; Cluster Security Architecture</strong><div style="font-size:12.5px;color:var(--muted);">Google Cloud Docs · Workload Identity &amp; least privilege</div></div>
+            <span class="badge badge-purple">Cloud Docs ↗</span>
+          </a>
+          <a class="pdf-vault-item" href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r2.pdf" target="_blank" rel="noopener">
+            <div><strong class="outfit">📘 NIST SP 800-61: Computer Security Incident Handling Guide</strong><div style="font-size:12.5px;color:var(--muted);">NIST Official PDF · The 4 canonical Incident Response phases</div></div>
+            <span class="badge badge-purple">NIST PDF ↗</span>
+          </a>
+        </div>
+
+        <div class="repo-grid">
+          <a class="repo-card" href="https://github.com/bridgecrewio/checkov" target="_blank" rel="noopener">
+            <div class="repo-top"><span class="repo-name">bridgecrewio/checkov</span><span class="badge badge-emerald">★ 7k+ IaC Scanner</span></div>
+            <p class="repo-desc">Run 1,000+ built-in CIS &amp; security checks offline against Terraform, CloudFormation, Kubernetes, and Dockerfiles (`pip install checkov`).</p>
+            <div class="repo-meta"><span>⏱ Core Lab 4 Tool</span><span>↗ GitHub Repo</span></div>
+          </a>
+          <a class="repo-card" href="https://github.com/aquasecurity/trivy" target="_blank" rel="noopener">
+            <div class="repo-top"><span class="repo-name">aquasecurity/trivy</span><span class="badge badge-cyan">★ 24k+ All-in-One</span></div>
+            <p class="repo-desc">Industry-favorite scanner uniting container image CVEs, `tfsec` Terraform checks, SBOM generation, and Kubernetes auditing.</p>
+            <div class="repo-meta"><span>⏱ DevSecOps Standard</span><span>↗ GitHub Repo</span></div>
+          </a>
+          <a class="repo-card" href="https://github.com/RhinoSecurityLabs/cloudgoat" target="_blank" rel="noopener">
+            <div class="repo-top"><span class="repo-name">RhinoSecurityLabs/cloudgoat</span><span class="badge badge-rose">IAM Escalation Study</span></div>
+            <p class="repo-desc">Read the scenario walkthroughs in this repo to see real-world AWS IAM privilege escalation chains (`PassRole`, `SetDefaultPolicyVersion`).</p>
+            <div class="repo-meta"><span>⏱ Read Scenarios</span><span>↗ GitHub Repo</span></div>
+          </a>
+        </div>
+      </section>
+
+      <!-- HANDS-ON LAB 4 -->
+      <section class="section-block">
+        <div class="section-title">🧪 5. Antigravity Hands-On Lab 4 ($0 Offline Terraform Audit)</div>
+        <div class="card">
+          <h3>Scan &amp; Harden a Misconfigured <code>main.tf</code> Locally with Checkov</h3>
+          <p style="margin-bottom:10px;">You don't even need an AWS or GCP account to run Checkov! Create <code>track-4-cloudsec-lab/main.tf</code>, install Checkov in a local venv, watch it fail, then harden every resource until <code>Passed checks: 100%, Failed checks: 0</code>:</p>
+
+          <div class="code-wrap">
+            <div class="code-header"><span>Terminal Commands for Lab 4</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre class="code-body">mkdir track-4-cloudsec-lab &amp;&amp; cd track-4-cloudsec-lab
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install checkov
+
+# 1. Ask Antigravity (/plan) to generate a deliberately vulnerable main.tf with the 4 flaws
+# 2. Run Checkov offline against your folder:
+checkov -f main.tf --compact
+
+# 3. Harden each resource (private ACL + public access block, KMS encryption, private SG, scoped IAM)
+# 4. Re-run Checkov &amp; inspect your git diff!
+checkov -f main.tf --compact</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- MASTERY CHECKLIST -->
+      <section class="section-block">
+        <div class="checklist-card">
+          <div class="section-title" style="margin-bottom:6px;">✅ Track 4 Mastery Checklist</div>
+          <p class="section-sub" style="margin-bottom:12px;">Complete all 4 items to unlock the Week 12 Portfolio Capstone!</p>
+
+          <label class="check-row">
+            <input type="checkbox" class="mastery-cb" data-check-id="t4_1" />
+            <span class="check-text">Rewrite a wildcard (<code>*:*</code>) IAM policy into a strict least-privilege policy and explain `iam:PassRole` / SA impersonation risk.</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" class="mastery-cb" data-check-id="t4_2" />
+            <span class="check-text">Spot and fix all 4 classic Terraform misconfigurations (public bucket, wildcard IAM, unencrypted DB, `0.0.0.0/0` SSH) verified by Checkov.</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" class="mastery-cb" data-check-id="t4_3" />
+            <span class="check-text">Explain how immutable Cloud Audit Logs (`CloudTrail` / `GCP Audit Logs`) detect unauthorized IAM or bucket policy changes.</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" class="mastery-cb" data-check-id="t4_4" />
+            <span class="check-text">Describe how Checkov CI reports and CSPM findings feed directly into Track 3 GRC compliance evidence.</span>
+          </label>
+        </div>
+      </section>
+
+      <div id="module-footer-nav" class="module-nav-footer"></div>
+    </main>
+  </div>
+</div>
+
+<script src="./assets/academy.js"></script>
+<script>
+  const TF_BUGS = [
+    {
+      check: "FAILED: CKV_AWS_20 & CKV_AWS_53–56 (Public Storage Bucket)",
+      why: "Setting `acl = \"public-read\"` without a Public Access Block exposes customer uploads & backups to automated internet scanners within minutes!",
+      bad: `resource "aws_s3_bucket" "notes_uploads" {
+  bucket = "secure-notes-user-files"
+  acl    = "public-read"  # 🚨 World-readable!
+}`,
+      good: `resource "aws_s3_bucket" "notes_uploads" {
+  bucket = "secure-notes-user-files"
+}
+resource "aws_s3_bucket_public_access_block" "notes_block" {
+  bucket                  = aws_s3_bucket.notes_uploads.id
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}`
+    },
+    {
+      check: "FAILED: CKV_AWS_62 & CKV_AWS_63 (Wildcard Admin IAM Policy)",
+      why: "If the Notes API suffers an SSRF or RCE bug, `Action = \"*\"` on `Resource = \"*\"` hands the attacker full AWS Account takeover!",
+      bad: `Statement = [{
+  Effect   = "Allow"
+  Action   = "*"          # 🚨 Full Admin!
+  Resource = "*"
+}]`,
+      good: `Statement = [{
+  Effect   = "Allow"
+  Action   = ["s3:GetObject", "s3:PutObject"]  # ✅ Exact actions only
+  Resource = "\${aws_s3_bucket.notes_uploads.arn}/*"
+}]`
+    },
+    {
+      check: "FAILED: CKV_AWS_16 & CKV_AWS_17 (Unencrypted & Publicly Accessible DB)",
+      why: "Databases storing user notes must encrypt disks/snapshots at rest with KMS and NEVER sit on a public IP (`publicly_accessible = false`).",
+      bad: `resource "aws_db_instance" "notes_db" {
+  engine              = "postgres"
+  storage_encrypted   = false  # 🚨 Unencrypted disk!
+  publicly_accessible = true   # 🚨 Public IP assigned!
+}`,
+      good: `resource "aws_db_instance" "notes_db" {
+  engine              = "postgres"
+  storage_encrypted   = true                    # ✅ Encrypted at rest
+  kms_key_id          = aws_kms_key.db_key.arn  # ✅ Customer-managed KMS key
+  publicly_accessible = false                   # ✅ Private subnet only
+}`
+    },
+    {
+      check: "FAILED: CKV_AWS_24 (Port 22 SSH Open to 0.0.0.0/0)",
+      why: "Exposing management ports (`22` SSH / `3389` RDP) to `0.0.0.0/0` invites global credential stuffing & SSH exploit bots. Use SSM Session Manager / IAP tunnel instead!",
+      bad: `ingress {
+  from_port   = 22
+  to_port     = 22
+  protocol    = "tcp"
+  cidr_blocks = ["0.0.0.0/0"]  # 🚨 Open to the world!
+}`,
+      good: `# ✅ Remove Port 22 ingress completely (use AWS SSM / GCP IAP zero-trust tunnel)
+# Only allow HTTPS 443 from Load Balancer Security Group:
+ingress {
+  from_port       = 443
+  to_port         = 443
+  protocol        = "tcp"
+  security_groups = [aws_security_group.alb_sg.id]
+}`
+    }
+  ];
+
+  function showTfBug(idx, btn) {
+    document.querySelectorAll(".playground-box .tab-btn").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    const b = TF_BUGS[idx];
+    document.getElementById("tf-audit-viewer").innerHTML = `
+      <span class="badge badge-rose" style="margin-bottom:8px;">${b.check}</span>
+      <p style="font-size:14px;color:var(--text-secondary);margin-bottom:12px;">${b.why}</p>
+      <div class="grid-2">
+        <div class="code-wrap" style="margin:0;border-color:rgba(251,113,133,0.45);">
+          <div class="code-header"><span style="color:var(--rose)">❌ MISCONFIGURED main.tf</span></div>
+          <pre class="code-body">${b.bad}</pre>
+        </div>
+        <div class="code-wrap" style="margin:0;border-color:rgba(52,211,153,0.45);">
+          <div class="code-header"><span style="color:var(--emerald)">✅ CHECKOV-CLEAN HARDENED HCL</span></div>
+          <pre class="code-body">${b.good}</pre>
+        </div>
+      </div>
+    `;
+  }
+
+  initAcademyPage("track-4");
+  showTfBug(0);
+</script>
+</body>
+</html>

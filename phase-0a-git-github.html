@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phase 0A: Git &amp; GitHub Basics — Cybersecurity Learning Academy</title>
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+
+<div id="sidebar-backdrop" class="sidebar-backdrop" onclick="toggleMobileSidebar()"></div>
+
+<div class="app-shell">
+  <aside id="sidebar" class="sidebar"></aside>
+
+  <div class="main-area">
+    <header id="topbar" class="topbar"></header>
+
+    <main class="content-wrap">
+      <!-- HERO -->
+      <section class="module-hero">
+        <div class="module-kicker">📘 Week 1 · Prerequisite Foundation</div>
+        <h2>Phase 0A: <span class="gradient-text">Git &amp; GitHub Basics</span></h2>
+        <p>
+          Before auditing source code, blocking leaked API keys, or collecting SOC 2 Change Management evidence, you need
+          to understand how engineering teams store, branch, review, and automatically test every single line of code.
+        </p>
+        <div class="meta-pills">
+          <span class="meta-pill">⏱ Total Time: 6.0 Hours</span>
+          <span class="meta-pill">🎥 3 Embedded Tutorials (~1h 40m)</span>
+          <span class="meta-pill">🧪 Hands-On Secret-Hygiene &amp; CI Lab</span>
+          <span class="meta-pill">🎯 Unlocks: Track 2 (Code Sec) &amp; Track 3 (GRC)</span>
+        </div>
+      </section>
+
+      <!-- DETAILED TIME BREAKDOWN -->
+      <section class="time-budget-card">
+        <div class="time-budget-head">
+          <strong class="outfit" style="font-size:16.5px;">⏱ Week 1 Study Plan (6.0 Hours Total)</strong>
+          <span class="badge badge-cyan">Recommended Split: 3 Focused Sessions</span>
+        </div>
+        <div class="time-seg-bar">
+          <div class="time-seg" style="width:35%;background:linear-gradient(90deg,#2563eb,#38bdf8);">Session 1 · Watch &amp; Map (2h 05m)</div>
+          <div class="time-seg" style="width:42%;background:linear-gradient(90deg,#059669,#34d399);">Session 2 · Git &amp; CI Sandbox Lab (2h 30m)</div>
+          <div class="time-seg" style="width:23%;background:linear-gradient(90deg,#7c3aed,#c084fc);">Session 3 · Diff &amp; Quiz (1h 25m)</div>
+        </div>
+        <div class="time-grid">
+          <div class="time-slot">
+            <strong style="color:var(--brand)">Session 1 · Watch &amp; Visualize (2h 05m)</strong>
+            <span>• Fireship Git in 100s (<code>3m</code>)<br/>• freeCodeCamp Git &amp; GitHub Crash Course (<code>65m</code>)<br/>• TechWorld with Nana GitHub Actions (<code>32m</code>)<br/>• Play LearnGitBranching visual game (<code>25m</code>)</span>
+          </div>
+          <div class="time-slot">
+            <strong style="color:var(--emerald)">Session 2 · Antigravity Lab 0A (2h 30m)</strong>
+            <span>• GitHub Skills interactive repo (<code>45m</code>)<br/>• Local repo init, <code>feat/config</code> branch, intentional <code>.env</code> secret staging trap, <code>.gitignore</code> fix &amp; <code>ci.yml</code> workflow (<code>1h 45m</code>)</span>
+          </div>
+          <div class="time-slot">
+            <strong style="color:var(--purple)">Session 3 · Audit &amp; Recall (1h 25m)</strong>
+            <span>• Practice reading <code>git diff</code> &amp; <code>git log -p</code> (<code>35m</code>)<br/>• Run Antigravity <code>/grill-me</code> on Git secret history &amp; branch protection (<code>50m</code>)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ANALOGY -->
+      <div class="analogy-box">
+        <div class="analogy-title">💡 Zero-Jargon Analogy: Git vs. GitHub</div>
+        <p>
+          Think of <strong>Git</strong> as an indestructible <em>time-traveling black box</em> on your laptop that records snapshots (<strong>commits</strong>) of your folder so you never name files <code>final_v2_REAL_final.py</code> again.
+          <strong>GitHub</strong> is the shared cloud headquarters where teams upload branches, open <strong>Pull Requests (PRs)</strong> so teammates + security robots can inspect changes, and enforce rules before anything touches production (`main`).
+        </p>
+      </div>
+
+      <!-- CORE CONCEPTS + WHY SECURITY CARES -->
+      <section class="section-block">
+        <div class="section-title">🧠 1. Core Concepts &amp; Why Security Engineers Care</div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>🛠️ 5 Git &amp; GitHub Concepts to Master</h3>
+            <ul>
+              <li><strong>3-Stage Workflow:</strong> Working Directory (editing) → Staging Area (<code>git add</code>) → Commit History (<code>git commit -m "..."</code>). Inspect anytime with <code>git status</code>, <code>git diff</code>, and <code>git log</code>.</li>
+              <li><strong>Branching &amp; Merging:</strong> Create isolated branches (<code>git switch -c feat/login</code>) so unfinished or buggy code never breaks <code>main</code>.</li>
+              <li><strong>Pull Requests &amp; Branch Protection:</strong> Require ≥1 peer code review + green automated checks before merging into <code>main</code>; block direct pushes (`git push --force`).</li>
+              <li><strong><code>.gitignore</code> &amp; Secret Hygiene:</strong> Prevent <code>.env</code> files, AWS/GCP keys, and <code>.pem</code> certificates from ever entering Git.</li>
+              <li><strong>GitHub Actions (CI):</strong> YAML files in <code>.github/workflows/</code> that automatically run unit tests and security scanners on every PR (`on: pull_request`).</li>
+            </ul>
+          </div>
+
+          <div class="card" style="border-color:rgba(192,132,252,0.35);">
+            <h3>🛡️ Why Security &amp; GRC Teams Live in GitHub</h3>
+            <ul>
+              <li><strong>The #1 Rookie Secret Trap:</strong> If a developer commits an API key in Commit #4 and deletes the file in Commit #5, <strong>the key is STILL publicly readable inside Commit #4's <code>git log -p</code> forever!</strong> Any leaked secret in Git must be <em>revoked &amp; rotated immediately</em>.</li>
+              <li><strong>For Code Security (Track 2):</strong> SAST (Semgrep/Bandit), SCA (`pip-audit`), and secret scanners (Gitleaks) run inside GitHub Actions PR checks—you must read diffs to guide developers on fixes.</li>
+              <li><strong>For GRC &amp; Compliance (Track 3):</strong> During SOC 2 Type II &amp; ISO 27001 audits, auditors ask for <em>Change Management evidence</em>: screenshots/JSON exports of GitHub Branch Protection + sample PRs proving the author didn't self-approve their own code!</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE GIT SECRET TRAP SIMULATOR -->
+      <section class="section-block">
+        <div class="section-title">🎮 2. Interactive Terminal Simulator: The <code>.env</code> Secret Hygiene Workflow</div>
+        <p class="section-sub">Step through the exact 5-step scenario from Lab 0A below to watch how Git tracks files—and how to rescue a staged secret BEFORE committing!</p>
+
+        <div class="playground-box">
+          <div class="tab-bar">
+            <button class="tab-btn active" onclick="showGitStep(0, this)">Step 1: Init &amp; Branch</button>
+            <button class="tab-btn" onclick="showGitStep(1, this)">Step 2: Oops! Staged .env</button>
+            <button class="tab-btn" onclick="showGitStep(2, this)">Step 3: Unstage &amp; .gitignore</button>
+            <button class="tab-btn" onclick="showGitStep(3, this)">Step 4: Inspect Clean Diff</button>
+            <button class="tab-btn" onclick="showGitStep(4, this)">Step 5: GitHub Actions PR Gate</button>
+          </div>
+
+          <div id="git-sim-output"></div>
+        </div>
+      </section>
+
+      <!-- EMBEDDED YOUTUBE TUTORIALS -->
+      <section class="section-block">
+        <div class="section-title">🎥 3. Embedded Video Tutorials (Watch in Order · ~1h 40m)</div>
+        <p class="section-sub">Click ▶ on any card to watch right here, and pause to run the commands alongside the instructor.</p>
+
+        <div class="video-grid">
+          <div class="video-card">
+            <div class="video-stage">
+              <div class="video-poster" onclick="playYouTube('hwP7WQkmECE', this)">
+                <img src="https://i.ytimg.com/vi/hwP7WQkmECE/hqdefault.jpg" alt="Git Explained in 100 Seconds Fireship" loading="lazy" />
+                <div class="play-btn-overlay"><div class="play-circle">▶</div></div>
+                <span class="video-duration-pill">⏱ 2 min</span>
+              </div>
+            </div>
+            <div class="video-body">
+              <span class="video-channel">Fireship</span>
+              <h4>1. Git Explained in 100 Seconds</h4>
+              <p>Rapid mental model of snapshots, commits, branches, and merges before diving into the full hands-on tutorial.</p>
+              <div class="video-actions">
+                <span class="badge badge-cyan">Warm-Up</span>
+                <a class="yt-ext-link" href="https://www.youtube.com/watch?v=hwP7WQkmECE" target="_blank" rel="noopener">↗ YouTube</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div class="video-stage">
+              <div class="video-poster" onclick="playYouTube('RGOj5yH7evk', this)">
+                <img src="https://i.ytimg.com/vi/RGOj5yH7evk/hqdefault.jpg" alt="Git and GitHub for Beginners Crash Course" loading="lazy" />
+                <div class="play-btn-overlay"><div class="play-circle">▶</div></div>
+                <span class="video-duration-pill">⏱ 1 hr 08 min</span>
+              </div>
+            </div>
+            <div class="video-body">
+              <span class="video-channel">freeCodeCamp.org</span>
+              <h4>2. Git and GitHub for Beginners — Crash Course</h4>
+              <p>Complete beginner walkthrough: <code>git init</code>, staging, commits, SSH keys, pushing to GitHub, branching, Pull Requests, and merge conflicts.</p>
+              <div class="video-actions">
+                <span class="badge badge-emerald">Core Lesson</span>
+                <a class="yt-ext-link" href="https://www.youtube.com/watch?v=RGOj5yH7evk" target="_blank" rel="noopener">↗ YouTube</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div class="video-stage">
+              <div class="video-poster" onclick="playYouTube('R8_veQiYBjI', this)">
+                <img src="https://i.ytimg.com/vi/R8_veQiYBjI/hqdefault.jpg" alt="GitHub Actions Tutorial TechWorld with Nana" loading="lazy" />
+                <div class="play-btn-overlay"><div class="play-circle">▶</div></div>
+                <span class="video-duration-pill">⏱ 32 min</span>
+              </div>
+            </div>
+            <div class="video-body">
+              <span class="video-channel">TechWorld with Nana</span>
+              <h4>3. GitHub Actions Tutorial — Basic Concepts &amp; CI Pipeline</h4>
+              <p>Focus on the first 20 minutes: triggers (<code>on: push</code> / <code>on: pull_request</code>), jobs, Ubuntu runners, and steps in <code>.github/workflows/</code>.</p>
+              <div class="video-actions">
+                <span class="badge badge-purple">CI Automation</span>
+                <a class="yt-ext-link" href="https://www.youtube.com/watch?v=R8_veQiYBjI" target="_blank" rel="noopener">↗ YouTube</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GITHUB REPOS & INTERACTIVE REFERENCES -->
+      <section class="section-block">
+        <div class="section-title">💻 4. Interactive GitHub Labs &amp; Reference Repositories</div>
+        <div class="repo-grid">
+          <a class="repo-card" href="https://learngitbranching.js.org/" target="_blank" rel="noopener">
+            <div class="repo-top"><span class="repo-name">pcottle/learnGitBranching</span><span class="badge badge-amber">Visual Game</span></div>
+            <p class="repo-desc">Play levels 1–4 ("Introduction Sequence") in your browser to watch commit nodes and branches move visually in real time!</p>
+            <div class="repo-meta"><span>⏱ 25 mins</span><span>↗ Launch Sandbox</span></div>
+          </a>
+          <a class="repo-card" href="https://github.com/skills/introduction-to-github" target="_blank" rel="noopener">
+            <div class="repo-top"><span class="repo-name">skills/introduction-to-github</span><span class="badge badge-emerald">Official GitHub Lab</span></div>
+            <p class="repo-desc">GitHub's own automated interactive course: creates a real repo in your account and guides you through branches, commits, and opening your first Pull Request.</p>
+            <div class="repo-meta"><span>⏱ 30 mins</span><span>↗ Start on GitHub</span></div>
+          </a>
+          <a class="repo-card" href="https://github.com/skills/hello-github-actions" target="_blank" rel="noopener">
+            <div class="repo-top"><span class="repo-name">skills/hello-github-actions</span><span class="badge badge-purple">Official CI Lab</span></div>
+            <p class="repo-desc">Build and trigger your very first working GitHub Actions workflow step-by-step with automated bot feedback.</p>
+            <div class="repo-meta"><span>⏱ 25 mins</span><span>↗ Start on GitHub</span></div>
+          </a>
+          <a class="repo-card" href="https://github.com/github/gitignore" target="_blank" rel="noopener">
+            <div class="repo-top"><span class="repo-name">github/gitignore</span><span class="badge badge-cyan">★ 165k+ Templates</span></div>
+            <p class="repo-desc">Official collection of production <code>.gitignore</code> templates (`Python.gitignore`, `Node.gitignore`, `Terraform.gitignore`) so secrets &amp; caches stay out of Git.</p>
+            <div class="repo-meta"><span>⏱ Reference</span><span>↗ View Templates</span></div>
+          </a>
+        </div>
+      </section>
+
+      <!-- HANDS-ON ANTIGRAVITY LAB 0A -->
+      <section class="section-block">
+        <div class="section-title">🧪 5. Antigravity Hands-On Lab 0A (Step-by-Step · ~90 mins)</div>
+        <div class="card">
+          <h3>Build Your First Secret-Safe Repo &amp; CI Security Gate</h3>
+          <p style="margin-bottom:12px;">Open a terminal inside your Antigravity scratch folder and run through these exact commands:</p>
+
+          <div class="code-wrap">
+            <div class="code-header"><span>1. Initialize Repo, Create Feature Branch &amp; Test Secret Hygiene</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre class="code-body">mkdir phase-0a-git-lab &amp;&amp; cd phase-0a-git-lab
+git init
+echo "# Security Lab 0A" &gt; README.md
+git add README.md &amp;&amp; git commit -m "chore: initial commit"
+
+# Create a feature branch (never work directly on main!)
+git switch -c feat/config
+
+# Intentionally create &amp; stage a FAKE .env secret to practice rescuing it!
+echo "STRIPE_API_KEY=sk_test_FAKE_DO_NOT_COMMIT_12345" &gt; .env
+echo 'print("App booted safely!")' &gt; app.py
+git add .
+git status   # Notice .env is dangerously green (staged)!
+
+# Rescue! Unstage .env without deleting it from your laptop, then lock it out with .gitignore
+git restore --staged .env
+printf ".env\n__pycache__/\n*.pem\n" &gt; .gitignore
+git add .gitignore app.py
+git status   # Verify .env no longer appears as untracked or staged!
+git diff --staged</pre>
+          </div>
+
+          <div class="code-wrap" style="margin-top:14px;">
+            <div class="code-header"><span>2. Create .github/workflows/ci.yml (Automated PR Secret &amp; Syntax Check)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre class="code-body">name: PR Hygiene &amp; Smoke Check
+
+on:
+  pull_request:
+    branches: [ "main" ]
+  push:
+    branches: [ "main" ]
+
+jobs:
+  verify-hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      - name: Block committed .env or private key files
+        run: |
+          if git ls-files | grep -E '(\.env$|\.pem$|id_rsa)'; then
+            echo "❌ CRITICAL: Secret or key file tracked in Git!"
+            exit 1
+          fi
+          echo "✅ Secret file hygiene passed!"
+
+      - name: Run Python smoke check
+        run: python3 app.py</pre>
+          </div>
+
+          <div class="tip-box">
+            <strong>🤖 Antigravity Socratic Check:</strong> After committing on <code>feat/config</code> and merging back to <code>main</code> (<code>git switch main &amp;&amp; git merge feat/config</code>), paste into Antigravity:<br/>
+            <code>/grill-me Ask me 4 practical security &amp; SOC 2 audit questions about my .gitignore, git diff, and .github/workflows/ci.yml!</code>
+          </div>
+        </div>
+      </section>
+
+      <!-- MASTERY CHECKLIST -->
+      <section class="section-block">
+        <div class="checklist-card">
+          <div class="section-title" style="margin-bottom:6px;">✅ Phase 0A Mastery Checklist</div>
+          <p class="section-sub" style="margin-bottom:12px;">Tick every box once you can perform it without guessing—completing all 4 marks Phase 0A Done!</p>
+
+          <label class="check-row">
+            <input type="checkbox" class="mastery-cb" data-check-id="p0a_1" />
+            <span class="check-text">Create, switch (<code>git switch -c</code>), commit on, and cleanly merge a feature branch into <code>main</code>.</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" class="mastery-cb" data-check-id="p0a_2" />
+            <span class="check-text">Read a <code>git diff</code> output (<code>+</code> added vs <code>-</code> removed lines, file headers) and explain every changed line.</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" class="mastery-cb" data-check-id="p0a_3" />
+            <span class="check-text">Prevent secrets from entering history using <code>.gitignore</code>—and explain why deleting a committed secret in a later commit does NOT erase it from Git history.</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" class="mastery-cb" data-check-id="p0a_4" />
+            <span class="check-text">Explain what a GitHub Actions workflow trigger (<code>on: pull_request</code>) does and how Branch Protection proves SOC 2 Change Management.</span>
+          </label>
+        </div>
+      </section>
+
+      <div id="module-footer-nav" class="module-nav-footer"></div>
+    </main>
+  </div>
+</div>
+
+<script src="./assets/academy.js"></script>
+<script>
+  const GIT_STEPS = [
+    {
+      status: "Branch: feat/config (Clean)",
+      badge: "badge-cyan",
+      why: "Always create a feature branch off `main` before writing code so changes can be reviewed in a Pull Request.",
+      term: `$ git init && git switch -c feat/config
+Switched to a new branch 'feat/config'
+
+$ git status
+On branch feat/config
+nothing to commit, working tree clean`
+    },
+    {
+      status: "🚨 DANGER: .env Secret Staged!",
+      badge: "badge-rose",
+      why: "Running `git add .` blindly swept `.env` into the Staging Area! Always run `git status` before `git commit`.",
+      term: `$ git add .
+$ git status
+Changes to be committed:
+  new file:   .env        <-- 🚨 CONTAINS FAKE_API_TOKEN!
+  new file:   app.py`
+    },
+    {
+      status: "✅ Rescued via git restore --staged + .gitignore",
+      badge: "badge-emerald",
+      why: "`git restore --staged .env` pulls `.env` out of the staging box while keeping it intact on disk for local testing, and `.gitignore` blinds Git to `.env` permanently.",
+      term: `$ git restore --staged .env
+$ echo ".env" >> .gitignore
+$ git add .gitignore app.py
+$ git status
+Changes to be committed:
+  new file:   .gitignore
+  new file:   app.py      <-- ✅ .env is completely ignored!`
+    },
+    {
+      status: "🔍 Code Review Instinct: git diff --staged",
+      badge: "badge-amber",
+      why: "Inspecting `git diff --staged` before every commit verifies zero hardcoded tokens, debug `print()` leaks, or unintended edits.",
+      term: `$ git diff --staged
+diff --git a/.gitignore b/.gitignore
++++ b/.gitignore
+@@ -0,0 +1 @@
++.env
+diff --git a/app.py b/app.py
++++ b/app.py
+@@ -0,0 +1,3 @@
++import os
++API_KEY = os.getenv("STRIPE_API_KEY")  # Safe: loaded from env, not hardcoded!`
+    },
+    {
+      status: "🛡️ PR Opened → GitHub Actions Gate Passed!",
+      badge: "badge-purple",
+      why: "When you push `feat/config` and open a Pull Request, `.github/workflows/ci.yml` runs automatically. With Branch Protection ON, nobody can merge if the secret check fails!",
+      term: `GitHub Pull Request #1: feat/config → main
+  ✓ CI / verify-hygiene (ubuntu-latest) — Passed in 8s
+  ✓ Secret file hygiene passed!
+  ✓ 1 Approving Review required (SOC 2 Change Mgmt Audit Trail Ready)`
+    }
+  ];
+
+  function showGitStep(i, btn) {
+    document.querySelectorAll(".playground-box .tab-btn").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    const s = GIT_STEPS[i];
+    document.getElementById("git-sim-output").innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <span class="badge ${s.badge}">${s.status}</span>
+      </div>
+      <p style="color:var(--text-secondary);font-size:14px;margin-bottom:10px;">${s.why}</p>
+      <div class="code-wrap" style="margin:0;">
+        <div class="code-header"><span>TERMINAL OUTPUT</span></div>
+        <pre class="code-body">${s.term}</pre>
+      </div>
+    `;
+  }
+
+  initAcademyPage("phase-0a");
+  showGitStep(0);
+</script>
+</body>
+</html>

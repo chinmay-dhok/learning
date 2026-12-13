@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phase 0C: Cloud Basics (IAM, VPC &amp; Shared Responsibility) — Cybersecurity Academy</title>
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+
+<div id="sidebar-backdrop" class="sidebar-backdrop" onclick="toggleMobileSidebar()"></div>
+
+<div class="app-shell">
+  <aside id="sidebar" class="sidebar"></aside>
+
+  <div class="main-area">
+    <header id="topbar" class="topbar"></header>
+
+    <main class="content-wrap">
+      <!-- HERO -->
+      <section class="module-hero">
+        <div class="module-kicker">☁️ Week 3 · Prerequisite Foundation + Readiness Gate</div>
+        <h2>Phase 0C: <span class="gradient-text">Cloud Basics (IAM, VPC &amp; Storage)</span></h2>
+        <p>
+          Cloud platforms (AWS, Google Cloud, Azure) replace physical server racks with software-defined identities, JSON policies, and virtual networks.
+          Understanding these three primitives prevents <strong>80%+ of real-world cloud breaches</strong>—and completes your Phase 0 foundation!
+        </p>
+        <div class="meta-pills">
+          <span class="meta-pill">⏱ Total Time: 6.5 Hours</span>
+          <span class="meta-pill">💰 $0 Offline JSON &amp; VPC Lab</span>
+          <span class="meta-pill">📚 Official Cloud IAM &amp; VPC Guides</span>
+          <span class="meta-pill">🚦 Includes Phase 0 Readiness Gate</span>
+        </div>
+      </section>
+
+      <!-- TIME BUDGET -->
+      <section class="time-budget-card">
+        <div class="time-budget-head">
+          <strong class="outfit" style="font-size:16.5px;">⏱ Week 3 Study Plan (6.5 Hours Total)</strong>
+          <span class="badge badge-cyan">3 Sessions · Zero Cloud Credit Card Required</span>
+        </div>
+        <div class="time-seg-bar">
+          <div class="time-seg" style="width:36%;background:linear-gradient(90deg,#2563eb,#38bdf8);">Session 1 · Videos + GCP Vault (2h 20m)</div>
+          <div class="time-seg" style="width:41%;background:linear-gradient(90deg,#059669,#34d399);">Session 2 · Offline IAM &amp; VPC Lab (2h 40m)</div>
+          <div class="time-seg" style="width:23%;background:linear-gradient(90deg,#7c3aed,#c084fc);">Session 3 · Phase 0 Gate (1h 30m)</div>
+        </div>
+        <div class="time-grid">
+          <div class="time-slot">
+            <strong style="color:var(--brand)">Session 1 · Cloud Primitives (2h 20m)</strong>
+            <span>• Watch IaaS/PaaS/SaaS, Cloud IAM &amp; VPC tutorials (<code>50m</code>)<br/>• Read 4 official Cloud Architecture &amp; IAM/VPC guides below (<code>60m</code>)<br/>• Sketch a 2-tier VPC trust boundary diagram (<code>30m</code>)</span>
+          </div>
+          <div class="time-slot">
+            <strong style="color:var(--emerald)">Session 2 · Antigravity Lab 0C (2h 40m)</strong>
+            <span>• Audit 3 IAM JSON policies for wildcards (<code>1h 10m</code>)<br/>• Audit a 2-tier VPC &amp; Security Group spec for <code>0.0.0.0/0</code> port risks (<code>1h 30m</code>)</span>
+          </div>
+          <div class="time-slot">
+            <strong style="color:var(--purple)">Session 3 · Phase 0 Readiness Gate (1h 30m)</strong>
+            <span>• Pass all 3 Phase 0 Readiness Gate checks + run <code>/grill-me</code> across Git, Pytest, and Cloud IAM before starting Track 1!</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SHARED RESPONSIBILITY MODEL -->
+      <section class="section-block">
+        <div class="section-title">🤝 1. The Shared Responsibility Model (Who Secures What?)</div>
+        <p class="section-sub">Never assume "moving to AWS or Google Cloud makes us automatically secure." Look at what <strong>ALWAYS</strong> stays your responsibility:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Infrastructure Layer</th>
+                <th>IaaS (e.g., EC2 / Compute Engine VMs)</th>
+                <th>PaaS (e.g., Cloud Run / App Engine / RDS)</th>
+                <th>SaaS (e.g., GitHub / Google Workspace / M365)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Data, IAM Identities &amp; Access Policies</strong></td>
+                <td><span class="badge badge-rose">Customer (100% You!)</span></td>
+                <td><span class="badge badge-rose">Customer (100% You!)</span></td>
+                <td><span class="badge badge-rose">Customer (Users, MFA, Sharing!)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Application Code &amp; Service Config</strong></td>
+                <td><span class="badge badge-rose">Customer</span></td>
+                <td><span class="badge badge-rose">Customer</span></td>
+                <td><span class="badge badge-emerald">Cloud Provider</span></td>
+              </tr>
+              <tr>
+                <td><strong>OS Patching &amp; Host Firewall</strong></td>
+                <td><span class="badge badge-rose">Customer</span></td>
+                <td><span class="badge badge-emerald">Cloud Provider</span></td>
+                <td><span class="badge badge-emerald">Cloud Provider</span></td>
+              </tr>
+              <tr>
+                <td><strong>Physical Data Center, Racks &amp; Hypervisor</strong></td>
+                <td><span class="badge badge-emerald">Cloud Provider</span></td>
+                <td><span class="badge badge-emerald">Cloud Provider</span></td>
+                <td><span class="badge badge-emerald">Cloud Provider</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3 CLOUD PILLARS -->
+      <section class="section-block">
+        <div class="section-title">🧱 2. The Three Cloud Security Primitives</div>
+        <div class="grid-3">
+          <div class="card">
+            <span class="badge badge-cyan">1 · Compute &amp; Storage</span>
+            <h3 style="margin-top:8px;">Where Code &amp; Data Live</h3>
+            <ul>
+              <li><strong>Compute Spectrum:</strong> VMs (full OS to patch) → Containers (Docker images) → Serverless Functions (event-driven, ephemeral).</li>
+              <li><strong>Storage Types:</strong> Object buckets (<code>S3 / GCS / Azure Blob</code>) for files &amp; backups; Block disks for VMs; Managed SQL/NoSQL databases.</li>
+              <li><strong>Security Must-Ask:</strong> <em>Is storage encrypted at rest (KMS) and blocked from public access by default?</em></li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="badge badge-purple">2 · Cloud Networking</span>
+            <h3 style="margin-top:8px;">VPC, Subnets &amp; Ports</h3>
+            <ul>
+              <li><strong>VPC &amp; Trust Boundaries:</strong> Split your Virtual Private Cloud into a <strong>Public Subnet</strong> (load balancer only) and a <strong>Private Subnet</strong> (databases &amp; internal APIs—no public IP!).</li>
+              <li><strong>CIDR Notation:</strong> <code>10.0.0.0/16</code> = internal private range; <code>0.0.0.0/0</code> = <strong>every IP address on the entire internet!</strong></li>
+              <li><strong>Critical Ports:</strong> <code>443</code> HTTPS (safe web), <code>22</code> SSH, <code>3389</code> RDP, <code>5432</code> PostgreSQL, <code>3306</code> MySQL. Never expose <code>22/3389/5432</code> to <code>0.0.0.0/0</code>!</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="badge badge-amber">3 · IAM (Identity)</span>
+            <h3 style="margin-top:8px;">Identity Is the New Perimeter</h3>
+            <ul>
+              <li><strong>Principals:</strong> Human Users (with SSO + phishing-resistant MFA) vs. Workload Service Accounts / IAM Roles.</li>
+              <li><strong>JSON Policy Anatomy:</strong> <code>Effect</code> (Allow/Deny) + <code>Action</code> (e.g. <code>s3:GetObject</code>) + <code>Resource</code> (exact bucket ARN).</li>
+              <li><strong>Least Privilege &amp; Short-Lived Roles:</strong> Avoid wildcards (<code>*</code>), and always prefer temporary auto-expiring Roles over permanent static API keys!</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE IAM & FIREWALL INSPECTOR -->
+      <section class="section-block">
+        <div class="section-title">🎮 3. Interactive Lab 0C Inspector: Spot the Cloud Misconfiguration!</div>
+        <p class="section-sub">Click each of the 3 offline cloud policies below to practice reading JSON/network rules like a Cloud Security Analyst.</p>
+
+        <div class="playground-box">
+          <div class="tab-bar">
+            <button class="tab-btn active" onclick="showCloudPolicy(0, this)">Policy A: Scoped Bucket Reader</button>
+            <button class="tab-btn" onclick="showCloudPolicy(1, this)">Policy B: Shadow Admin Wildcard</button>
+            <button class="tab-btn" onclick="showCloudPolicy(2, this)">Policy C: VPC Security Group Rule</button>
+          </div>
+          <div id="cloud-policy-viewer"></div>
+        </div>
+      </section>
+
+      <!-- EMBEDDED YOUTUBE TUTORIALS -->
+      <section class="section-block">
+        <div class="section-title">🎥 4. Embedded Cloud Fundamentals Videos (~48 mins)</div>
+        <div class="video-grid">
+          <div class="video-card">
+            <div class="video-stage">
+              <div class="video-poster" onclick="playYouTube('36zducUX16w', this)">
+                <img src="https://i.ytimg.com/vi/36zducUX16w/hqdefault.jpg" alt="IaaS PaaS SaaS Explained" loading="lazy" />
+                <div class="play-btn-overlay"><div class="play-circle">▶</div></div>
+                <span class="video-duration-pill">⏱ 11 min</span>
+              </div>
+            </div>
+            <div class="video-body">
+              <span class="video-channel">Cloud Fundamentals</span>
+              <h4>1. Cloud Service Models — IaaS vs. PaaS vs. SaaS Explained</h4>
+              <p>Visual pizza/housing analogy showing how responsibility shifts from physical servers up to pure software-as-a-service.</p>
+              <div class="video-actions">
+                <span class="badge badge-cyan">Shared Resp.</span>
+                <a class="yt-ext-link" href="https://www.youtube.com/watch?v=36zducUX16w" target="_blank" rel="noopener">↗ YouTube</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div class="video-stage">
+              <div class="video-poster" onclick="playYouTube('xQClVtAECdg', this)">
+                <img src="https://i.ytimg.com/vi/xQClVtAECdg/hqdefault.jpg" alt="What is Cloud IAM Google Cloud Tech" loading="lazy" />
+                <div class="play-btn-overlay"><div class="play-circle">▶</div></div>
+                <span class="video-duration-pill">⏱ 6 min</span>
+              </div>
+            </div>
+            <div class="video-body">
+              <span class="video-channel">Google Cloud Tech</span>
+              <h4>2. What is Cloud IAM? (Principals, Roles &amp; Least Privilege)</h4>
+              <p>Official Google Cloud walkthrough of WHO (principals), CAN DO WHAT (roles/permissions), ON WHICH RESOURCE.</p>
+              <div class="video-actions">
+                <span class="badge badge-amber">IAM Core</span>
+                <a class="yt-ext-link" href="https://www.youtube.com/watch?v=xQClVtAECdg" target="_blank" rel="noopener">↗ YouTube</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div class="video-stage">
+              <div class="video-poster" onclick="playYouTube('3FumWkHSusY', this)">
+                <img src="https://i.ytimg.com/vi/3FumWkHSusY/hqdefault.jpg" alt="Introduction to Amazon VPC Be A Better Dev" loading="lazy" />
+                <div class="play-btn-overlay"><div class="play-circle">▶</div></div>
+                <span class="video-duration-pill">⏱ 20 min</span>
+              </div>
+            </div>
+            <div class="video-body">
+              <span class="video-channel">Be A Better Dev</span>
+              <h4>3. Introduction to Cloud VPC, Subnets, CIDR &amp; Gateways</h4>
+              <p>Understand public vs. private subnets, route tables, CIDR blocks, and Security Group virtual firewalls visually.</p>
+              <div class="video-actions">
+                <span class="badge badge-purple">Networking</span>
+                <a class="yt-ext-link" href="https://www.youtube.com/watch?v=3FumWkHSusY" target="_blank" rel="noopener">↗ YouTube</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OFFICIAL CLOUD ARCHITECTURE GUIDES + GITHUB REPOS -->
+      <section class="section-block">
+        <div class="section-title">📚 5. Official Cloud Security Deep-Dives + GitHub References</div>
+        <p class="section-sub">Click any guide below to explore official Cloud Shared Responsibility, IAM, VPC, and Firewall architecture docs:</p>
+
+        <div class="grid-2" style="margin-bottom:16px;">
+          <a class="pdf-vault-item" href="https://cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate" target="_blank" rel="noopener">
+            <div><strong class="outfit">📘 Shared Responsibility &amp; Shared Fate in Cloud</strong><div style="font-size:12.5px;color:var(--muted);">Google Cloud Architecture Framework · 10 min read</div></div>
+            <span class="badge badge-purple">Cloud Docs ↗</span>
+          </a>
+          <a class="pdf-vault-item" href="https://cloud.google.com/iam/docs/overview" target="_blank" rel="noopener">
+            <div><strong class="outfit">📘 Cloud IAM Overview (Principals, Roles &amp; Policies)</strong><div style="font-size:12.5px;color:var(--muted);">Official IAM Documentation · 10 min read</div></div>
+            <span class="badge badge-purple">Cloud Docs ↗</span>
+          </a>
+          <a class="pdf-vault-item" href="https://cloud.google.com/vpc/docs/vpc" target="_blank" rel="noopener">
+            <div><strong class="outfit">📘 Virtual Private Cloud (VPC) &amp; Subnet Design</strong><div style="font-size:12.5px;color:var(--muted);">Official VPC Networking Guide · 12 min read</div></div>
+            <span class="badge badge-purple">Cloud Docs ↗</span>
+          </a>
+          <a class="pdf-vault-item" href="https://cloud.google.com/vpc/docs/firewalls" target="_blank" rel="noopener">
+            <div><strong class="outfit">📘 Trust Boundaries &amp; VPC Firewall Rules</strong><div style="font-size:12.5px;color:var(--muted);">Official Network Security Guide · 12 min read</div></div>
+            <span class="badge badge-purple">Cloud Docs ↗</span>
+          </a>
+        </div>
+
+        <div class="repo-grid">
+          <a class="repo-card" href="https://cidr.xyz/" target="_blank" rel="noopener">
+            <div class="repo-top"><span class="repo-name">cidr.xyz (Interactive IP Visualizer)</span><span class="badge badge-cyan">Interactive Tool</span></div>
+            <p class="repo-desc">Type <code>10.0.0.0/16</code> vs <code>10.0.1.0/24</code> vs <code>0.0.0.0/0</code> to immediately see how many IP addresses a CIDR mask covers!</p>
+            <div class="repo-meta"><span>⏱ 10 min play</span><span>↗ Open Visualizer</span></div>
+          </a>
+          <a class="repo-card" href="https://github.com/open-guides/og-aws" target="_blank" rel="noopener">
+            <div class="repo-top"><span class="repo-name">open-guides/og-aws</span><span class="badge badge-emerald">★ 36k+ Guide</span></div>
+            <p class="repo-desc">Plain-English practitioner guide to S3, IAM, VPC, EC2, and RDS—skim the IAM &amp; VPC security tips sections.</p>
+            <div class="repo-meta"><span>⏱ 20 min skim</span><span>↗ GitHub Repo</span></div>
+          </a>
+        </div>
+      </section>
+
+      <!-- PHASE 0 READINESS GATE -->
+      <div class="info-box">
+        <strong class="outfit" style="font-size:16px;color:var(--text);">🚦 Phase 0 Readiness Gate (Before Starting Tracks 1–4):</strong><br/>
+        You are 100% ready to advance into Cybersecurity Tracks 1–4 when you can:
+        <strong>(1)</strong> commit and review a PR diff without leaking secrets,
+        <strong>(2)</strong> run and interpret automated unit &amp; negative tests on a small HTTP API, and
+        <strong>(3)</strong> read a basic cloud IAM JSON policy and VPC firewall rule without guessing!
+      </div>
+
+      <!-- MASTERY CHECKLIST -->
+      <section class="section-block">
+        <div class="checklist-card">
+          <div class="section-title" style="margin-bottom:6px;">✅ Phase 0C Mastery Checklist</div>
+          <p class="section-sub" style="margin-bottom:12px;">Tick all 4 boxes to graduate Phase 0 and unlock Track 1: Application Security!</p>
+
+          <label class="check-row">
+            <input type="checkbox" class="mastery-cb" data-check-id="p0c_1" />
+            <span class="check-text">Explain Shared Responsibility across IaaS, PaaS, and SaaS—and name what the customer ALWAYS owns.</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" class="mastery-cb" data-check-id="p0c_2" />
+            <span class="check-text">Read an IAM JSON policy (`Effect`, `Action`, `Resource`) and spot overly broad wildcards (<code>*</code>) or delete permissions.</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" class="mastery-cb" data-check-id="p0c_3" />
+            <span class="check-text">Distinguish public vs. private subnets, CIDR blocks (<code>10.0.0.0/16</code> vs <code>0.0.0.0/0</code>), and ports (<code>22</code>, <code>443</code>, <code>5432</code>).</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" class="mastery-cb" data-check-id="p0c_4" />
+            <span class="check-text">Explain why temporary, auto-expiring IAM Roles / Service Account tokens are dramatically safer than long-lived static API keys.</span>
+          </label>
+        </div>
+      </section>
+
+      <div id="module-footer-nav" class="module-nav-footer"></div>
+    </main>
+  </div>
+</div>
+
+<script src="./assets/academy.js"></script>
+<script>
+  const CLOUD_POLICIES = [
+    {
+      verdict: "✅ SAFE: Scoped Least-Privilege Reader",
+      badge: "badge-emerald",
+      code: `{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Effect": "Allow",
+    "Action": ["s3:GetObject", "s3:ListBucket"],
+    "Resource": [
+      "arn:aws:s3:::acme-app-invoices-prod",
+      "arn:aws:s3:::acme-app-invoices-prod/*"
+    ]
+  }]
+}`,
+      analysis: "Why it's safe: Grants ONLY read (`GetObject`, `ListBucket`)—cannot `DeleteObject` or `PutBucketPolicy`—and scopes `Resource` strictly to one named bucket instead of `*`."
+    },
+    {
+      verdict: "🚨 CRITICAL RISK: Wildcard Admin & Bucket Destruction",
+      badge: "badge-rose",
+      code: `{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Effect": "Allow",
+    "Action": "s3:*",
+    "Resource": "*"
+  }]
+}`,
+      analysis: "Why it's dangerous: `s3:*` on `Resource: *` lets a compromised app delete EVERY bucket in the entire AWS account (`s3:DeleteBucket`) or make private customer backups public (`s3:PutBucketAcl`)!"
+    },
+    {
+      verdict: "🚨 CRITICAL NETWORK RISK: Database & SSH Open to Entire Internet",
+      badge: "badge-rose",
+      code: `# Security Group: sg-prod-database
+Inbound Rule 1: TCP Port 443 (HTTPS)  <- Source: 0.0.0.0/0   (OK on public Load Balancer)
+Inbound Rule 2: TCP Port 22  (SSH)    <- Source: 0.0.0.0/0   (🚨 Bots brute-force in 60 seconds!)
+Inbound Rule 3: TCP Port 5432 (PgSQL) <- Source: 0.0.0.0/0   (🚨 DB exposed directly to internet!)`,
+      analysis: "How to harden it: Move PostgreSQL (`5432`) into a Private Subnet and restrict Inbound Source strictly to the Web App's Security Group (`sg-web-app`) or `10.0.1.0/24`—never `0.0.0.0/0`!"
+    }
+  ];
+
+  function showCloudPolicy(idx, btn) {
+    document.querySelectorAll(".playground-box .tab-btn").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    const p = CLOUD_POLICIES[idx];
+    document.getElementById("cloud-policy-viewer").innerHTML = `
+      <span class="badge ${p.badge}" style="margin-bottom:10px;">${p.verdict}</span>
+      <div class="code-wrap">
+        <div class="code-header"><span>CLOUD POLICY / NETWORK SPEC</span></div>
+        <pre class="code-body">${p.code}</pre>
+      </div>
+      <p style="font-size:14px;color:var(--text-secondary);margin-top:10px;"><strong>Security Audit Takeaway:</strong> ${p.analysis}</p>
+    `;
+  }
+
+  initAcademyPage("phase-0c");
+  showCloudPolicy(0);
+</script>
+</body>
+</html>
