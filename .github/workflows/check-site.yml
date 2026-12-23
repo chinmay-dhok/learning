@@ -1,0 +1,55 @@
+name: Verify Academy Links & Syntax
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check-site:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Syntax check start_academy.py
+        run: python -m py_compile start_academy.py
+
+      - name: Check internal relative links & external target=_blank hygiene
+        run: |
+          python - <<'EOF'
+          import re, sys
+          from pathlib import Path
+
+          root = Path(".")
+          missing = []
+          unsafe_blank = []
+          for html_file in sorted(root.glob("*.html")):
+              text = html_file.read_text(encoding="utf-8", errors="ignore")
+              for m in re.finditer(r'(?:href|src)="([^"]+)"', text):
+                  ref = m.group(1).strip()
+                  if not ref or ref.startswith(("http://", "https://", "mailto:", "data:", "#", "javascript:")) or "${" in ref:
+                      continue
+                  path_part = ref.split("#", 1)[0].split("?", 1)[0]
+                  if path_part and not (root / path_part).exists():
+                      missing.append((html_file.name, ref))
+              for m in re.finditer(r'<a\b[^>]*target="_blank"[^>]*>', text, flags=re.IGNORECASE):
+                  if "noopener" not in m.group(0).lower():
+                      unsafe_blank.append((html_file.name, m.group(0)[:80]))
+
+          if missing:
+              print("Broken local links:", missing)
+              sys.exit(1)
+          if unsafe_blank:
+              print(f"Note: {len(unsafe_blank)} target=_blank links missing rel=noopener")
+          print("All local links verified.")
+          EOF
