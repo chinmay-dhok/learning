@@ -1,0 +1,81 @@
+name: Verify Academy Links & Syntax
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check-site:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Syntax check start_academy.py
+        run: python -m py_compile start_academy.py
+
+      - name: Check internal relative links & external target=_blank hygiene
+        run: |
+          python - <<'EOF'
+          import re, sys
+          from pathlib import Path
+
+          root = Path(".")
+          missing = []
+          unsafe_blank = []
+
+          attr_re = re.compile(r"""(?:href|src)\s*=\s*(["'])(.*?)\1""", re.IGNORECASE)
+          js_html_re = re.compile(r"""["'](\./[A-Za-z0-9_./-]+\.html(?:[#?][^"']*)?)["']""")
+          blank_re = re.compile(r"""<a\b[^>]*target\s*=\s*["']?_blank["']?[^>]*>""", re.IGNORECASE)
+
+          def check_ref(source_name: str, ref: str):
+              ref = ref.strip()
+              if (
+                  not ref
+                  or ref.startswith(("http://", "https://", "//", "mailto:", "data:", "#", "javascript:"))
+                  or "${" in ref
+              ):
+                  return
+              path_part = ref.split("#", 1)[0].split("?", 1)[0]
+              if path_part and not (root / path_part).exists():
+                  missing.append((source_name, ref))
+
+          for html_file in sorted(root.glob("*.html")):
+              text = html_file.read_text(encoding="utf-8", errors="ignore")
+              for m in attr_re.finditer(text):
+                  check_ref(html_file.name, m.group(2))
+              for m in blank_re.finditer(text):
+                  if "noopener" not in m.group(0).lower():
+                      unsafe_blank.append((html_file.name, m.group(0)[:100]))
+
+          for js_file in sorted(root.glob("assets/*.js")):
+              text = js_file.read_text(encoding="utf-8", errors="ignore")
+              for m in attr_re.finditer(text):
+                  check_ref(str(js_file), m.group(2))
+              for m in js_html_re.finditer(text):
+                  check_ref(str(js_file), m.group(1))
+              for m in blank_re.finditer(text):
+                  if "noopener" not in m.group(0).lower():
+                      unsafe_blank.append((str(js_file), m.group(0)[:100]))
+
+          failed = False
+          if missing:
+              print("Broken local links:", missing)
+              failed = True
+          if unsafe_blank:
+              print(f"target=_blank links missing rel=noopener ({len(unsafe_blank)}):", unsafe_blank)
+              failed = True
+          if failed:
+              sys.exit(1)
+          print("All local links and target=_blank hygiene verified.")
+          EOF
