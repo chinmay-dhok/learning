@@ -32,6 +32,9 @@
           <a class="gs-quick-tag" href="./course-1-cloud-security-principles.html">
             <span class="material-symbols-outlined" style="font-size:16px">subdirectory_arrow_right</span> Cloud Certificate (Courses 1–4)
           </a>
+          <a class="gs-quick-tag" href="https://bootcamp.chinmaydhok.com/" target="_blank" rel="noopener noreferrer">
+            <span class="material-symbols-outlined" style="font-size:16px">subdirectory_arrow_right</span> Data Engineering Track (10 Modules)
+          </a>
         </div>
       </div>
 
@@ -115,10 +118,11 @@
 
         <!-- UNDERLINE TABS -->
         <div id="catalog-section" class="gs-underline-tabs">
-          <button id="utab-all" class="gs-utab active" onclick="switchDashTab('all')" type="button">All Activities (12)</button>
+          <button id="utab-all" class="gs-utab active" onclick="switchDashTab('all')" type="button">All Activities (13)</button>
           <button id="utab-path" class="gs-utab" onclick="switchDashTab('path')" type="button">12-Week Roadmap (8)</button>
-          <button id="utab-courses" class="gs-utab" onclick="switchDashTab('courses')" type="button">Cloud Security Courses C1–C4 (4)</button>
-          <button id="utab-planner" class="gs-utab" onclick="switchDashTab('planner')" type="button">Pace Planner &amp; Setup</button>
+          <button id="utab-courses" class="gs-utab" onclick="switchDashTab('courses')" type="button">Cloud Security C1–C4 (4)</button>
+          <button id="utab-data" class="gs-utab" onclick="switchDashTab('data')" type="button">Data Engineering (1)</button>
+          <button id="utab-planner" class="gs-utab" onclick="switchDashTab('planner')" type="button">Pace Planner</button>
         </div>
 
         <!-- CATALOG GRID PANE -->
@@ -242,7 +246,7 @@
 
   window.switchDashTab = function (tab) {
     activeDashTab = tab;
-    ["all", "path", "courses", "planner"].forEach(k => {
+    ["all", "path", "courses", "data", "planner"].forEach(k => {
       document.getElementById("utab-" + k)?.classList.toggle("active", k === tab);
     });
     const catPane = document.getElementById("dash-catalog-pane");
@@ -268,13 +272,15 @@
     document.getElementById("resume-dur").innerHTML = `<span class="material-symbols-outlined" style="font-size:18px">schedule</span> ${nextItem.pace} · +${nextItem.xp} XP`;
     document.getElementById("resume-cta").href = nextItem.href;
 
-    // 2. Render Catalog Cards
+    // 2. Render Catalog Cards (CyberSecurity + linked DataSkills Engineering Track)
+    const externalTracks = window.EXTERNAL_TRACKS || [];
     let filtered = items;
     if (activeDashTab === "path") filtered = items.filter(p => !p.id.startsWith("course-"));
     if (activeDashTab === "courses") filtered = items.filter(p => p.id.startsWith("course-"));
+    if (activeDashTab === "data") filtered = [];
+    const shownExternal = (activeDashTab === "all" || activeDashTab === "data") ? externalTracks : [];
 
-    const kindIcon = { Path: "conversion_path", Course: "Widget_small", Lab: "change_history" };
-    document.getElementById("dash-catalog-pane").innerHTML = filtered.map(p => {
+    const cyberCardsHtml = filtered.map(p => {
       const isDone = doneSet.has(p.id);
       return `
         <a class="gs-course-card" href="${p.href}">
@@ -300,6 +306,31 @@
         </a>
       `;
     }).join("");
+
+    const externalCardsHtml = shownExternal.map(t => `
+      <a class="gs-course-card" href="${t.href}" target="_blank" rel="noopener noreferrer">
+        <div class="gs-chip-row">
+          <span class="gs-chip-featured"><span class="material-symbols-outlined" style="font-size:14px">interactive_space</span> Interactive Lab</span>
+          <span class="gs-chip-type">
+            <span class="material-symbols-outlined" style="font-size:14px">layers</span>
+            ${t.kind}
+          </span>
+        </div>
+        <h3>${t.num} · ${t.title}</h3>
+        <p>${t.desc}</p>
+        <div class="gs-card-foot">
+          <span class="gs-card-dur">
+            <span class="material-symbols-outlined" style="font-size:17px">schedule</span>
+            ${t.pace}
+          </span>
+          <span class="sky-arrow-btn">
+            <span class="material-symbols-outlined" style="font-size:19px">open_in_new</span>
+          </span>
+        </div>
+      </a>
+    `).join("");
+
+    document.getElementById("dash-catalog-pane").innerHTML = cyberCardsHtml + externalCardsHtml;
 
     // 3. Right Sidebar Stats & Streak
     document.getElementById("side-done-count").textContent = String(doneMods);

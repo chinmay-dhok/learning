@@ -191,6 +191,18 @@ window.ACADEMY_PAGES = [
   }
 ];
 
+window.EXTERNAL_TRACKS = [
+  {
+    id: "dataskills-medallion",
+    num: "DE",
+    kind: "Track",
+    title: "DataSkills: Risk & Claims Medallion Engineering (10 Modules)",
+    pace: "10 interactive modules · API, PySpark & SQL",
+    desc: "Companion Data Engineering track with live API request simulator, insurance risk math sliders, Bronze→Silver→Gold bug inspector, quick quizzes, and GCP↔Databricks Rosetta Stone.",
+    href: "https://bootcamp.chinmaydhok.com/"
+  }
+];
+
 window.SKILL_BADGES = [
   { id: "b_foundations", title: "Phase 0 Foundations", req: ["phase-0a", "phase-0b", "phase-0c"], bg: "#fef0c7", color: "#d97706", icon: "terminal" },
   { id: "b_appcode", title: "AppSec & SDLC Specialist", req: ["track-1", "track-2"], bg: "#e8f0fe", color: "#0b57d0", icon: "security" },
