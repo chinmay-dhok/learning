@@ -358,10 +358,13 @@ function buildSkillsShell(currentPageId) {
   header.id = "gs-global-header";
   header.className = "gs-header";
   header.innerHTML = `
-    <div class="gs-header-left">
+    <div class="gs-header-left" style="display:flex;align-items:center;gap:10px;">
       <a class="gs-wordmark" href="./index.html">
         <span><span class="c-blue">C</span><span class="c-red">y</span><span class="c-yellow">b</span><span class="c-blue">e</span><span class="c-green">r</span></span>
         <span class="c-skills">Skills</span>
+      </a>
+      <a class="gs-stat-pill" href="https://chinmaydhok.com/" title="Back to Chinmay Dhok Portfolio" style="text-decoration:none;font-size:12.5px;font-weight:600;">
+        ← Portfolio
       </a>
     </div>
 
@@ -450,7 +453,12 @@ function buildSkillsShell(currentPageId) {
         <span>Glossary</span>
       </button>
 
-      <a class="gs-rail-item hide-rail-sm" href="https://github.com/chinmay-dhok/learning" target="_blank" rel="noopener" style="margin-top:auto;">
+      <a class="gs-rail-item hide-rail-sm" href="https://chinmaydhok.com/" style="margin-top:auto;">
+        <span class="gs-rail-pill"><span class="material-symbols-outlined">arrow_back</span></span>
+        <span>Portfolio</span>
+      </a>
+
+      <a class="gs-rail-item hide-rail-sm" href="https://github.com/chinmay-dhok/learning" target="_blank" rel="noopener noreferrer">
         <span class="gs-rail-pill"><span class="material-symbols-outlined">code</span></span>
         <span>GitHub</span>
       </a>
