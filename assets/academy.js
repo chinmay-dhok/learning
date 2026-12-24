@@ -13,7 +13,7 @@ window.ACADEMY_PAGES = [
     featured: false,
     group: "Overview",
     title: "Dashboard & Learning Catalog",
-    pace: "13 Modules · 110 Hours Total",
+    pace: "12 Modules + DE Track · 113+ Hours",
     hours: 2,
     xp: 200,
     desc: "Your central learning dashboard, study pace planner, skill badges, and full cybersecurity catalog.",
