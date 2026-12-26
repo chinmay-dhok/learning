@@ -21,8 +21,20 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Syntax check start_academy.py
-        run: python -m py_compile start_academy.py
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Syntax check Python, JS, and edge security headers
+        run: |
+          python -m py_compile start_academy.py
+          for f in assets/*.js; do node --check "$f"; done
+          test -f _headers
+          test -f robots.txt
+          test -f sitemap.xml
+          grep -q '^  Content-Security-Policy:' _headers
+          grep -q '^  Strict-Transport-Security:' _headers
 
       - name: Check internal relative links & external target=_blank hygiene
         run: |

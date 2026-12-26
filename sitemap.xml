@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://learning.chinmaydhok.com/</loc><lastmod>2026-12-26</lastmod><priority>1.0</priority></url>
+  <url><loc>https://learning.chinmaydhok.com/course-1-cloud-security-principles.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://learning.chinmaydhok.com/course-2-risk-compliance-governance.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://learning.chinmaydhok.com/course-3-threats-identity-encryption.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://learning.chinmaydhok.com/course-4-secops-incident-recovery.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://learning.chinmaydhok.com/phase-0a-git-github.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://learning.chinmaydhok.com/phase-0b-coding-testing.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://learning.chinmaydhok.com/phase-0c-cloud-basics.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://learning.chinmaydhok.com/track-1-appsec.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://learning.chinmaydhok.com/track-2-codesec.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://learning.chinmaydhok.com/track-3-grc-compliance.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://learning.chinmaydhok.com/track-4-cloudsec.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://learning.chinmaydhok.com/week-12-capstone.html</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+</urlset>
