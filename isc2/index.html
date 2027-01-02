@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Original interactive study studio covering all 9 official ISC2 certification blueprints (CC, SSCP, CISSP, CCSP, CGRC, CSSLP, ISSAP, ISSEP, ISSMP) with scenario quizzes, flashcards, cheat sheets, and hands-on labs.">
+  <meta name="theme-color" content="#0a0b0d" id="meta-theme-color">
+  <link rel="canonical" href="https://learning.chinmaydhok.com/isc2/">
+  <meta property="og:title" content="ISC2 9-Certification Interactive Study Studio">
+  <meta property="og:description" content="Original interactive study studio aligned to all 9 public ISC2 exam outlines with quizzes, 3D flashcards, cheat sheets, and 5 security labs.">
+  <meta property="og:url" content="https://learning.chinmaydhok.com/isc2/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://chinmaydhok.com/og-image-hq.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ISC2 9-Certification Interactive Study Studio">
+  <meta name="twitter:description" content="All 9 ISC2 exam blueprints: CC, SSCP, CISSP, CCSP, CGRC, CSSLP, ISSAP, ISSEP &amp; ISSMP.">
+  <meta name="twitter:image" content="https://chinmaydhok.com/og-image-hq.png">
+  <title>ISC2 9-Cert Interactive Study Studio — All Official Outlines</title>
+  <link rel="manifest" href="../manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600&family=Google+Sans+Flex:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="../assets/eco-nav.css?v=2">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Floating Capsule Glass Navbar (v3.0) -->
+  <header class="navbar" role="banner">
+    <div class="navbar-inner">
+      <div class="nav-left-group">
+        <a class="nav-brand" href="#top" data-view-jump="overview">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </span>
+          <span class="brand-text">ISC2 <span class="brand-sub">9-Cert Studio</span></span>
+        </a>
+        <div class="nav-cross-links">
+          <a class="nav-cross-pill" href="../" data-tip="Back to CyberSkills Academy">← CyberSkills</a>
+          <a class="nav-cross-pill nav-cross-portfolio" href="../awareness/" data-tip="24-Scenario Incident Lab">Incident Lab</a>
+          <a class="nav-cross-pill nav-cross-portfolio" href="../data-engineering/" data-tip="DataSkills Medallion DE">DataSkills</a>
+          <a class="nav-cross-pill nav-cross-portfolio" href="../benefits.html" data-tip="12 Free Perks & Certs">Perks</a>
+          <a class="nav-cross-pill nav-cross-portfolio" href="../account.html" data-tip="My Track & Cloud Sync">My Track</a>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Study sections">
+        <button type="button" class="nav-tab is-active" data-nav-view="overview" aria-current="page">Overview</button>
+        <button type="button" class="nav-tab" data-nav-view="guide">Guide</button>
+        <button type="button" class="nav-tab" data-nav-view="quiz">Quiz</button>
+        <button type="button" class="nav-tab" data-nav-view="flashcards">Flashcards</button>
+        <button type="button" class="nav-tab" data-nav-view="labs">Labs</button>
+        <button type="button" class="nav-tab" data-nav-view="cheatsheet">Cheat Sheet</button>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="readiness-pill" id="nav-readiness" data-tip="Overall mastery across quiz accuracy and flashcards" tabindex="0">
+          <span class="readiness-dot" aria-hidden="true"></span>
+          <span id="nav-readiness-text">0% ready</span>
+        </div>
+        <a class="icon-btn nav-gh-btn" href="https://github.com/chinmay-dhok/learning" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub" data-tip="GitHub Repo">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+            <path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.3 4.6-4.6 4.9.4.3.7.9.7 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/>
+          </svg>
+        </a>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle light or dark theme" data-tip="Switch theme">
+          <svg id="theme-icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg id="theme-icon-sun" class="is-hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 9-Certification Switcher Strip -->
+    <div class="cert-strip-wrap">
+      <div class="container">
+        <div class="cert-strip" id="cert-switcher" role="tablist" aria-label="Choose ISC2 certification"></div>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" id="hero-eyebrow">ISC2 CERTIFIED IN CYBERSECURITY · 2026 OUTLINE</p>
+          <h1 class="hero-title" id="hero-title">
+            Master the <span class="aaa-ring-text">CC exam</span> with interactive practice.
+          </h1>
+          <p class="hero-lead" id="hero-lead">
+            Original scenario quizzes, deep-dive domain guides, spaced-review flashcards, and hands-on security labs — aligned to all 9 official ISC2 exam blueprints. Built for your own permanent local study, with zero expiration.
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary" data-nav-view="quiz">Start Practice Quiz</button>
+            <button type="button" class="btn btn-secondary" id="hero-explore-btn" data-nav-view="guide">Explore 5 Domains</button>
+            <button type="button" class="btn btn-ghost" data-nav-view="labs">Open Interactive Labs</button>
+          </div>
+          <p class="hero-meta-note" id="hero-meta-note">
+            100% original study content mapped to ISC2's public exam outlines. Progress saves locally in your browser.
+          </p>
+        </div>
+
+        <!-- Conic Domain Weight Ring Card -->
+        <aside class="ring-card" aria-label="Exam domain weights and mastery">
+          <div class="aaa-spectrum-rule" aria-hidden="true"></div>
+          <div class="ring-card-head">
+            <span class="mono-kicker" id="ring-kicker">EXAM BLUEPRINT</span>
+            <span class="badge-pill" id="ring-badge">CAT · 2026</span>
+          </div>
+          <div class="ring-layout">
+            <div class="conic-ring" id="hero-conic-ring" role="img" aria-label="CC exam domain weight distribution">
+              <div class="conic-ring-hole">
+                <span class="ring-score" id="ring-readiness-pct">0%</span>
+                <span class="ring-sub">Mastery</span>
+              </div>
+            </div>
+            <ul class="ring-legend" id="hero-ring-legend"></ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4-Column Hairline Quick-Facts Ledger (v3.0) -->
+    <section class="ledger-band" id="ledger-band" aria-label="Exam quick facts">
+      <div class="container">
+        <dl class="ledger-grid">
+          <div class="ledger-item">
+            <dt>FORMAT &amp; LENGTH</dt>
+            <dd>
+              <span class="ledger-val" id="ledger-format">100–125 Qs · 2h</span>
+              <span class="ledger-desc" id="ledger-format-desc">Computerized Adaptive Testing (CAT)</span>
+              <button type="button" class="ledger-link" data-start-mock="true">[TRY MOCK ↓]</button>
+            </dd>
+          </div>
+          <div class="ledger-item">
+            <dt>PASSING SCORE</dt>
+            <dd>
+              <span class="ledger-val" id="ledger-pass">700 / 1000</span>
+              <span class="ledger-desc" id="ledger-pass-desc">Scaled score across weighted domains</span>
+              <button type="button" class="ledger-link" data-nav-view="cheatsheet">[CHEAT SHEET ↓]</button>
+            </dd>
+          </div>
+          <div class="ledger-item">
+            <dt>QUIZ PROGRESS</dt>
+            <dd>
+              <span class="ledger-val" id="kpi-quiz-score">0 / 0</span>
+              <span class="ledger-desc" id="kpi-quiz-acc">No questions answered yet</span>
+              <button type="button" class="ledger-link" data-nav-view="quiz">[PRACTICE ↓]</button>
+            </dd>
+          </div>
+          <div class="ledger-item">
+            <dt>FLASHCARDS MASTERED</dt>
+            <dd>
+              <span class="ledger-val" id="kpi-cards-mastered">0 / 0</span>
+              <span class="ledger-desc" id="kpi-streak">Streak: 0 correct in a row</span>
+              <button type="button" class="ledger-link" data-nav-view="flashcards">[FLIP DECK ↓]</button>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Sticky View Mode Switcher (Mobile-friendly secondary bar) -->
+    <div class="workspace-shell container">
+      <!-- ==================== VIEW: OVERVIEW ==================== -->
+      <section class="view-panel is-active" id="view-overview" data-view="overview" aria-label="Study overview">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">ROADMAP</p>
+            <h2 class="section-title" id="overview-title">Your 5-domain mastery tracker</h2>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="reset-progress-btn">Reset Cert Progress</button>
+        </div>
+
+        <div class="domain-cards-grid" id="overview-domain-grid"></div>
+
+        <div class="overview-split">
+          <article class="surface-card">
+            <div class="card-head">
+              <span class="mono-kicker">EXAM STRATEGY</span>
+              <span class="badge-pill badge-cloud" id="overview-strategy-badge">CAT Mindset</span>
+            </div>
+            <h3 id="overview-strategy-title">How to think like the ISC2 CC exam</h3>
+            <ul class="strategy-list" id="overview-strategy-list"></ul>
+          </article>
+
+          <article class="surface-card">
+            <div class="card-head">
+              <span class="mono-kicker">STUDY ACTIONS</span>
+              <span class="badge-pill badge-code">Keyboard Ready</span>
+            </div>
+            <h3>Jump straight into active recall</h3>
+            <div class="quick-actions-grid">
+              <button type="button" class="quick-action-tile" data-nav-view="quiz">
+                <span class="qa-title">Practice Quiz</span>
+                <span class="qa-meta" id="qa-quiz-meta">35 scenario questions with rationales</span>
+              </button>
+              <button type="button" class="quick-action-tile" data-start-mock="true">
+                <span class="qa-title">Mini-CAT Mock</span>
+                <span class="qa-meta">20 weighted questions · 25-min timer</span>
+              </button>
+              <button type="button" class="quick-action-tile" data-nav-view="flashcards">
+                <span class="qa-title">Flashcard Deck</span>
+                <span class="qa-meta" id="qa-cards-meta">35 high-yield definitions &amp; pairs</span>
+              </button>
+              <button type="button" class="quick-action-tile" data-nav-view="labs">
+                <span class="qa-title">5 Interactive Labs</span>
+                <span class="qa-meta">ALE, Shared Resp., Controls, Ports &amp; FIPS 199 / ROSI</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: STUDY GUIDE ==================== -->
+      <section class="view-panel" id="view-guide" data-view="guide" hidden aria-label="Interactive study guide">
+        <div class="split-layout">
+          <aside class="sticky-side">
+            <p class="eyebrow">DOMAIN GUIDE</p>
+            <h2 class="side-title">Learn with <span class="aaa-ring-text">real examples</span></h2>
+            <p class="side-desc">Filter by domain or search any concept, acronym, port, or AI security topic.</p>
+
+            <label class="search-box" for="guide-search">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+              </svg>
+              <input type="search" id="guide-search" placeholder="Search MFA, ALE, SIEM, TLS, AI…" autocomplete="off">
+            </label>
+
+            <div class="domain-nav-list" id="guide-domain-nav" role="tablist" aria-label="Filter guide by domain"></div>
+
+            <div class="side-controls">
+              <button type="button" class="btn btn-ghost btn-sm" id="guide-expand-all">Expand All</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="guide-collapse-all">Collapse All</button>
+            </div>
+          </aside>
+
+          <div class="split-content" id="guide-content"></div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: PRACTICE QUIZ ==================== -->
+      <section class="view-panel" id="view-quiz" data-view="quiz" hidden aria-label="Practice quiz and mock exam">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">ACTIVE RECALL</p>
+            <h2 class="section-title">Scenario-based <span class="aaa-ring-text">quiz studio</span></h2>
+          </div>
+          <div class="timer-chip is-hidden" id="quiz-timer" aria-live="polite">25:00</div>
+        </div>
+
+        <!-- Quiz Config Bar -->
+        <div class="control-bar">
+          <div class="segmented" role="group" aria-label="Quiz mode">
+            <button type="button" class="seg-btn is-active" data-quiz-mode="practice">Practice</button>
+            <button type="button" class="seg-btn" data-quiz-mode="mock">Timed Mock (20Q)</button>
+            <button type="button" class="seg-btn" data-quiz-mode="missed">Missed Queue</button>
+            <button type="button" class="seg-btn" data-quiz-mode="bookmarked">Bookmarked</button>
+          </div>
+          <div class="control-bar-right">
+            <label class="select-wrap" for="quiz-domain-filter">
+              <span class="sr-only">Filter by domain</span>
+              <select id="quiz-domain-filter">
+                <option value="all">All 5 Domains</option>
+                <option value="1">D1 · Security Principles (24%)</option>
+                <option value="2">D2 · Security Governance (17.3%)</option>
+                <option value="3">D3 · IAM Concepts (20%)</option>
+                <option value="4">D4 · Networking &amp; Cloud (21.3%)</option>
+                <option value="5">D5 · SecOps &amp; IR (17.3%)</option>
+              </select>
+            </label>
+            <button type="button" class="btn btn-primary btn-sm" id="quiz-start-btn">New Session</button>
+          </div>
+        </div>
+
+        <div id="quiz-stage"></div>
+        <p class="kbd-hint">Shortcuts: <kbd>1</kbd>–<kbd>4</kbd> pick answer · <kbd>Enter</kbd> / <kbd>→</kbd> next · <kbd>B</kbd> bookmark</p>
+      </section>
+
+      <!-- ==================== VIEW: FLASHCARDS ==================== -->
+      <section class="view-panel" id="view-flashcards" data-view="flashcards" hidden aria-label="Interactive flashcards">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">SPACED REVIEW</p>
+            <h2 class="section-title">High-yield <span class="aaa-ring-text">flashcard deck</span></h2>
+          </div>
+          <div class="deck-stats">
+            <span class="badge-pill badge-code" id="fc-mastered-pill">0 Mastered</span>
+            <span class="badge-pill" id="fc-count-pill">1 / 35</span>
+          </div>
+        </div>
+
+        <div class="control-bar">
+          <div class="chip-row" id="fc-domain-chips"></div>
+          <div class="control-bar-right">
+            <button type="button" class="btn btn-ghost btn-sm" id="fc-shuffle-btn">Shuffle</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="fc-only-unmastered">Review Unmastered</button>
+          </div>
+        </div>
+
+        <div class="flashcard-stage">
+          <div class="flashcard-scene">
+            <div class="flashcard" id="flashcard-el" role="button" tabindex="0" aria-label="Flip flashcard">
+              <div class="flashcard-face flashcard-front">
+                <div class="fc-meta">
+                  <span class="mono-kicker" id="fc-front-domain">DOMAIN 1</span>
+                  <span class="badge-pill" id="fc-front-tag">Concept</span>
+                </div>
+                <p class="fc-term" id="fc-front-term"></p>
+                <p class="fc-prompt" id="fc-front-prompt"></p>
+                <span class="fc-hint">Click card or press <kbd>Space</kbd> to flip</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <div class="fc-meta">
+                  <span class="mono-kicker">ANSWER &amp; EXAMPLE</span>
+                  <span class="badge-pill badge-code" id="fc-back-status">Active</span>
+                </div>
+                <p class="fc-def" id="fc-back-def"></p>
+                <div class="fc-example-box">
+                  <span class="mono-kicker">REAL-WORLD EXAMPLE</span>
+                  <p id="fc-back-example"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fc-controls">
+            <button type="button" class="btn btn-ghost" id="fc-prev-btn">← Prev</button>
+            <button type="button" class="btn btn-danger-soft" id="fc-review-btn">Review Again</button>
+            <button type="button" class="btn btn-success-soft" id="fc-master-btn">Got It ✓</button>
+            <button type="button" class="btn btn-ghost" id="fc-next-btn">Next →</button>
+          </div>
+        </div>
+        <p class="kbd-hint">Shortcuts: <kbd>Space</kbd> flip · <kbd>←</kbd> / <kbd>→</kbd> prev/next · <kbd>G</kbd> mark mastered · <kbd>R</kbd> review again</p>
+      </section>
+
+      <!-- ==================== VIEW: INTERACTIVE LABS ==================== -->
+      <section class="view-panel" id="view-labs" data-view="labs" hidden aria-label="Interactive security labs">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">HANDS-ON SANDBOX</p>
+            <h2 class="section-title">Interactive <span class="aaa-ring-text">mini-labs</span></h2>
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <!-- Lab 1: Quantitative Risk / ALE Calculator -->
+          <article class="surface-card lab-card">
+            <div class="card-head">
+              <span class="mono-kicker">LAB 01 · DOMAIN 1</span>
+              <span class="badge-pill badge-grc">Calculator</span>
+            </div>
+            <h3>Risk &amp; ALE Calculator</h3>
+            <p class="lab-sub">Adjust asset value, exposure factor, frequency, and control cost to decide if a safeguard is worth buying.</p>
+
+            <div class="slider-group">
+              <label for="calc-av">Asset Value (AV) <strong id="calc-av-val">$100,000</strong></label>
+              <input type="range" id="calc-av" min="10000" max="1000000" step="10000" value="100000">
+            </div>
+            <div class="slider-group">
+              <label for="calc-ef">Exposure Factor (EF) <strong id="calc-ef-val">40%</strong></label>
+              <input type="range" id="calc-ef" min="5" max="100" step="5" value="40">
+            </div>
+            <div class="slider-group">
+              <label for="calc-aro">Annual Rate of Occurrence (ARO) <strong id="calc-aro-val">0.5 / yr</strong></label>
+              <input type="range" id="calc-aro" min="0.1" max="5" step="0.1" value="0.5">
+            </div>
+            <div class="slider-group">
+              <label for="calc-post">Post-Control ALE (if mitigated) <strong id="calc-post-val">$4,000</strong></label>
+              <input type="range" id="calc-post" min="0" max="100000" step="1000" value="4000">
+            </div>
+            <div class="slider-group">
+              <label for="calc-cost">Annual Safeguard Cost (ACS) <strong id="calc-cost-val">$10,000</strong></label>
+              <input type="range" id="calc-cost" min="500" max="100000" step="500" value="10000">
+            </div>
+
+            <div class="calc-output">
+              <div class="calc-stat">
+                <span>SLE = AV × EF</span>
+                <strong id="out-sle">$40,000</strong>
+              </div>
+              <div class="calc-stat">
+                <span>ALE₁ = SLE × ARO</span>
+                <strong id="out-ale">$20,000</strong>
+              </div>
+              <div class="calc-stat">
+                <span>Safeguard Value</span>
+                <strong id="out-benefit">+$6,000 / yr</strong>
+              </div>
+            </div>
+            <p class="calc-verdict" id="out-verdict"></p>
+          </article>
+
+          <!-- Lab 2: Cloud Shared Responsibility Matrix -->
+          <article class="surface-card lab-card">
+            <div class="card-head">
+              <span class="mono-kicker">LAB 02 · DOMAIN 4</span>
+              <span class="badge-pill badge-cloud">Visualizer</span>
+            </div>
+            <h3>Cloud Shared Responsibility</h3>
+            <p class="lab-sub">Switch deployment models to see who secures every layer — notice what you <em>never</em> outsource.</p>
+            <div class="segmented" id="srm-tabs" role="group" aria-label="Cloud deployment model">
+              <button type="button" class="seg-btn is-active" data-srm="onprem">On-Prem</button>
+              <button type="button" class="seg-btn" data-srm="iaas">IaaS</button>
+              <button type="button" class="seg-btn" data-srm="paas">PaaS</button>
+              <button type="button" class="seg-btn" data-srm="saas">SaaS</button>
+            </div>
+            <div class="srm-stack" id="srm-stack"></div>
+            <div class="srm-legend">
+              <span class="srm-dot is-customer">Customer</span>
+              <span class="srm-dot is-shared">Shared</span>
+              <span class="srm-dot is-provider">Cloud Provider</span>
+            </div>
+          </article>
+
+          <!-- Lab 3: Security Control Classifier Game -->
+          <article class="surface-card lab-card">
+            <div class="card-head">
+              <span class="mono-kicker">LAB 03 · DOMAIN 1</span>
+              <span class="badge-pill badge-app">Drill</span>
+            </div>
+            <h3>Control Type Classifier</h3>
+            <p class="lab-sub">Classify each real control by <strong>Category</strong> (Admin / Technical / Physical) and <strong>Function</strong> (Preventive / Detective / Corrective / Deterrent).</p>
+            <div class="ctrl-prompt-box">
+              <span class="mono-kicker" id="ctrl-progress">Item 1 / 10</span>
+              <p class="ctrl-scenario" id="ctrl-scenario"></p>
+            </div>
+            <div class="ctrl-pick-row">
+              <span class="ctrl-label">Category:</span>
+              <div class="chip-row" id="ctrl-cat-chips">
+                <button type="button" class="chip-btn" data-ctrl-cat="Administrative">Administrative</button>
+                <button type="button" class="chip-btn" data-ctrl-cat="Technical">Technical</button>
+                <button type="button" class="chip-btn" data-ctrl-cat="Physical">Physical</button>
+              </div>
+            </div>
+            <div class="ctrl-pick-row">
+              <span class="ctrl-label">Function:</span>
+              <div class="chip-row" id="ctrl-fn-chips">
+                <button type="button" class="chip-btn" data-ctrl-fn="Preventive">Preventive</button>
+                <button type="button" class="chip-btn" data-ctrl-fn="Detective">Detective</button>
+                <button type="button" class="chip-btn" data-ctrl-fn="Corrective">Corrective</button>
+                <button type="button" class="chip-btn" data-ctrl-fn="Deterrent">Deterrent</button>
+              </div>
+            </div>
+            <div class="ctrl-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="ctrl-check-btn">Check Answer</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="ctrl-next-btn">Next Control →</button>
+              <span class="mono-kicker" id="ctrl-score">Score: 0</span>
+            </div>
+            <p class="ctrl-feedback" id="ctrl-feedback" aria-live="polite"></p>
+          </article>
+
+          <!-- Lab 4: Port & Protocol Matcher -->
+          <article class="surface-card lab-card">
+            <div class="card-head">
+              <span class="mono-kicker">LAB 04 · DOMAIN 4</span>
+              <span class="badge-pill badge-code">Matcher</span>
+            </div>
+            <h3>Ports &amp; Protocols Speed Drill</h3>
+            <p class="lab-sub">Click a protocol, then match it with its default port number and transport. Clear all 8 pairs fast!</p>
+            <div class="matcher-grid">
+              <div>
+                <span class="mono-kicker matcher-col-head">PROTOCOL</span>
+                <div class="matcher-col" id="matcher-left"></div>
+              </div>
+              <div>
+                <span class="mono-kicker matcher-col-head">PORT / LAYER</span>
+                <div class="matcher-col" id="matcher-right"></div>
+              </div>
+            </div>
+            <div class="ctrl-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="matcher-reset-btn">New Round</button>
+              <span class="mono-kicker" id="matcher-status">Matched: 0 / 8</span>
+            </div>
+          </article>
+
+          <!-- Lab 5: FIPS 199 High-Water Mark & ROSI Executive Calculator -->
+          <article class="surface-card lab-card lab-card-wide">
+            <div class="card-head">
+              <span class="mono-kicker">LAB 05 · CGRC · CISSP · ISSMP</span>
+              <span class="badge-pill badge-ai">Executive Calc</span>
+            </div>
+            <h3>FIPS 199 High-Water Mark &amp; ROSI Calculator</h3>
+            <p class="lab-sub">Assign Confidentiality, Integrity, and Availability impact ratings to compute overall FIPS 199 categorization, then evaluate Return on Security Investment (ROSI) for board sign-off.</p>
+            <div class="lab5-grid">
+              <div class="lab5-pane">
+                <span class="mono-kicker">FIPS 199 SYSTEM CATEGORIZATION</span>
+                <div class="fips-controls">
+                  <div class="fips-row">
+                    <span class="fips-label">Confidentiality</span>
+                    <div class="segmented" role="group" aria-label="Confidentiality impact">
+                      <button type="button" class="seg-btn" data-fips-c="1">Low</button>
+                      <button type="button" class="seg-btn is-active" data-fips-c="2">Mod</button>
+                      <button type="button" class="seg-btn" data-fips-c="3">High</button>
+                    </div>
+                  </div>
+                  <div class="fips-row">
+                    <span class="fips-label">Integrity</span>
+                    <div class="segmented" role="group" aria-label="Integrity impact">
+                      <button type="button" class="seg-btn is-active" data-fips-i="1">Low</button>
+                      <button type="button" class="seg-btn" data-fips-i="2">Mod</button>
+                      <button type="button" class="seg-btn" data-fips-i="3">High</button>
+                    </div>
+                  </div>
+                  <div class="fips-row">
+                    <span class="fips-label">Availability</span>
+                    <div class="segmented" role="group" aria-label="Availability impact">
+                      <button type="button" class="seg-btn" data-fips-a="1">Low</button>
+                      <button type="button" class="seg-btn" data-fips-a="2">Mod</button>
+                      <button type="button" class="seg-btn is-active" data-fips-a="3">High</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="fips-result" id="fips-result" aria-live="polite">
+                  <span class="mono-kicker">OVERALL HIGH-WATER MARK</span>
+                  <strong id="fips-overall">HIGH</strong>
+                  <span id="fips-tuple" class="fips-tuple">SC = {(C, MODERATE), (I, LOW), (A, HIGH)}</span>
+                </div>
+              </div>
+
+              <div class="lab5-pane">
+                <span class="mono-kicker">ROSI BOARD JUSTIFICATION</span>
+                <div class="slider-group">
+                  <label for="rosi-ale1">Annual Risk Before (ALE₁) <strong id="rosi-ale1-val">$120,000</strong></label>
+                  <input type="range" id="rosi-ale1" min="10000" max="500000" step="5000" value="120000">
+                </div>
+                <div class="slider-group">
+                  <label for="rosi-mit">Risk Reduction % <strong id="rosi-mit-val">75%</strong></label>
+                  <input type="range" id="rosi-mit" min="10" max="100" step="5" value="75">
+                </div>
+                <div class="slider-group">
+                  <label for="rosi-cost">Annual Safeguard Cost <strong id="rosi-cost-val">$30,000</strong></label>
+                  <input type="range" id="rosi-cost" min="5000" max="250000" step="5000" value="30000">
+                </div>
+                <div class="calc-output">
+                  <div class="calc-stat">
+                    <span>Risk Avoided</span>
+                    <strong id="rosi-avoided">$90,000</strong>
+                  </div>
+                  <div class="calc-stat">
+                    <span>Net Savings</span>
+                    <strong id="rosi-net">+$60,000</strong>
+                  </div>
+                  <div class="calc-stat">
+                    <span>ROSI %</span>
+                    <strong id="rosi-pct">+200%</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: CHEAT SHEET ==================== -->
+      <section class="view-panel" id="view-cheatsheet" data-view="cheatsheet" hidden aria-label="Quick reference cheat sheet">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">QUICK REFERENCE</p>
+            <h2 class="section-title">Exam-day <span class="aaa-ring-text">cheat sheet</span></h2>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="print-sheet-btn">Print Cheat Sheet</button>
+        </div>
+        <div class="cheat-grid" id="cheat-grid"></div>
+      </section>
+    </div>
+
+    <!-- Closing Banner CTA -->
+    <section class="closing-band">
+      <div class="container">
+        <div class="closing-card">
+          <div class="aaa-spectrum-rule" aria-hidden="true"></div>
+          <p class="eyebrow">READY TO TEST?</p>
+          <h2>Pair this studio with your official ISC2 sample questions.</h2>
+          <p>Use this workspace daily for active recall and hands-on drills, then review your VitalSource sample books before booking Pearson VUE.</p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary" data-start-mock="true">Run Timed Practice Mock</button>
+            <a class="btn btn-secondary" id="official-outline-link" href="https://www.isc2.org/certifications/cc" target="_blank" rel="noopener noreferrer">Official Exam Outline ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="aaa-spectrum-rule" aria-hidden="true"></div>
+      <div class="footer-inner">
+        <p><strong>ISC2 9-Certification Interactive Study Studio</strong> — Original educational content aligned to public ISC2 exam outlines (CC, SSCP, CISSP, CCSP, CGRC, CSSLP, ISSAP, ISSEP, ISSMP). · <a href="../" class="ledger-link">← CyberSkills</a> · <a href="../data-engineering/" class="ledger-link">DataSkills</a> · <a href="../benefits.html" class="ledger-link">Free Perks</a> · <a href="../account.html" class="ledger-link">My Track</a> · <a href="https://chinmaydhok.com/" class="ledger-link">Portfolio</a></p>
+        <p class="footer-muted">Not affiliated with or endorsed by ISC2. Zero third-party tracking — syncs privately with your account when signed in.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../assets/cloud-sync.js?v=1"></script>
+  <script src="../assets/eco-nav.js?v=2" defer></script>
+  <script src="data.js?v=3"></script>
+  <script src="data-certs.js?v=3"></script>
+  <script src="app.js?v=5"></script>
+</body>
+</html>

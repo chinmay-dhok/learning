@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course 4: SecOps, YARA-L Hunting, Forensics &amp; BCDR — CyberSkills</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./assets/styles.css?v=13" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600&family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=Google+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0..1,0&display=swap">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<div class="app-shell">
+  <main id="main-content" class="content-wrap">
+    <!-- DEEP NAVY GOOGLE SKILLS HERO -->
+    <section class="module-hero">
+      <div class="module-kicker">Cloud Cybersecurity Series · Course 4 of 4</div>
+      <h1>Detect, Respond &amp; Recover from Cloud Attacks</h1>
+      <p>
+        Master Security Operations (SecOps): Cloud Audit &amp; VPC Flow Log analysis, Lockheed Martin's Cyber Kill Chain,
+        RegEx &amp; YARA-L v2.0 threat hunting rules, forensic write-blocking &amp; evidence preservation, SOAR playbooks, and Backup/DR VM recovery.
+      </p>
+      <div class="meta-pills">
+        <span class="meta-pill">850 XP</span>
+        <span class="meta-pill">8 hours 30 minutes</span>
+        <span class="meta-pill">Intermediate to Advanced</span>
+        <span class="meta-pill">YARA-L Workbench + Incident Timeline + Backup/DR</span>
+      </div>
+    </section>
+
+    <!-- MODULE 1: SECOPS, KILL CHAIN & CLOUD LOG TYPES -->
+    <section class="section-block">
+      <div class="section-title">1. Cloud Log Types Breakdown &amp; The 7-Stage Cyber Kill Chain</div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>The 4 Cloud Audit Log Streams + Network Logs</h3>
+          <ul>
+            <li><strong>Admin Activity Logs (Always ON, Free):</strong> Records every control-plane config change (creating a VM, changing IAM roles, deleting a firewall). Cannot be disabled!</li>
+            <li><strong>Data Access Logs:</strong> High-volume logs recording who read (<code>DATA_READ</code>) or modified (<code>DATA_WRITE</code>) sensitive bucket objects or BigQuery tables. Enable explicitly on crown-jewel prod data!</li>
+            <li><strong>System Event Logs:</strong> Provider-driven events (live migration, host maintenance).</li>
+            <li><strong>Policy Denied Logs:</strong> Triggered when VPC Service Controls or IAM deny rules block an unauthorized call—goldmine for spotting active reconnaissance!</li>
+            <li><strong>VPC Flow Logs:</strong> Sampled 5-tuple network telemetry catching C2 beaconing &amp; data exfiltration spikes.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Lockheed Martin Cyber Kill Chain (7 Stages)</h3>
+          <ol>
+            <li><strong>Reconnaissance:</strong> Scanning public IPs, GitHub commits, and open buckets.</li>
+            <li><strong>Weaponization:</strong> Crafting exploit payload or malicious container image.</li>
+            <li><strong>Delivery:</strong> Phishing link, exposed API request, or poisoned dependency.</li>
+            <li><strong>Exploitation:</strong> Triggering SSRF, SQLi, or RCE on target workload.</li>
+            <li><strong>Installation:</strong> Dropping cryptominer or rogue SSH/IAM key for persistence.</li>
+            <li><strong>Command &amp; Control (C2):</strong> Outbound beacon to attacker server.</li>
+            <li><strong>Actions on Objectives:</strong> Ransomware encryption or PII exfiltration.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 2: INTERACTIVE YARA-L v2.0 & REGEX THREAT HUNTING WORKBENCH -->
+    <section class="section-block">
+      <div class="section-title">2. Interactive Threat Detection Workbench: RegEx &amp; YARA-L v2.0</div>
+      <p class="section-sub">SecOps analysts use <strong>RegEx</strong> to extract IoCs (IPs, hashes, domains) and <strong>YARA-L 2.0</strong> (in Google SecOps / Chronicle SIEM) to correlate multi-event attacks:</p>
+
+      <div class="playground-box">
+        <div class="tab-bar" id="c4-hunt-tabs">
+          <button class="tab-btn active" data-onclick="showHuntTab" data-onclick-args='[0, "__THIS__"]' type="button">YARA-L v2.0 Brute-Force -&gt; Login Rule</button>
+          <button class="tab-btn" data-onclick="showHuntTab" data-onclick-args='[1, "__THIS__"]' type="button">Critical YARA-L Zero-Value Pitfall</button>
+          <button class="tab-btn" data-onclick="showHuntTab" data-onclick-args='[2, "__THIS__"]' type="button">Worked Incident Timeline Activity</button>
+        </div>
+        <div id="c4-hunt-panel"></div>
+      </div>
+    </section>
+
+    <!-- MODULE 3: DIGITAL FORENSICS, SOAR & INCIDENT RESPONSE PHASES -->
+    <section class="section-block">
+      <div class="section-title">3. Incident Response Lifecycle, Digital Forensics &amp; SOAR</div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge badge-cyan">4 NIST IR Phases</span>
+          <h3 style="margin-top:8px;">Structured Response</h3>
+          <ul>
+            <li><strong>1. Preparation:</strong> Playbooks, log sinks, contact trees, immutable backups.</li>
+            <li><strong>2. Detection &amp; Analysis:</strong> Triage SIEM alerts, separate True vs. False Positives, scope blast radius.</li>
+            <li><strong>3. Containment, Eradication &amp; Recovery:</strong> Isolate VPC subnet, revoke IAM tokens, rehydrate clean VMs.</li>
+            <li><strong>4. Post-Incident Activity:</strong> Blameless RCA + new detection rule!</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-rose">Digital Forensics</span>
+          <h3 style="margin-top:8px;">Preserving Evidence</h3>
+          <ul>
+            <li><strong>Order of Volatility:</strong> Capture ephemeral RAM &amp; active network sockets <em>first</em> before powering down!</li>
+            <li><strong>Disk Imaging &amp; Write-Blocking:</strong> Take a bit-for-bit snapshot/image using write-blocking so original timestamps/sectors are never altered; verify integrity with <code>SHA-256</code> hashes.</li>
+            <li><strong>Chain of Custody:</strong> Log every handler, timestamp, and transfer for legal admissibility.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-purple">SOAR Playbooks</span>
+          <h3 style="margin-top:8px;">Orchestration vs. Automation</h3>
+          <ul>
+            <li><strong>Orchestration:</strong> Coordinates multiple security tools in one workflow (SIEM + VirusTotal + Jira + Slack + Cloud IAM).</li>
+            <li><strong>Automation:</strong> Executes single repeatable tasks at machine speed (quarantining a host or disabling a leaked key in &lt;2 seconds) while pausing for human sign-off on high-impact prod actions.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 4: BUSINESS CONTINUITY, DISASTER RECOVERY & VM RESTORATION -->
+    <section class="section-block">
+      <div class="section-title">4. Business Continuity &amp; Disaster Recovery (Backup &amp; DR Service)</div>
+      <div class="card">
+        <div class="grid-2">
+          <div>
+            <h3>RTO vs. RPO &amp; Immutable Backup Vaults</h3>
+            <ul>
+              <li><strong>RPO (Recovery Point Objective — Data Loss Window):</strong> <em>"How much recent data can we afford to lose?"</em> An RPO of 15 minutes requires continuous log shipping + 15-min snapshots.</li>
+              <li><strong>RTO (Recovery Time Objective — Downtime Window):</strong> <em>"How fast must the service be back online?"</em> Drives Cold Standby (hours) vs. Warm Standby (minutes) vs. Multi-Region Active-Active (seconds).</li>
+            </ul>
+          </div>
+          <div>
+            <h3>5-Step Cloud VM Recovery Procedure</h3>
+            <ol>
+              <li>Confirm threat eradication so malware isn't re-infected upon boot.</li>
+              <li>Locate last known-clean, KMS-encrypted point-in-time snapshot in Cloud Backup &amp; DR vault.</li>
+              <li>Restore VM into an <strong>isolated quarantine subnet</strong> first to verify integrity &amp; logs.</li>
+              <li>Rotate all database credentials, TLS certs, and service account bindings.</li>
+              <li>Cut production load balancer traffic over and monitor SIEM telemetry closely.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEOS & REPOS -->
+    <section class="section-block">
+      <div class="section-title">5. Curated SecOps Videos &amp; Detection Rule Repositories</div>
+      <div class="video-grid" style="margin-bottom:18px;">
+        <div class="video-card">
+          <div class="video-stage">
+            <div class="video-poster" data-onclick="playYouTube" data-onclick-args='["9RfsRn7m7OE", "__THIS__"]'>
+              <img src="https://i.ytimg.com/vi/9RfsRn7m7OE/hqdefault.jpg" alt="What is SIEM IBM" loading="lazy" />
+              <div class="play-btn-overlay"><div class="play-circle">&#9654;</div></div>
+              <span class="video-duration-pill">09:50</span>
+            </div>
+          </div>
+          <div class="video-body">
+            <span class="video-channel">IBM Technology</span>
+            <h4>What Is SIEM? Log Aggregation &amp; Correlation</h4>
+            <p>How SIEM engines ingest cloud audit trails, apply detection rules, and trigger SOC alerts.</p>
+            <div class="video-actions"><span class="badge badge-cyan">SIEM</span><a class="yt-ext-link" href="https://www.youtube.com/watch?v=9RfsRn7m7OE" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-stage">
+            <div class="video-poster" data-onclick="playYouTube" data-onclick-args='["3MsxAwEshfk", "__THIS__"]'>
+              <img src="https://i.ytimg.com/vi/3MsxAwEshfk/hqdefault.jpg" alt="SIEM vs XDR IBM" loading="lazy" />
+              <div class="play-btn-overlay"><div class="play-circle">&#9654;</div></div>
+              <span class="video-duration-pill">08:40</span>
+            </div>
+          </div>
+          <div class="video-body">
+            <span class="video-channel">IBM Technology</span>
+            <h4>SIEM vs. SOAR &amp; XDR in Modern SecOps</h4>
+            <p>Understand how log correlation pairs with automated response playbooks to slash Mean Time to Respond (MTTR).</p>
+            <div class="video-actions"><span class="badge badge-purple">SOAR</span><a class="yt-ext-link" href="https://www.youtube.com/watch?v=3MsxAwEshfk" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="repo-grid">
+        <a class="repo-card" href="https://github.com/chronicle/detection-rules" target="_blank" rel="noopener noreferrer">
+          <div class="repo-top"><span class="repo-name">chronicle/detection-rules</span><span class="badge badge-emerald">Official YARA-L</span></div>
+          <p class="repo-desc">Official Google SecOps repository of real-world YARA-L 2.0 threat hunting and cloud audit detection rules!</p>
+          <div class="repo-meta"><span>Google SecOps GitHub</span><span>View rules →</span></div>
+        </a>
+        <a class="repo-card" href="https://github.com/SigmaHQ/sigma" target="_blank" rel="noopener noreferrer">
+          <div class="repo-top"><span class="repo-name">SigmaHQ/sigma</span><span class="badge badge-cyan">★ 8k+ SIEM Rules</span></div>
+          <p class="repo-desc">Vendor-agnostic open-source SIEM detection rule standard covering AWS, GCP, Azure, Linux, and Windows attacks.</p>
+          <div class="repo-meta"><span>Detection Engineering</span><span>View repo →</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- CHECKLIST -->
+    <section class="section-block">
+      <div class="checklist-card">
+        <div class="section-title" style="margin-bottom:6px;">Course 4 Verification Checkpoints (+250 XP)</div>
+        <p class="section-sub" style="margin-bottom:12px;">Complete all 5 checkpoints to unlock the Cloud SecOps Master (C1–C4) Diamond Badge!</p>
+
+        <label class="check-row"><input type="checkbox" class="mastery-cb" data-check-id="c4_1" /><span class="check-text">Distinguish Admin Activity, Data Access, System Event, Policy Denied, and VPC Flow Logs during an investigation.</span></label>
+        <label class="check-row"><input type="checkbox" class="mastery-cb" data-check-id="c4_2" /><span class="check-text">Map an intrusion across Lockheed Martin's 7 Cyber Kill Chain stages and NIST's 4 Incident Response phases.</span></label>
+        <label class="check-row"><input type="checkbox" class="mastery-cb" data-check-id="c4_3" /><span class="check-text">Read a YARA-L 2.0 correlation rule and explain why empty/zero fields must be explicitly filtered out.</span></label>
+        <label class="check-row"><input type="checkbox" class="mastery-cb" data-check-id="c4_4" /><span class="check-text">Explain forensic disk imaging, write-blocking, SHA-256 hashing, Order of Volatility, and Chain of Custody.</span></label>
+        <label class="check-row"><input type="checkbox" class="mastery-cb" data-check-id="c4_5" /><span class="check-text">Define RTO vs. RPO and walk through safe isolated VM restoration using Cloud Backup &amp; DR.</span></label>
+      </div>
+    </section>
+
+    <div id="module-footer-nav" class="module-nav-footer"></div>
+  </main>
+</div>
+
+<script src="./assets/cloud-sync.js?v=1"></script>
+<script src="./assets/academy.js?v=8"></script>
+
+  <script src="assets/lessons/delegate.js?v=2" defer></script>
+  <script src="assets/lessons/course-4-secops-incident-recovery.js?v=2" defer></script>
+</body>
+</html>

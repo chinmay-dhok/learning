@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Practitioner-grade 24-scenario interactive cyber awareness lab with live evidence artifacts, 6 curated video briefings, 4 downloadable incident playbooks, and official MHA/I4C, RBI, FBI IC3, CISA &amp; OWASP citations.">
+  <meta name="theme-color" content="#0a0b0d" id="meta-theme-color">
+  <title>Cyber Awareness &amp; Incident Lab (24 Scenarios + Videos &amp; Playbooks) — CyberSkills Academy</title>
+  <link rel="manifest" href="../manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600&family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&display=swap">
+  <link rel="stylesheet" href="./awareness.css?v=3">
+  <link rel="stylesheet" href="../assets/eco-nav.css?v=2">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <main id="main-content" class="aw-shell">
+    <header class="aw-hero">
+      <div class="aw-hero-top">
+        <a class="aw-back" href="../index.html">
+          <span class="material-symbols-rounded notranslate" translate="no" aria-hidden="true">arrow_back</span>
+          <span>Back to CyberSkills</span>
+        </a>
+        <div class="aw-hero-right">
+          <nav class="aw-jump-nav" aria-label="Lab sections">
+            <a class="aw-jump-pill" href="#aw-stage">24 Scenarios</a>
+            <a class="aw-jump-pill" href="#aw-videos-section">6 Video Briefings</a>
+            <a class="aw-jump-pill" href="#aw-artifacts-section">4 Field Artifacts</a>
+          </nav>
+          <button type="button" class="aw-theme-btn" id="aw-theme-toggle" aria-label="Toggle color theme">
+            <span class="material-symbols-rounded notranslate" translate="no" aria-hidden="true">contrast</span>
+            <span id="aw-theme-label">Light mode</span>
+          </button>
+        </div>
+      </div>
+      <p class="aw-kicker">CYBERSKILLS ACADEMY · PRACTITIONER INCIDENT LAB</p>
+      <h1 class="aw-title">Cyber Awareness &amp; <span class="aaa-ring-text">Incident Lab</span></h1>
+      <p class="aw-subtitle">24 advanced, evidence-backed incident scenarios (distinct from the 90-second public check) — complete with real email headers, OAuth scopes, payloads, 6 curated video briefings, and 4 downloadable response playbooks.</p>
+
+      <div class="aw-track-bar" id="aw-track-bar" role="group" aria-label="Filter deck by track">
+        <button type="button" class="aw-track-pill is-active" data-track="all" aria-pressed="true">All 24</button>
+        <button type="button" class="aw-track-pill" data-track="banking" aria-pressed="false">Payment &amp; BEC (6)</button>
+        <button type="button" class="aw-track-pill" data-track="social" aria-pressed="false">Phishing &amp; Identity (6)</button>
+        <button type="button" class="aw-track-pill" data-track="accounts" aria-pressed="false">Endpoints &amp; Cloud (6)</button>
+        <button type="button" class="aw-track-pill" data-track="scams" aria-pressed="false">AI, Deepfakes &amp; IR (6)</button>
+      </div>
+    </header>
+
+    <section class="aw-stage" id="aw-stage" aria-label="Interactive 24-scenario cyber awareness lab">
+      <div class="aw-stage-bar">
+        <div class="aw-progress-group">
+          <span class="aw-step-text" id="aw-step-text">Scenario 1 of 24</span>
+          <div class="aw-progress-track" aria-hidden="true">
+            <div class="aw-progress-fill" id="aw-progress-fill"></div>
+          </div>
+        </div>
+        <div class="aw-stage-actions">
+          <button type="button" class="aw-text-btn" id="aw-view-toggle">Reference list</button>
+          <button type="button" class="aw-text-btn" id="aw-reset-btn">Retake</button>
+        </div>
+      </div>
+
+      <div id="aw-deck-view"></div>
+      <div id="aw-results-view" hidden></div>
+      <div id="aw-list-view" hidden></div>
+    </section>
+
+    <section class="aw-section" id="aw-videos-section" aria-labelledby="aw-videos-heading">
+      <div class="aw-section-head">
+        <div>
+          <p class="aw-kicker">CURATED VIDEO BRIEFINGS</p>
+          <h2 class="aw-section-title" id="aw-videos-heading">Watch How Real Attacks &amp; Defenses Work</h2>
+          <p class="aw-section-sub">Privacy-enhanced click-to-play briefings from IBM Technology &amp; Computerphile — mapped directly to the 4 lab tracks.</p>
+        </div>
+      </div>
+      <div class="aw-video-grid" id="aw-video-grid"></div>
+    </section>
+
+    <section class="aw-section" id="aw-artifacts-section" aria-labelledby="aw-artifacts-heading">
+      <div class="aw-section-head">
+        <div>
+          <p class="aw-kicker">DOWNLOADABLE FIELD ARTIFACTS</p>
+          <h2 class="aw-section-title" id="aw-artifacts-heading">Incident Runbooks, Header Triage &amp; Hardening Checklists</h2>
+          <p class="aw-section-sub">Inspect right here, copy to your team wiki, or download as clean Markdown playbooks for real incidents.</p>
+        </div>
+      </div>
+      <div class="aw-artifact-grid" id="aw-artifact-grid"></div>
+    </section>
+
+    <footer class="aw-foot">
+      <span>CyberSkills Academy · Verified advisories (MHA/I4C, RBI, CERT-In, FBI IC3, CISA, OWASP) · Progress saved locally</span>
+      <nav class="aw-foot-links" aria-label="Academy links">
+        <a href="../index.html">Dashboard</a>
+        <a href="../isc2/">ISC2 Studio</a>
+        <a href="../data-engineering/">DataSkills DE</a>
+        <a href="https://chinmaydhok.com/cyber-safety" target="_blank" rel="noopener noreferrer">Public 90s Check ↗</a>
+      </nav>
+    </footer>
+  </main>
+
+  <script src="../assets/cloud-sync.js?v=2"></script>
+  <script src="./awareness.js?v=4" defer></script>
+  <script src="../assets/eco-nav.js?v=2" defer></script>
+</body>
+</html>

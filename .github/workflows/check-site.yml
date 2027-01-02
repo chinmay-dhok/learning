@@ -1,0 +1,328 @@
+name: Verify Academy Links & Syntax
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check-site:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+
+      - name: Syntax check Python, JS, and edge security headers
+        run: |
+          python -m py_compile start_academy.py
+          for f in sw.js assets/*.js assets/lessons/*.js isc2/*.js data-engineering/*.js awareness/*.js functions/*.js functions/_lib/*.js functions/api/*.js functions/api/*/*.js; do
+            [ -f "$f" ] || continue
+            echo "Checking $f"
+            node --check "$f"
+          done
+          python - <<'PY'
+          import json, os, sys
+          with open("manifest.webmanifest", encoding="utf-8") as f:
+              m = json.load(f)
+          for ic in m.get("icons", []):
+              src = ic["src"].lstrip("/")
+              if not os.path.isfile(src):
+                  sys.exit(f"Missing manifest icon: {src}")
+          print("OK: manifest.webmanifest and icons verified.")
+          PY
+          test -f _headers
+          test -f robots.txt
+          test -f sitemap.xml
+          test -f wrangler.toml
+          grep -q '^  Content-Security-Policy:' _headers
+          grep -q '^/isc2/\*' _headers
+          grep -q '^/$' _headers
+          grep -q '^/index.html$' _headers
+          grep -q '^/access.html' _headers
+          grep -q '^/account.html' _headers
+          grep -q '^/benefits.html' _headers
+          grep -q '^  Strict-Transport-Security:' _headers
+          grep -q 'Disallow: /' robots.txt
+          ! grep -rnE '@gmail\.com|@onlinesales\.ai' wrangler.toml functions/
+
+      - name: Check internal relative links, legacy DOM, prose backticks, strict CSP & target=_blank hygiene
+        run: |
+          python - <<'EOF'
+          import re, sys
+          from pathlib import Path
+
+          root = Path(".")
+          missing = []
+          unsafe_blank = []
+          csp_errors = []
+          qa_errors = []
+
+          attr_re = re.compile(r"""(?:href|src)\s*=\s*(["'])(.*?)\1""", re.IGNORECASE)
+          js_html_re = re.compile(r"""["'](\./[A-Za-z0-9_./-]+\.html(?:[#?][^"']*)?)["']""")
+          blank_re = re.compile(r"""<a\b[^>]*target\s*=\s*["']?_blank["']?[^>]*>""", re.IGNORECASE)
+          strict_csp_pages = {"access.html", "account.html", "benefits.html"}
+
+          def check_ref(base_dir: Path, source_name: str, ref: str):
+              ref = ref.strip()
+              if (
+                  not ref
+                  or ref.startswith(("http://", "https://", "//", "mailto:", "data:", "#", "javascript:", "/api/"))
+                  or "${" in ref
+              ):
+                  return
+              path_part = ref.split("#", 1)[0].split("?", 1)[0]
+              if path_part and not (base_dir / path_part).exists():
+                  missing.append((source_name, ref))
+
+          html_targets = sorted(root.glob("*.html")) + sorted(root.glob("isc2/*.html")) + sorted(root.glob("data-engineering/*.html")) + sorted(root.glob("awareness/*.html"))
+          for html_file in html_targets:
+              text = html_file.read_text(encoding="utf-8", errors="ignore")
+              for m in attr_re.finditer(text):
+                  check_ref(html_file.parent, str(html_file), m.group(2))
+              for m in blank_re.finditer(text):
+                  if "noopener" not in m.group(0).lower():
+                      unsafe_blank.append((str(html_file), m.group(0)[:100]))
+              if html_file.parent == root and "toggleMobileSidebar" in text:
+                  qa_errors.append(f"{html_file}: legacy toggleMobileSidebar() found")
+              if html_file.parent == root and html_file.name not in {"index.html", "access.html", "account.html", "benefits.html"}:
+                  stripped = re.sub(r"<(script|style|pre|code)\b[^>]*>.*?</\1>", "", text, flags=re.S | re.I)
+                  if re.search(r"`[^`\n]+`", stripped):
+                      qa_errors.append(f"{html_file}: raw markdown backtick found in prose")
+              if html_file.parent.name in {"isc2", "awareness"} or (html_file.parent == root and html_file.name in (strict_csp_pages | {"index.html"})):
+                  if re.search(r"<script\b(?![^>]*\bsrc=)[^>]*>", text, re.I):
+                      csp_errors.append(f"{html_file}: inline <script> tag found")
+                  if re.search(r"<[^>]+?\s(on[a-z]+)\s*=", text, re.I):
+                      csp_errors.append(f"{html_file}: inline event handler found")
+                  if html_file.name != "index.html" and re.search(r"""<[^>]+?\sstyle\s*=""", text, re.I):
+                      csp_errors.append(f"{html_file}: inline style attribute found")
+                  if re.search(r"""http-equiv=["']Content-Security-Policy["']""", text, re.I):
+                      csp_errors.append(f"{html_file}: conflicting meta CSP tag found")
+
+          for js_file in sorted(root.glob("assets/*.js")):
+              text = js_file.read_text(encoding="utf-8", errors="ignore")
+              for m in attr_re.finditer(text):
+                  check_ref(root, str(js_file), m.group(2))
+              for m in js_html_re.finditer(text):
+                  check_ref(root, str(js_file), m.group(1))
+              for m in blank_re.finditer(text):
+                  if "noopener" not in m.group(0).lower():
+                      unsafe_blank.append((str(js_file), m.group(0)[:100]))
+
+          for js_file in list(sorted(root.glob("isc2/*.js"))) + list(sorted(root.glob("awareness/*.js"))) + list(sorted(root.glob("assets/lessons/*.js"))) + [root / "assets/account.js", root / "assets/benefits.js", root / "assets/brand-logos.js", root / "assets/access.js", root / "assets/dashboard.js", root / "assets/eco-nav.js"]:
+              if js_file.exists():
+                  text = js_file.read_text(encoding="utf-8", errors="ignore")
+                  if re.search(r"\.innerHTML\s*=", text):
+                      csp_errors.append(f"{js_file}: innerHTML assignment found")
+                  if "document.window" in text or re.search(r"(?<![.\w])getElementById\s*\(", text):
+                      qa_errors.append(f"{js_file}: mangled document.window or bare getElementById() found")
+
+          failed = False
+          if missing:
+              print("Broken local links:", missing)
+              failed = True
+          if unsafe_blank:
+              print(f"target=_blank links missing rel=noopener ({len(unsafe_blank)}):", unsafe_blank)
+              failed = True
+          if csp_errors:
+              print("Strict CSP errors:", csp_errors)
+              failed = True
+          if qa_errors:
+              print("QA regression errors:", qa_errors)
+              failed = True
+          if failed:
+              sys.exit(1)
+          print(f"All {len(html_targets)} HTML files, local links, target=_blank, QA hygiene, and strict CSP verified.")
+          EOF
+
+      - name: Security regression tests (M-08, M-01, L-01)
+        run: |
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import { onRequest } from "./functions/_middleware.js";
+          import { onRequestGet as onHealth } from "./functions/api/health.js";
+          import { onRequestGet as onStatus } from "./functions/api/access/status.js";
+          import { onRequestPost as onLogin } from "./functions/api/auth/login.js";
+          import {
+            SESS_TTL_SEC,
+            generateInviteCode,
+            getAuthenticatedLearner,
+            sha256Hex,
+            signSessionCookie,
+          } from "./functions/_lib/auth.js";
+
+          // 1. Invite code entropy (80-bit: 16 chars from 32-char alphabet) & 7d session TTL
+          const code = generateInviteCode();
+          assert.match(code, /^CS-[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/);
+          assert.equal(SESS_TTL_SEC, 7 * 24 * 60 * 60);
+
+          // 2. Minimal /api/health (no internal metadata disclosure)
+          const hRes = await onHealth();
+          assert.equal(hRes.status, 200);
+          assert.deepEqual(await hRes.json(), { ok: true });
+
+          // 3. M-08: Unmatched /api/* SPA fallthrough returns 404 JSON (never index.html)
+          const spaRes = await onRequest({
+            request: new Request("https://learning.chinmaydhok.com/api/nonexistent"),
+            env: {},
+            next: () => new Response("<html>index</html>", { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } }),
+          });
+          assert.equal(spaRes.status, 404);
+          assert.ok((spaRes.headers.get("Content-Type") || "").includes("application/json"));
+          assert.equal(spaRes.headers.get("Cache-Control"), "private, no-store");
+
+          // 4. Mock D1 for single-use invite, non-enumeration & session_version revocation
+          const secret = "unit-test-secret-0123456789abcdef";
+          const invitePlain = generateInviteCode();
+          const inviteHash = await sha256Hex(invitePlain);
+          const learners = new Map([
+            ["user@example.com", {
+              email: "user@example.com",
+              display_name: "User",
+              role: "learner",
+              status: "invited",
+              active_track: "all",
+              custom_track_json: "[]",
+              invite_code_hash: inviteHash,
+              invite_expires_at: Math.floor(Date.now() / 1000) + 3600,
+              password_hash: "",
+              session_version: 1,
+              progress_json: "{}",
+              xp: 0,
+              completed_count: 0,
+            }],
+          ]);
+          const attempts = [];
+          const mockDb = {
+            batch: async () => [],
+            prepare: (sql) => {
+              let args = [];
+              const stmt = {
+                bind: (...a) => { args = a; return stmt; },
+                first: async () => {
+                  if (sql.includes("FROM portal_settings")) return { value: "invite_only" };
+                  if (sql.includes("FROM login_attempts")) {
+                    return {
+                      ip_cnt: attempts.filter(x => x.ip === args[0]).length,
+                      email_cnt: attempts.filter(x => x.em === args[1]).length,
+                    };
+                  }
+                  if (sql.includes("FROM learners WHERE email")) return learners.get(args[0]) || null;
+                  if (sql.includes("FROM learners") && sql.includes("invite_code_hash")) {
+                    return [...learners.values()].find(r => r.invite_code_hash === args[0] && r.invite_code_hash !== "") || null;
+                  }
+                  return null;
+                },
+                run: async () => {
+                  if (sql.includes("INSERT INTO login_attempts")) attempts.push({ ip: args[0], em: args[1] });
+                  if (sql.includes("DELETE FROM login_attempts WHERE email_hash")) {
+                    for (let i = attempts.length - 1; i >= 0; i--) if (attempts[i].em === args[0]) attempts.splice(i, 1);
+                  }
+                  if (sql.includes("UPDATE learners") && sql.includes("invite_code_hash = ''")) {
+                    const row = learners.get(args[0]);
+                    if (row) { row.status = "active"; row.invite_code_hash = ""; row.invite_expires_at = 0; }
+                  }
+                  return { success: true };
+                },
+              };
+              return stmt;
+            },
+          };
+          const env = { LEARNING_DB: mockDb, LEARNING_SESSION_SECRET: secret };
+
+          // Non-enumerating /api/access/status
+          const s1 = await (await onStatus({ request: new Request("https://learning.chinmaydhok.com/api/access/status?email=user@example.com"), env })).json();
+          const s2 = await (await onStatus({ request: new Request("https://learning.chinmaydhok.com/api/access/status?email=nobody@example.com"), env })).json();
+          assert.deepEqual(s1, s2);
+
+          // Login with wrong Content-Type -> 415
+          const badCt = await onLogin({
+            request: new Request("https://learning.chinmaydhok.com/api/auth/login", { method: "POST", body: "a=b" }),
+            env,
+          });
+          assert.equal(badCt.status, 415);
+
+          // Single-use invite login succeeds once, then second attempt fails (401)
+          const l1 = await onLogin({
+            request: new Request("https://learning.chinmaydhok.com/api/auth/login", {
+              method: "POST",
+              headers: { Origin: "https://learning.chinmaydhok.com", "Content-Type": "application/json" },
+              body: JSON.stringify({ email: "user@example.com", secret: invitePlain }),
+            }),
+            env,
+          });
+          assert.equal(l1.status, 200);
+          const l2 = await onLogin({
+            request: new Request("https://learning.chinmaydhok.com/api/auth/login", {
+              method: "POST",
+              headers: { Origin: "https://learning.chinmaydhok.com", "Content-Type": "application/json" },
+              body: JSON.stringify({ email: "user@example.com", secret: invitePlain }),
+            }),
+            env,
+          });
+          assert.equal(l2.status, 401);
+
+          // session_version revocation invalidates previously signed session immediately
+          const tok = await signSessionCookie("user@example.com", "learner", secret, 1);
+          const okAuth = await getAuthenticatedLearner(
+            new Request("https://learning.chinmaydhok.com/api/me", { headers: { Cookie: `__cs_sess=${encodeURIComponent(tok)}` } }),
+            env
+          );
+          assert.equal(okAuth?.email, "user@example.com");
+          learners.get("user@example.com").session_version = 2;
+          const revokedAuth = await getAuthenticatedLearner(
+            new Request("https://learning.chinmaydhok.com/api/me", { headers: { Cookie: `__cs_sess=${encodeURIComponent(tok)}` } }),
+            env
+          );
+          assert.equal(revokedAuth, null);
+
+          console.log("OK: All learning M-08, M-01, and L-01 regression tests passed.");
+
+          // 5. Automated invite email via Resend REST API (mocked fetch, HTML escaped)
+          const { buildLearningInviteEmail, sendLearningInviteEmail } = await import("./functions/_lib/mailer.js");
+          const skippedRes = await sendLearningInviteEmail({}, { name: "User", email: "user@example.com", activeTrack: "all", origin: "https://learning.chinmaydhok.com" });
+          assert.equal(skippedRes.skipped, true);
+          const built = buildLearningInviteEmail({
+            name: "<img src=x onerror=alert(1)>",
+            email: "user@example.com",
+            activeTrack: "isc2-cert",
+            inviteCode: invitePlain,
+            inviteUrl: `https://learning.chinmaydhok.com/access.html#invite=${invitePlain}`,
+            origin: "https://learning.chinmaydhok.com",
+          });
+          assert.ok(!built.html.includes("<img"));
+          assert.ok(built.html.includes("ISC2 9-Cert Study Studio"));
+          let capturedReq = null;
+          const origFetch = globalThis.fetch;
+          globalThis.fetch = async (url, init) => {
+            capturedReq = { url, init, body: JSON.parse(init.body) };
+            return new Response(JSON.stringify({ id: "re_test_456" }), { status: 200, headers: { "Content-Type": "application/json" } });
+          };
+          try {
+            const mailRes = await sendLearningInviteEmail(
+              { RESEND_API_KEY: "re_mock", RESEND_FROM: "Chinmay Dhok <hello@chinmaydhok.com>" },
+              { name: "User", email: "user@example.com", activeTrack: "all", inviteCode: invitePlain, inviteUrl: `https://learning.chinmaydhok.com/access.html#invite=${invitePlain}`, origin: "https://learning.chinmaydhok.com" }
+            );
+            assert.equal(mailRes.sent, true);
+            assert.equal(capturedReq.url, "https://api.resend.com/emails");
+            assert.equal(capturedReq.body.from, "Chinmay Dhok <hello@chinmaydhok.com>");
+            assert.deepEqual(capturedReq.body.to, ["user@example.com"]);
+            assert.ok(capturedReq.init.headers["Idempotency-Key"].startsWith("learning-invite-"));
+          } finally {
+            globalThis.fetch = origFetch;
+          }
+          console.log("OK: Learning mailer tests passed.");
+          JS

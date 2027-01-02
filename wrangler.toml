@@ -1,0 +1,14 @@
+name = "chinmaydhok-learning"
+compatibility_date = "2026-12-29"
+pages_build_output_dir = "."
+
+[vars]
+CF_ACCESS_TEAM_DOMAIN = "chinmaydhok.cloudflareaccess.com"
+CF_ACCESS_AUD = "168d1fc4a861ed872c744c22053ed80a3a433cfe081cdb74d754845040ea85bd"
+RESEND_FROM = "Chinmay Dhok <hello@chinmaydhok.com>"
+RESEND_REPLY_TO = "hello@chinmaydhok.com"
+
+[[d1_databases]]
+binding = "LEARNING_DB"
+database_name = "chinmay-learning-db"
+database_id = "a47a1535-21d2-4c66-8bc8-c984b422844c"
