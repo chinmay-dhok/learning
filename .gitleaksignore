@@ -1,0 +1,7 @@
+# Verified non-sensitive matches on root commit:
+# 1. assets/benefits.js:9   - browser localStorage identifier ("cyberskills_perks_v1")
+# 2. assets/academy.js:135  - curriculum description text ("Bandit/Semgrep")
+# 3. wrangler.toml:7        - public Cloudflare Access audience tag (CF_ACCESS_AUD)
+e071485562c48e9c02fed1fee7ce454b439f727a:assets/benefits.js:generic-api-key:9
+e071485562c48e9c02fed1fee7ce454b439f727a:assets/academy.js:generic-api-key:135
+e071485562c48e9c02fed1fee7ce454b439f727a:wrangler.toml:generic-api-key:7
