@@ -466,13 +466,205 @@ window.initAcademyPage = function (currentPageId) {
   buildSkillsShell(currentPageId);
   if (currentPageId !== "hub") {
     upgradeModuleHero(currentPageId);
+    mountLessonFlowWorkbench(currentPageId);
+    organizeLessonStudio(currentPageId);
   }
   renderFooterNav(currentPageId);
   injectModals();
   initChecklists(currentPageId);
   updateProgressUI();
   renderTimerDigits();
+  window.CS_PORTAL_UX?.enhanceHeaders?.();
 };
+
+function mountLessonFlowWorkbench(currentPageId) {
+  if (!window.CS_FLOW_ENGINE || !window.CS_FLOW_CATALOG || !window.CS_FLOW_CATALOG[currentPageId]) return;
+  if (document.getElementById("cs-lesson-workbench-host")) return;
+  const anchor = document.querySelector(".module-hero");
+  if (!anchor) return;
+  const host = document.createElement("div");
+  host.id = "cs-lesson-workbench-host";
+  anchor.insertAdjacentElement("afterend", host);
+  window.CS_FLOW_ENGINE.mountById(host, currentPageId);
+}
+
+function organizeLessonStudio(currentPageId) {
+  if (document.getElementById("ls-studio-tabs")) return;
+  const main = document.getElementById("main-content");
+  const hero = main?.querySelector(".module-hero");
+  if (!main || !hero) return;
+
+  const wbHost = document.getElementById("cs-lesson-workbench-host");
+  const footerNav = document.getElementById("module-footer-nav");
+
+  // Collect direct content nodes inside <main> after .module-hero (excluding workbench & footer)
+  const nodes = [];
+  let cur = hero.nextElementSibling;
+  while (cur) {
+    const next = cur.nextElementSibling;
+    if (cur !== wbHost && cur !== footerNav && cur.id !== "ls-studio-tabs" && cur.id !== "ls-studio-panes") {
+      nodes.push(cur);
+    }
+    cur = next;
+  }
+  if (!nodes.length) return;
+
+  const buckets = { flow: [], concepts: [], lab: [], check: [] };
+  if (wbHost) buckets.flow.push(wbHost);
+
+  nodes.forEach((node) => {
+    if (node.querySelector(".checklist-card") || node.classList.contains("checklist-card")) {
+      buckets.check.push(node);
+      return;
+    }
+    if (node.classList.contains("time-budget-card")) {
+      const det = document.createElement("details");
+      det.className = "ls-schedule-details";
+      const sum = document.createElement("summary");
+      sum.className = "ls-schedule-summary";
+      const sumTxt = document.createElement("span");
+      sumTxt.textContent = "Study Schedule & Time Breakdown";
+      const sumHint = document.createElement("span");
+      sumHint.className = "ls-schedule-hint";
+      sumHint.textContent = "Expand ▾";
+      sum.append(sumTxt, sumHint);
+      det.append(sum, node);
+      buckets.concepts.push(det);
+      return;
+    }
+    if (node.classList.contains("analogy-box")) {
+      buckets.concepts.push(node);
+      return;
+    }
+    const titleTxt = (node.querySelector(".section-title")?.textContent || "").toLowerCase();
+    const hasVideo = Boolean(node.querySelector(".video-grid"));
+    const hasRepo = Boolean(node.querySelector(".repo-grid"));
+    const isHandsOnLab =
+      hasVideo ||
+      hasRepo ||
+      /\b(antigravity|hands-on lab|mock interview|starter code|authorized labs|lab loop)\b/i.test(titleTxt);
+
+    if (isHandsOnLab) buckets.lab.push(node);
+    else buckets.concepts.push(node);
+  });
+
+  // Add subtle AI Prompts action bar inside the Hands-On Lab stage
+  const aiRow = document.createElement("div");
+  aiRow.className = "ls-ai-quiet-bar";
+  const aiText = document.createElement("span");
+  aiText.textContent = "Practice with Socratic /plan and /grill-me prompts while building this lab.";
+  const aiBtn = document.createElement("button");
+  aiBtn.type = "button";
+  aiBtn.className = "action-btn gs-btn-compact";
+  aiBtn.setAttribute("data-cs-action", "open-prompts");
+  aiBtn.textContent = "Open AI Prompts";
+  aiRow.append(aiText, aiBtn);
+  buckets.lab.push(aiRow);
+
+  const stages = [
+    { id: "flow", num: "1", label: "Interactive Flow", next: "concepts", nextLabel: "Continue to 2. Concepts & Deep Dive →" },
+    { id: "concepts", num: "2", label: "Concepts", next: "lab", nextLabel: "Continue to 3. Videos & Hands-On Lab →" },
+    { id: "lab", num: "3", label: "Videos & Lab", next: "check", nextLabel: "Continue to 4. Mastery Check →" },
+    { id: "check", num: "4", label: "Mastery Check", next: null, nextLabel: null },
+  ].filter((s) => s.id === "check" || buckets[s.id].length > 0);
+
+  const tabBar = document.createElement("nav");
+  tabBar.id = "ls-studio-tabs";
+  tabBar.className = "ls-studio-tabs";
+  tabBar.setAttribute("role", "tablist");
+  tabBar.setAttribute("aria-label", "Lesson learning stages");
+
+  const panesWrap = document.createElement("div");
+  panesWrap.id = "ls-studio-panes";
+  panesWrap.className = "ls-studio-panes";
+
+  const paneEls = {};
+  const tabBtns = {};
+
+  function switchStage(stageId, scrollTop = false) {
+    stages.forEach((s) => {
+      const on = s.id === stageId;
+      if (paneEls[s.id]) paneEls[s.id].hidden = !on;
+      if (tabBtns[s.id]) {
+        tabBtns[s.id].classList.toggle("is-active", on);
+        tabBtns[s.id].setAttribute("aria-selected", String(on));
+      }
+    });
+    if (scrollTop) {
+      tabBar.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  stages.forEach((st) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "ls-stage-tab";
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("data-ls-stage", st.id);
+    const numSpan = document.createElement("span");
+    numSpan.className = "ls-stage-num";
+    numSpan.textContent = st.num;
+    const lblSpan = document.createElement("span");
+    lblSpan.textContent = st.label;
+    const badgeSpan = document.createElement("span");
+    badgeSpan.className = "ls-stage-meta";
+    badgeSpan.id = `ls-stage-meta-${st.id}`;
+    btn.append(numSpan, lblSpan, badgeSpan);
+    btn.addEventListener("click", () => switchStage(st.id, false));
+    tabBtns[st.id] = btn;
+    tabBar.appendChild(btn);
+
+    const pane = document.createElement("div");
+    pane.className = "ls-stage-pane";
+    pane.id = `ls-pane-${st.id}`;
+    buckets[st.id].forEach((n) => pane.appendChild(n));
+
+    if (st.next && paneEls) {
+      const nudge = document.createElement("div");
+      nudge.className = "ls-stage-nudge";
+      const nextBtn = document.createElement("button");
+      nextBtn.type = "button";
+      nextBtn.className = "action-btn primary";
+      nextBtn.textContent = st.nextLabel;
+      nextBtn.addEventListener("click", () => switchStage(st.next, true));
+      nudge.appendChild(nextBtn);
+      pane.appendChild(nudge);
+    }
+
+    if (st.id === "check" && footerNav) {
+      pane.appendChild(footerNav);
+    }
+
+    paneEls[st.id] = pane;
+    panesWrap.appendChild(pane);
+  });
+
+  hero.insertAdjacentElement("afterend", tabBar);
+  tabBar.insertAdjacentElement("afterend", panesWrap);
+
+  // Default to Interactive Flow (or Concepts if no flow exists)
+  switchStage(stages[0].id, false);
+  window.switchLessonStage = switchStage;
+
+  // Keep stage progress badges updated live
+  const refreshStageBadges = () => {
+    const flowMap = window.CS_FLOW_ENGINE?.readProgressMap?.() || {};
+    const visited = Array.isArray(flowMap[currentPageId]) ? flowMap[currentPageId].length : 0;
+    const totalFlow = window.CS_FLOW_SUMMARIES?.[currentPageId]?.steps?.length || 0;
+    const fMeta = document.getElementById("ls-stage-meta-flow");
+    if (fMeta && totalFlow) fMeta.textContent = visited >= totalFlow ? "✓" : `${visited}/${totalFlow}`;
+
+    const boxes = [...document.querySelectorAll(".mastery-cb")];
+    const doneBox = boxes.filter((b) => b.checked).length;
+    const cMeta = document.getElementById("ls-stage-meta-check");
+    if (cMeta && boxes.length) cMeta.textContent = doneBox >= boxes.length ? "✓" : `${doneBox}/${boxes.length}`;
+  };
+  window.addEventListener("cs-flow-progress", refreshStageBadges);
+  document.addEventListener("change", (e) => {
+    if (e.target instanceof Element && e.target.classList.contains("mastery-cb")) refreshStageBadges();
+  });
+  setTimeout(refreshStageBadges, 60);
+}
 
 function buildSkillsShell(currentPageId) {
   if (document.getElementById("gs-global-header")) return;
@@ -496,14 +688,12 @@ function buildSkillsShell(currentPageId) {
     </button>
 
     <div class="gs-header-right">
-      <div class="gs-stat-pill" title="Experience points earned from labs, courses & checkpoints">
+      <div class="gs-stat-pill gs-stat-merged" title="XP earned & active study days this week">
         <span class="material-symbols-outlined gs-ico-star" aria-hidden="true">star</span>
         <span id="hdr-xp-val">0</span>
-      </div>
-
-      <div class="gs-stat-pill hide-xs" title="Active study days this week">
-        <span class="material-symbols-outlined gs-ico-fire" aria-hidden="true">local_fire_department</span>
-        <span id="hdr-streak-val">0</span>
+        <span class="gs-stat-sep hide-xs" aria-hidden="true">·</span>
+        <span class="material-symbols-outlined gs-ico-fire hide-xs" aria-hidden="true">local_fire_department</span>
+        <span id="hdr-streak-val" class="hide-xs">0</span>
       </div>
 
       ${currentPageId !== "hub" ? `
@@ -886,18 +1076,6 @@ function upgradeModuleHero(currentPageId) {
     `);
     hero.appendChild(bar);
   }
-
-  // Add Soft Sparkle AI Support Notice underneath Hero
-  const notice = document.createElement("div");
-  notice.className = "gs-ai-notice";
-  setSafeHtml(notice, `
-    <div class="gs-ai-copy">
-      <span class="material-symbols-outlined gs-ico-ai" aria-hidden="true">auto_awesome</span>
-      <span>This module includes interactive simulators and active AI prompts (<code>/plan</code> &amp; <code>/grill-me</code>) to accelerate hands-on mastery.</span>
-    </div>
-    <button class="action-btn gs-btn-compact" data-cs-action="open-prompts" type="button">Open Prompts</button>
-  `);
-  hero.insertAdjacentElement("afterend", notice);
 }
 
 function renderFooterNav(currentPageId) {
@@ -1240,7 +1418,10 @@ document.addEventListener("click", (e) => {
   const actEl = t.closest("[data-cs-action]");
   if (actEl) {
     const act = actEl.getAttribute("data-cs-action");
-    if (act === "open-glossary") window.openGlossaryModal();
+    if (act === "open-glossary") {
+      if (window.CS_PORTAL_UX?.openSearch) window.CS_PORTAL_UX.openSearch();
+      else window.openGlossaryModal();
+    }
     else if (act === "close-glossary") window.closeGlossaryModal();
     else if (act === "open-prompts") window.openPromptModal();
     else if (act === "close-prompts") window.closePromptModal();

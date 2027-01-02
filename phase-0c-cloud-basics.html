@@ -1,11 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
  <meta charset="UTF-8" />
- <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0b0d" />
  <title>Phase 0C: Cloud Basics (IAM, VPC &amp; Shared Responsibility) — Cybersecurity Skills</title>
  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <link rel="stylesheet" href="./assets/styles.css?v=13" />
+  <link rel="stylesheet" href="./assets/styles.css?v=16" />
+  <link rel="stylesheet" href="./assets/flow-workbench.css?v=2" />
+  <link rel="stylesheet" href="./assets/portal-ux.css?v=4" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600&family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=Google+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0..1,0&display=swap">
@@ -32,20 +35,20 @@
 
  <!-- TIME BUDGET -->
  <section class="time-budget-card">
- <div class="time-budget-head"><strong class="outfit" style="font-size:16.5px;">Week 3 Study Plan (6.5 Hours Total)</strong>
+ <div class="time-budget-head"><strong class="outfit ls-tb-title">Week 3 Study Plan (6.5 Hours Total)</strong>
  <span class="badge badge-cyan">3 Sessions · Zero Cloud Credit Card Required</span>
  </div>
- <div class="time-seg-bar"><div class="time-seg" style="width:36%;background:linear-gradient(90deg,#2563eb,#38bdf8);">Session 1 · Videos + GCP Vault (2h 20m)</div>
- <div class="time-seg" style="width:41%;background:linear-gradient(90deg,#059669,#34d399);">Session 2 · Offline IAM &amp; VPC Lab (2h 40m)</div>
- <div class="time-seg" style="width:23%;background:linear-gradient(90deg,#7c3aed,#c084fc);">Session 3 · Phase 0 Gate (1h 30m)</div>
+ <div class="time-seg-bar"><div class="time-seg ls-w-36 ls-seg-blue">Session 1 · Videos + GCP Vault (2h 20m)</div>
+ <div class="time-seg ls-w-41 ls-seg-green">Session 2 · Offline IAM &amp; VPC Lab (2h 40m)</div>
+ <div class="time-seg ls-w-23 ls-seg-purple">Session 3 · Phase 0 Gate (1h 30m)</div>
  </div>
- <div class="time-grid"><div class="time-slot"><strong style="color:var(--brand)">Session 1 · Cloud Primitives (2h 20m)</strong>
+ <div class="time-grid"><div class="time-slot"><strong class="ls-text-brand">Session 1 · Cloud Primitives (2h 20m)</strong>
  <span>• Watch IaaS/PaaS/SaaS, Cloud IAM &amp; VPC tutorials (<code>50m</code>)<br/>• Read 4 official Cloud Architecture &amp; IAM/VPC guides below (<code>60m</code>)<br/>• Sketch a 2-tier VPC trust boundary diagram (<code>30m</code>)</span>
  </div>
- <div class="time-slot"><strong style="color:var(--emerald)">Session 2 · Antigravity Lab 0C (2h 40m)</strong>
+ <div class="time-slot"><strong class="ls-text-emerald">Session 2 · Antigravity Lab 0C (2h 40m)</strong>
  <span>• Audit 3 IAM JSON policies for wildcards (<code>1h 10m</code>)<br/>• Audit a 2-tier VPC &amp; Security Group spec for <code>0.0.0.0/0</code> port risks (<code>1h 30m</code>)</span>
  </div>
- <div class="time-slot"><strong style="color:var(--purple)">Session 3 · Phase 0 Readiness Gate (1h 30m)</strong>
+ <div class="time-slot"><strong class="ls-text-purple">Session 3 · Phase 0 Readiness Gate (1h 30m)</strong>
  <span>• Pass all 3 Phase 0 Readiness Gate checks + run <code>/grill-me</code> across Git, Pytest, and Cloud IAM before starting Track 1!</span>
  </div>
  </div>
@@ -99,7 +102,7 @@
  <section class="section-block">
  <div class="section-title">2. The Three Cloud Security Primitives</div>
  <div class="grid-3"><div class="card"><span class="badge badge-cyan">1 · Compute &amp; Storage</span>
- <h3 style="margin-top:8px;">Where Code &amp; Data Live</h3>
+ <h3 class="ls-mt-8">Where Code &amp; Data Live</h3>
  <ul>
  <li><strong>Compute Spectrum:</strong> VMs (full OS to patch) → Containers (Docker images) → Serverless Functions (event-driven, ephemeral).</li>
  <li><strong>Storage Types:</strong> Object buckets (<code>S3 / GCS / Azure Blob</code>) for files &amp; backups; Block disks for VMs; Managed SQL/NoSQL databases.</li>
@@ -108,7 +111,7 @@
  </div>
 
  <div class="card"><span class="badge badge-purple">2 · Cloud Networking</span>
- <h3 style="margin-top:8px;">VPC, Subnets &amp; Ports</h3>
+ <h3 class="ls-mt-8">VPC, Subnets &amp; Ports</h3>
  <ul>
  <li><strong>VPC &amp; Trust Boundaries:</strong> Split your Virtual Private Cloud into a <strong>Public Subnet</strong> (load balancer only) and a <strong>Private Subnet</strong> (databases &amp; internal APIs—no public IP!).</li>
  <li><strong>CIDR Notation:</strong> <code>10.0.0.0/16</code> = internal private range; <code>0.0.0.0/0</code> = <strong>every IP address on the entire internet!</strong></li>
@@ -117,7 +120,7 @@
  </div>
 
  <div class="card"><span class="badge badge-amber">3 · IAM (Identity)</span>
- <h3 style="margin-top:8px;">Identity Is the New Perimeter</h3>
+ <h3 class="ls-mt-8">Identity Is the New Perimeter</h3>
  <ul>
  <li><strong>Principals:</strong> Human Users (with SSO + phishing-resistant MFA) vs. Workload Service Accounts / IAM Roles.</li>
  <li><strong>JSON Policy Anatomy:</strong> <code>Effect</code> (Allow/Deny) + <code>Action</code> (e.g. <code>s3:GetObject</code>) + <code>Resource</code> (exact bucket ARN).</li>
@@ -192,20 +195,20 @@
  <div class="section-title">5. Official Cloud Security Deep-Dives + GitHub References</div>
  <p class="section-sub">Click any guide below to explore official Cloud Shared Responsibility, IAM, VPC, and Firewall architecture docs:</p>
 
- <div class="grid-2" style="margin-bottom:16px;"><a class="pdf-vault-item" href="https://cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate" target="_blank" rel="noopener noreferrer">
- <div><strong class="outfit">Shared Responsibility &amp; Shared Fate in Cloud</strong><div style="font-size:12.5px;color:var(--muted);">Google Cloud Architecture Framework · 10 min read</div></div>
+ <div class="grid-2 ls-mb-16"><a class="pdf-vault-item" href="https://cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate" target="_blank" rel="noopener noreferrer">
+ <div><strong class="outfit">Shared Responsibility &amp; Shared Fate in Cloud</strong><div class="ls-muted-125">Google Cloud Architecture Framework · 10 min read</div></div>
  <span class="badge badge-purple">Cloud Docs ↗</span>
  </a>
  <a class="pdf-vault-item" href="https://cloud.google.com/iam/docs/overview" target="_blank" rel="noopener noreferrer">
- <div><strong class="outfit">Cloud IAM Overview (Principals, Roles &amp; Policies)</strong><div style="font-size:12.5px;color:var(--muted);">Official IAM Documentation · 10 min read</div></div>
+ <div><strong class="outfit">Cloud IAM Overview (Principals, Roles &amp; Policies)</strong><div class="ls-muted-125">Official IAM Documentation · 10 min read</div></div>
  <span class="badge badge-purple">Cloud Docs ↗</span>
  </a>
  <a class="pdf-vault-item" href="https://cloud.google.com/vpc/docs/vpc" target="_blank" rel="noopener noreferrer">
- <div><strong class="outfit">Virtual Private Cloud (VPC) &amp; Subnet Design</strong><div style="font-size:12.5px;color:var(--muted);">Official VPC Networking Guide · 12 min read</div></div>
+ <div><strong class="outfit">Virtual Private Cloud (VPC) &amp; Subnet Design</strong><div class="ls-muted-125">Official VPC Networking Guide · 12 min read</div></div>
  <span class="badge badge-purple">Cloud Docs ↗</span>
  </a>
  <a class="pdf-vault-item" href="https://cloud.google.com/vpc/docs/firewalls" target="_blank" rel="noopener noreferrer">
- <div><strong class="outfit">Trust Boundaries &amp; VPC Firewall Rules</strong><div style="font-size:12.5px;color:var(--muted);">Official Network Security Guide · 12 min read</div></div>
+ <div><strong class="outfit">Trust Boundaries &amp; VPC Firewall Rules</strong><div class="ls-muted-125">Official Network Security Guide · 12 min read</div></div>
  <span class="badge badge-purple">Cloud Docs ↗</span>
  </a>
  </div>
@@ -224,7 +227,7 @@
  </section>
 
  <!-- PHASE 0 READINESS GATE -->
- <div class="info-box"><strong class="outfit" style="font-size:16px;color:var(--text);">Phase 0 Readiness Gate (Before Starting Tracks 1–4):</strong><br/>
+ <div class="info-box"><strong class="outfit ls-fs-16-text">Phase 0 Readiness Gate (Before Starting Tracks 1–4):</strong><br/>
  You are 100% ready to advance into Cybersecurity Tracks 1–4 when you can:
  <strong>(1)</strong> commit and review a PR diff without leaking secrets,
  <strong>(2)</strong> run and interpret automated unit &amp; negative tests on a small HTTP API, and
@@ -233,8 +236,8 @@
 
  <!-- MASTERY CHECKLIST -->
  <section class="section-block">
- <div class="checklist-card"><div class="section-title" style="margin-bottom:6px;">Phase 0C Mastery Checklist</div>
- <p class="section-sub" style="margin-bottom:12px;">Tick all 4 boxes to graduate Phase 0 and unlock Track 1: Application Security!</p>
+ <div class="checklist-card"><div class="section-title ls-mb-6">Phase 0C Mastery Checklist</div>
+ <p class="section-sub ls-mb-12">Tick all 4 boxes to graduate Phase 0 and unlock Track 1: Application Security!</p>
 
  <label class="check-row">
  <input type="checkbox" class="mastery-cb" data-check-id="p0c_1" />
@@ -260,8 +263,11 @@
  </div>
 </div>
 
-<script src="./assets/cloud-sync.js?v=1"></script>
-<script src="./assets/academy.js?v=8"></script>
+<script src="./assets/cloud-sync.js?v=5"></script>
+<script src="./assets/flow-data.js?v=1"></script>
+<script src="./assets/flow-workbench.js?v=2"></script>
+<script src="./assets/academy.js?v=14"></script>
+<script src="./assets/portal-ux.js?v=2"></script>
 
   <script src="assets/lessons/delegate.js?v=2" defer></script>
   <script src="assets/lessons/phase-0c-cloud-basics.js?v=2" defer></script>

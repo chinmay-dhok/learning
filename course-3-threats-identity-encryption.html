@@ -1,11 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0b0d" />
   <title>Course 3: Identity, Zero Trust, Containers &amp; Encryption — CyberSkills</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <link rel="stylesheet" href="./assets/styles.css?v=13" />
+  <link rel="stylesheet" href="./assets/styles.css?v=16" />
+  <link rel="stylesheet" href="./assets/flow-workbench.css?v=2" />
+  <link rel="stylesheet" href="./assets/portal-ux.css?v=4" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600&family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=Google+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0..1,0&display=swap">
@@ -34,7 +37,7 @@
     <!-- MODULE 1: CIA, AAA, IAM ROLES & MFA BYPASS CASE STUDY -->
     <section class="section-block">
       <div class="section-title">1. CIA Triad, AAA, Predefined IAM Roles &amp; Access Control Failures</div>
-      <div class="grid-2" style="margin-bottom:16px;">
+      <div class="grid-2 ls-mb-16">
         <div class="card">
           <h3>Basic vs. Predefined vs. Custom IAM Roles</h3>
           <ul>
@@ -68,33 +71,33 @@
       <div class="section-title">2. Ephemerality, Immutability, Rehydration &amp; Container Hardening</div>
       <p class="section-sub">Cloud-native workloads treat servers like disposable cattle, not hand-crafted pets:</p>
 
-      <div class="grid-3" style="margin-bottom:18px;">
+      <div class="grid-3 ls-mb-18">
         <div class="card">
           <span class="badge badge-cyan">Immutability</span>
-          <h3 style="margin-top:8px;">Zero Live Changes</h3>
+          <h3 class="ls-mt-8">Zero Live Changes</h3>
           <p>Once a container or VM boots in production, nobody SSHes in to install packages. Any manual change is blocked to prevent configuration drift and hidden backdoors.</p>
         </div>
         <div class="card">
           <span class="badge badge-emerald">Ephemerality &amp; TTL</span>
-          <h3 style="margin-top:8px;">Short-Lived Lifespans</h3>
+          <h3 class="ls-mt-8">Short-Lived Lifespans</h3>
           <p>Workloads, credentials, and temp files carry strict Time-To-Live (TTL) policies—evicting stealthy attackers who rely on long-lived persistence on a single host.</p>
         </div>
         <div class="card">
           <span class="badge badge-purple">Rehydration</span>
-          <h3 style="margin-top:8px;">Patch by Replacement</h3>
+          <h3 class="ls-mt-8">Patch by Replacement</h3>
           <p>To patch an OS CVE, CI builds a clean, scanned golden image and replaces running instances on a rolling schedule (e.g. every 7–14 days).</p>
         </div>
       </div>
 
       <!-- INTERACTIVE CONTAINER AUDIT EXEMPLAR -->
       <div class="playground-box">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-          <strong class="outfit" style="font-size:16.5px;">Worked Activity Exemplar: Auditing an Insecure Container Spec</strong>
+        <div class="ls-flex-between ls-mb-12">
+          <strong class="outfit ls-tb-title">Worked Activity Exemplar: Auditing an Insecure Container Spec</strong>
           <span class="badge badge-rose">4 Critical Dockerfile Flaws Fixed</span>
         </div>
         <div class="grid-2">
-          <div class="code-wrap" style="margin:0;border-color:var(--g-red);">
-            <div class="code-header"><span style="color:#f28b82">INSECURE DOCKERFILE (4 VIOLATIONS)</span></div>
+          <div class="code-wrap ls-m0 ls-border-red">
+            <div class="code-header"><span class="ls-text-danger">INSECURE DOCKERFILE (4 VIOLATIONS)</span></div>
             <pre class="code-body">FROM python:latest              # 1. Unpinned mutable tag!
 WORKDIR /app
 COPY . .                        # 2. Copies .env &amp; .git into image!
@@ -102,8 +105,8 @@ ENV DB_PASS="ProdSecret99!"     # 3. Plaintext secret baked in layer!
 # 4. No USER directive -&gt; runs as UID 0 (root) inside container!
 CMD ["python", "server.py"]</pre>
           </div>
-          <div class="code-wrap" style="margin:0;border-color:var(--g-green);">
-            <div class="code-header"><span style="color:#81c995">HARDENED PRODUCTION DOCKERFILE</span></div>
+          <div class="code-wrap ls-m0 ls-border-green">
+            <div class="code-header"><span class="ls-text-safe">HARDENED PRODUCTION DOCKERFILE</span></div>
             <pre class="code-body">FROM python:3.12.7-slim@sha256:9c2d...  # 1. Minimal slim + pinned SHA!
 WORKDIR /app
 COPY requirements.txt .
@@ -145,7 +148,7 @@ CMD ["python", "-m", "app.server"]</pre>
     <!-- VIDEOS & REPOS -->
     <section class="section-block">
       <div class="section-title">4. Curated Video Lessons &amp; Cloud Hardening Repositories</div>
-      <div class="video-grid" style="margin-bottom:18px;">
+      <div class="video-grid ls-mb-18">
         <div class="video-card">
           <div class="video-stage">
             <div class="video-poster" data-onclick="playYouTube" data-onclick-args='["xQClVtAECdg", "__THIS__"]'>
@@ -196,8 +199,8 @@ CMD ["python", "-m", "app.server"]</pre>
     <!-- CHECKLIST -->
     <section class="section-block">
       <div class="checklist-card">
-        <div class="section-title" style="margin-bottom:6px;">Course 3 Verification Checkpoints (+250 XP)</div>
-        <p class="section-sub" style="margin-bottom:12px;">Confirm mastery of identity controls, container immutability, and data protection:</p>
+        <div class="section-title ls-mb-6">Course 3 Verification Checkpoints (+250 XP)</div>
+        <p class="section-sub ls-mb-12">Confirm mastery of identity controls, container immutability, and data protection:</p>
 
         <label class="check-row"><input type="checkbox" class="mastery-cb" data-check-id="c3_1" /><span class="check-text">Explain why Predefined IAM roles (<code>networkAdmin</code> vs <code>securityAdmin</code>) and Service-Account-targeted firewalls beat broad Basic roles.</span></label>
         <label class="check-row"><input type="checkbox" class="mastery-cb" data-check-id="c3_2" /><span class="check-text">Explain how leaving a single-factor recovery channel active defeats MFA—and how Context-Aware Zero Trust mitigates credential theft.</span></label>
@@ -211,8 +214,11 @@ CMD ["python", "-m", "app.server"]</pre>
   </main>
 </div>
 
-<script src="./assets/cloud-sync.js?v=1"></script>
-<script src="./assets/academy.js?v=8"></script>
+<script src="./assets/cloud-sync.js?v=5"></script>
+<script src="./assets/flow-data.js?v=1"></script>
+<script src="./assets/flow-workbench.js?v=2"></script>
+<script src="./assets/academy.js?v=14"></script>
+<script src="./assets/portal-ux.js?v=2"></script>
 
   <script src="assets/lessons/delegate.js?v=2" defer></script>
   <script src="assets/lessons/course-3-threats-identity-encryption.js?v=2" defer></script>

@@ -666,4 +666,27 @@ document.addEventListener("DOMContentLoaded", () => {
       syncChecklist();
     }
   });
+
+  let deFlowMounted = false;
+  function switchDeView(view) {
+    const flowEl = document.getElementById("de-medallion-workbench");
+    const modEl = document.getElementById("module-container");
+    if (flowEl) flowEl.hidden = view !== "flow";
+    if (modEl) modEl.hidden = view === "flow";
+    document.querySelectorAll("[data-de-view]").forEach((btn) => {
+      const on = btn.getAttribute("data-de-view") === view;
+      btn.classList.toggle("is-active", on);
+      btn.setAttribute("aria-selected", String(on));
+    });
+    if (view === "flow" && !deFlowMounted) {
+      deFlowMounted = true;
+      window.CS_FLOW_ENGINE?.mountById?.("de-medallion-workbench", "dataskills-medallion");
+    }
+  }
+  document.querySelectorAll("[data-de-view]").forEach((btn) => {
+    btn.addEventListener("click", () => switchDeView(btn.getAttribute("data-de-view")));
+  });
+  if (String(window.location.hash || "").includes("flow=de-medallion")) {
+    switchDeView("flow");
+  }
 });

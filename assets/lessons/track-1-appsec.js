@@ -66,17 +66,22 @@ def fetch_avatar(image_url: str):
  }
  ];
 
+ function formatInlineCode(str) {
+ const escaped = String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+ return escaped.replace(/`([^`]+)`/g, "<code>$1</code>");
+ }
+
  function showVulnDiff(idx, btn) {
  document.querySelectorAll(".playground-box .tab-btn").forEach(b => b.classList.remove("active"));
  if (btn) btn.classList.add("active");
  const v = VULN_DIFFS[idx];
  window.setLessonHtml(document.getElementById("appsec-diff-viewer"), `
- <h3 style="margin-bottom:6px;">${v.title}</h3>
- <p style="font-size:14px;color:var(--text-secondary);margin-bottom:12px;">${v.why}</p>
- <div class="grid-2"><div class="code-wrap" style="margin:0;border-color:var(--g-red);"><div class="code-header"><span style="color:var(--rose)">VULNERABLE IMPLEMENTATION</span></div>
+ <h3 class="ls-mb-6">${v.title}</h3>
+ <p class="ls-mb-12">${formatInlineCode(v.why)}</p>
+ <div class="grid-2"><div class="code-wrap ls-m0 ls-border-red"><div class="code-header"><span class="ls-text-rose">VULNERABLE IMPLEMENTATION</span></div>
  <pre class="code-body">${v.bad.replace(/</g, "&lt;")}</pre>
  </div>
- <div class="code-wrap" style="margin:0;border-color:var(--g-green);"><div class="code-header"><span style="color:var(--emerald)">REMEDIATED IMPLEMENTATION</span></div>
+ <div class="code-wrap ls-m0 ls-border-green"><div class="code-header"><span class="ls-text-emerald">REMEDIATED IMPLEMENTATION</span></div>
  <pre class="code-body">${v.good.replace(/</g, "&lt;")}</pre>
  </div>
  </div>

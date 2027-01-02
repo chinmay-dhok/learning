@@ -1061,5 +1061,8 @@
   applyTheme();
   renderHeroAndKPIs();
   populateQuizDomainSelect();
-  switchView(gState.view || "overview", false);
+  const hashInit = String(window.location.hash || "");
+  const initialView = hashInit.includes("flow=isc2-") ? "labs" : (gState.view || "overview");
+  switchView(initialView, false);
+  window.CS_FLOW_ENGINE?.mountById?.("isc2-protocol-workbench", "isc2-protocols");
 })();

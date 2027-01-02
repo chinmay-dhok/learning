@@ -14,6 +14,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600&family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&display=swap">
   <link rel="stylesheet" href="./awareness.css?v=3">
   <link rel="stylesheet" href="../assets/eco-nav.css?v=2">
+  <link rel="stylesheet" href="../assets/flow-workbench.css?v=2">
+  <link rel="stylesheet" href="../assets/portal-ux.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -28,6 +30,7 @@
         <div class="aw-hero-right">
           <nav class="aw-jump-nav" aria-label="Lab sections">
             <a class="aw-jump-pill" href="#aw-stage">24 Scenarios</a>
+            <a class="aw-jump-pill" href="#aw-flows-section">Attack Flows</a>
             <a class="aw-jump-pill" href="#aw-videos-section">6 Video Briefings</a>
             <a class="aw-jump-pill" href="#aw-artifacts-section">4 Field Artifacts</a>
           </nav>
@@ -69,6 +72,17 @@
       <div id="aw-list-view" hidden></div>
     </section>
 
+    <section class="aw-section" id="aw-flows-section" aria-labelledby="aw-flows-heading">
+      <div class="aw-section-head">
+        <div>
+          <p class="aw-kicker">INTERACTIVE ATTACK ANATOMY</p>
+          <h2 class="aw-section-title" id="aw-flows-heading">Step Through Real Phishing &amp; BEC Kill Chains</h2>
+          <p class="aw-section-sub">Switch between vulnerable and defended flows, press Play or Step, and click any event row to inspect forged headers, session cookies, and FIDO2 origin checks.</p>
+        </div>
+      </div>
+      <div id="awareness-flow-workbench"></div>
+    </section>
+
     <section class="aw-section" id="aw-videos-section" aria-labelledby="aw-videos-heading">
       <div class="aw-section-head">
         <div>
@@ -102,8 +116,11 @@
     </footer>
   </main>
 
-  <script src="../assets/cloud-sync.js?v=2"></script>
-  <script src="./awareness.js?v=4" defer></script>
+  <script src="../assets/cloud-sync.js?v=5"></script>
+  <script src="../assets/flow-data.js?v=1"></script>
+  <script src="../assets/flow-workbench.js?v=2"></script>
+  <script src="./awareness.js?v=5" defer></script>
   <script src="../assets/eco-nav.js?v=2" defer></script>
+  <script src="../assets/portal-ux.js?v=2" defer></script>
 </body>
 </html>

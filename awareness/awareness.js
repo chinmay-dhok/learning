@@ -1351,4 +1351,5 @@ Never paste into unapproved consumer AI chats:
   render();
   renderVideos();
   renderArtifacts();
+  window.CS_FLOW_ENGINE?.mountById?.('awareness-flow-workbench', 'awareness-anatomy');
 })();

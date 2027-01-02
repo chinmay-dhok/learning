@@ -1,11 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
  <meta charset="UTF-8" />
- <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0b0d" />
  <title>Phase 0B: Coding &amp; Testing Basics — Cybersecurity Skills</title>
  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <link rel="stylesheet" href="./assets/styles.css?v=13" />
+  <link rel="stylesheet" href="./assets/styles.css?v=16" />
+  <link rel="stylesheet" href="./assets/flow-workbench.css?v=2" />
+  <link rel="stylesheet" href="./assets/portal-ux.css?v=4" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600&family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=Google+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0..1,0&display=swap">
@@ -33,20 +36,20 @@
 
  <!-- TIME BUDGET -->
  <section class="time-budget-card">
- <div class="time-budget-head"><strong class="outfit" style="font-size:16.5px;">Week 2 Study Plan (6.5 Hours Total)</strong>
+ <div class="time-budget-head"><strong class="outfit ls-tb-title">Week 2 Study Plan (6.5 Hours Total)</strong>
  <span class="badge badge-cyan">3 Sessions · Zero Prior API Experience Needed</span>
  </div>
- <div class="time-seg-bar"><div class="time-seg" style="width:34%;background:linear-gradient(90deg,#2563eb,#38bdf8);">Session 1 · HTTP, FastAPI &amp; Pytest (2h 15m)</div>
- <div class="time-seg" style="width:43%;background:linear-gradient(90deg,#059669,#34d399);">Session 2 · Build &amp; Break API Lab (2h 45m)</div>
- <div class="time-seg" style="width:23%;background:linear-gradient(90deg,#7c3aed,#c084fc);">Session 3 · Negative Test Quiz (1h 30m)</div>
+ <div class="time-seg-bar"><div class="time-seg ls-w-34 ls-seg-blue">Session 1 · HTTP, FastAPI &amp; Pytest (2h 15m)</div>
+ <div class="time-seg ls-w-43 ls-seg-green">Session 2 · Build &amp; Break API Lab (2h 45m)</div>
+ <div class="time-seg ls-w-23 ls-seg-purple">Session 3 · Negative Test Quiz (1h 30m)</div>
  </div>
- <div class="time-grid"><div class="time-slot"><strong style="color:var(--brand)">Session 1 · Watch &amp; Trace (2h 15m)</strong>
+ <div class="time-grid"><div class="time-slot"><strong class="ls-text-brand">Session 1 · Watch &amp; Trace (2h 15m)</strong>
  <span>• Traversy HTTP Crash Course (<code>35m</code>)<br/>• Pixegami Build a FastAPI API in 15m (<code>18m</code>)<br/>• Tech With Tim Pytest Tutorial (<code>32m</code>)<br/>• Practice Data Flow &amp; Stack Trace reading (<code>50m</code>)</span>
  </div>
- <div class="time-slot"><strong style="color:var(--emerald)">Session 2 · Antigravity Lab 0B (2h 45m)</strong>
+ <div class="time-slot"><strong class="ls-text-emerald">Session 2 · Antigravity Lab 0B (2h 45m)</strong>
  <span>• Build 50-line FastAPI user-lookup API (<code>1h</code>)<br/>• Write 4 <code>pytest</code> cases: <code>200</code>, <code>404</code>, <code>400/422</code>, <code>401</code> (<code>1h</code>)<br/>• Break auth check intentionally &amp; watch CI fail (<code>45m</code>)</span>
  </div>
- <div class="time-slot"><strong style="color:var(--purple)">Session 3 · Recall &amp; Grill (1h 30m)</strong>
+ <div class="time-slot"><strong class="ls-text-purple">Session 3 · Recall &amp; Grill (1h 30m)</strong>
  <span>• Add 2 extra negative edge-case tests (<code>40m</code>)<br/>• Run <code>/grill-me</code> on Unit vs Integration tests &amp; HTTP status codes (<code>50m</code>)</span>
  </div>
  </div>
@@ -91,7 +94,7 @@
  <div class="section-title">2. Live HTTP Data-Flow &amp; Negative Pytest Simulator</div>
  <p class="section-sub">Select any of the 4 Lab 0B test cases below and click <strong>Run request &amp; pytest check</strong> to trace how FastAPI handles happy-path vs. hostile inputs!</p>
 
- <div class="playground-box"><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;"><select id="p0b-scenario" class="sim-select" aria-label="Select FastAPI negative-testing scenario" style="flex:1;min-width:260px;" data-onchange="previewApiCase" data-onchange-args='[]'>
+ <div class="playground-box"><div class="ls-flex-row ls-mb-14"><select id="p0b-scenario" class="sim-select ls-flex-1" aria-label="Select FastAPI negative-testing scenario" data-onchange="previewApiCase" data-onchange-args='[]'>
  <option value="ok_200">Test 1 (Happy Path): GET /users/101 with valid X-API-Key → Expect 200 OK</option>
  <option value="missing_404">Test 2 (Missing ID): GET /users/999 with valid X-API-Key → Expect 404 Not Found</option>
  <option value="bad_400">Test 3 (Negative Input): GET /users/-5 or /users/DROP_TABLE → Expect 400 Bad Request</option>
@@ -100,16 +103,16 @@
  <button class="action-btn primary" data-onclick="executeApiCase" data-onclick-args='[]'>Run request &amp; pytest check</button>
  </div>
 
- <div class="grid-4" id="p0b-hops" style="margin-bottom:14px;"><div class="card" id="p0b-h1" style="padding:12px;text-align:center;"><strong>1. HTTP Request</strong><br/><span style="font-size:12px;color:var(--muted)">Headers + URL Param</span></div>
- <div class="card" id="p0b-h2" style="padding:12px;text-align:center;"><strong>2. Auth Guard</strong><br/><span style="font-size:12px;color:var(--muted)">Check X-API-Key</span></div>
- <div class="card" id="p0b-h3" style="padding:12px;text-align:center;"><strong>3. Input Validator</strong><br/><span style="font-size:12px;color:var(--muted)">Positive Int ID?</span></div>
- <div class="card" id="p0b-h4" style="padding:12px;text-align:center;"><strong>4. Lookup &amp; Output</strong><br/><span style="font-size:12px;color:var(--muted)">Safe Dict JSON</span></div>
+ <div class="grid-4 ls-mb-14" id="p0b-hops"><div class="card ls-card-hop" id="p0b-h1"><strong>1. HTTP Request</strong><br/><span class="ls-hop-sub">Headers + URL Param</span></div>
+ <div class="card ls-card-hop" id="p0b-h2"><strong>2. Auth Guard</strong><br/><span class="ls-hop-sub">Check X-API-Key</span></div>
+ <div class="card ls-card-hop" id="p0b-h3"><strong>3. Input Validator</strong><br/><span class="ls-hop-sub">Positive Int ID?</span></div>
+ <div class="card ls-card-hop" id="p0b-h4"><strong>4. Lookup &amp; Output</strong><br/><span class="ls-hop-sub">Safe Dict JSON</span></div>
  </div>
 
- <div class="grid-2"><div class="code-wrap" style="margin:0;"><div class="code-header"><span>INCOMING HTTP REQUEST &amp; PYTEST ASSERTION</span></div>
+ <div class="grid-2"><div class="code-wrap ls-m0"><div class="code-header"><span>INCOMING HTTP REQUEST &amp; PYTEST ASSERTION</span></div>
  <pre class="code-body" id="p0b-req-box"></pre>
  </div>
- <div class="code-wrap" style="margin:0;"><div class="code-header"><span>SERVER JSON RESPONSE</span><span id="p0b-status-badge" class="badge badge-cyan">Ready</span></div>
+ <div class="code-wrap ls-m0"><div class="code-header"><span>SERVER JSON RESPONSE</span><span id="p0b-status-badge" class="badge badge-cyan">Ready</span></div>
  <pre class="code-body" id="p0b-resp-box">// Click "Run request & pytest check" above!</pre>
  </div>
  </div>
@@ -188,9 +191,9 @@
  <section class="section-block">
  <div class="section-title">5. Antigravity Hands-On Lab 0B (Complete Starter Code · ~2 Hours)</div>
  <div class="card"><h3>Build the 50-Line User-Lookup API + 4 Security &amp; Functional Tests</h3>
- <p style="margin-bottom:12px;">Create a new folder <code>phase-0b-api-lab</code> inside a Python virtual environment (<code>python3 -m venv .venv &amp;&amp; source .venv/bin/activate &amp;&amp; pip install fastapi httpx pytest uvicorn</code>), save these two files, and run <code>pytest -v</code>:</p>
+ <p class="ls-mb-12">Create a new folder <code>phase-0b-api-lab</code> inside a Python virtual environment (<code>python3 -m venv .venv &amp;&amp; source .venv/bin/activate &amp;&amp; pip install fastapi httpx pytest uvicorn</code>), save these two files, and run <code>pytest -v</code>:</p>
 
- <div class="grid-2"><div class="code-wrap" style="margin:0;"><div class="code-header"><span>user_api.py (Tiny 35-Line FastAPI Service)</span><button class="copy-btn" data-onclick="copyCode" data-onclick-args='["__THIS__"]'>Copy</button></div>
+ <div class="grid-2"><div class="code-wrap ls-m0"><div class="code-header"><span>user_api.py (Tiny 35-Line FastAPI Service)</span><button class="copy-btn" data-onclick="copyCode" data-onclick-args='["__THIS__"]'>Copy</button></div>
  <pre class="code-body">from fastapi import FastAPI, Header, HTTPException
 
 app = FastAPI(title="Lab 0B User Lookup API")
@@ -218,7 +221,7 @@ def get_user(raw_id: str, x_api_key: str | None = Header(default=None)):
  return user</pre>
  </div>
 
- <div class="code-wrap" style="margin:0;"><div class="code-header"><span>test_user_api.py (4 Positive + Negative Pytest Cases)</span><button class="copy-btn" data-onclick="copyCode" data-onclick-args='["__THIS__"]'>Copy</button></div>
+ <div class="code-wrap ls-m0"><div class="code-header"><span>test_user_api.py (4 Positive + Negative Pytest Cases)</span><button class="copy-btn" data-onclick="copyCode" data-onclick-args='["__THIS__"]'>Copy</button></div>
  <pre class="code-body">from fastapi.testclient import TestClient
 from user_api import app
 
@@ -244,15 +247,15 @@ def test_unauthorized_request_returns_401():
  </div>
  </div>
 
- <div class="tip-box" style="margin-top:14px;"><strong>Break-It Exercise:</strong> Comment out lines 13–14 in <code>user_api.py</code> (the <code>x_api_key</code> check) and re-run <code>pytest -v</code>. Watch <code>test_unauthorized_request_returns_401</code> instantly scream RED (<code>AssertionError: assert 200 == 401</code>)! You just built your very first automated security regression gate.
+ <div class="tip-box ls-mt-14"><strong>Break-It Exercise:</strong> Comment out lines 13–14 in <code>user_api.py</code> (the <code>x_api_key</code> check) and re-run <code>pytest -v</code>. Watch <code>test_unauthorized_request_returns_401</code> instantly scream RED (<code>AssertionError: assert 200 == 401</code>)! You just built your very first automated security regression gate.
  </div>
  </div>
  </section>
 
  <!-- MASTERY CHECKLIST -->
  <section class="section-block">
- <div class="checklist-card"><div class="section-title" style="margin-bottom:6px;">Phase 0B Mastery Checklist</div>
- <p class="section-sub" style="margin-bottom:12px;">Complete all 4 items to lock in Phase 0B!</p>
+ <div class="checklist-card"><div class="section-title ls-mb-6">Phase 0B Mastery Checklist</div>
+ <p class="section-sub ls-mb-12">Complete all 4 items to lock in Phase 0B!</p>
 
  <label class="check-row">
  <input type="checkbox" class="mastery-cb" data-check-id="p0b_1" />
@@ -278,8 +281,11 @@ def test_unauthorized_request_returns_401():
  </div>
 </div>
 
-<script src="./assets/cloud-sync.js?v=1"></script>
-<script src="./assets/academy.js?v=8"></script>
+<script src="./assets/cloud-sync.js?v=5"></script>
+<script src="./assets/flow-data.js?v=1"></script>
+<script src="./assets/flow-workbench.js?v=2"></script>
+<script src="./assets/academy.js?v=14"></script>
+<script src="./assets/portal-ux.js?v=2"></script>
 
   <script src="assets/lessons/delegate.js?v=2" defer></script>
   <script src="assets/lessons/phase-0b-coding-testing.js?v=2" defer></script>

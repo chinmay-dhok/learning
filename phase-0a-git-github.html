@@ -1,11 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
  <meta charset="UTF-8" />
- <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0b0d" />
  <title>Phase 0A: Git &amp; GitHub Basics — Cybersecurity Skills</title>
  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <link rel="stylesheet" href="./assets/styles.css?v=13" />
+  <link rel="stylesheet" href="./assets/styles.css?v=16" />
+  <link rel="stylesheet" href="./assets/flow-workbench.css?v=2" />
+  <link rel="stylesheet" href="./assets/portal-ux.css?v=4" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600&family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=Google+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0..1,0&display=swap">
@@ -32,20 +35,20 @@
 
  <!-- DETAILED TIME BREAKDOWN -->
  <section class="time-budget-card">
- <div class="time-budget-head"><strong class="outfit" style="font-size:16.5px;">Week 1 Study Plan (6.0 Hours Total)</strong>
+ <div class="time-budget-head"><strong class="outfit ls-tb-title">Week 1 Study Plan (6.0 Hours Total)</strong>
  <span class="badge badge-cyan">Recommended Split: 3 Focused Sessions</span>
  </div>
- <div class="time-seg-bar"><div class="time-seg" style="width:35%;background:linear-gradient(90deg,#2563eb,#38bdf8);">Session 1 · Watch &amp; Map (2h 05m)</div>
- <div class="time-seg" style="width:42%;background:linear-gradient(90deg,#059669,#34d399);">Session 2 · Git &amp; CI Sandbox Lab (2h 30m)</div>
- <div class="time-seg" style="width:23%;background:linear-gradient(90deg,#7c3aed,#c084fc);">Session 3 · Diff &amp; Quiz (1h 25m)</div>
+ <div class="time-seg-bar"><div class="time-seg ls-w-35 ls-seg-blue">Session 1 · Watch &amp; Map (2h 05m)</div>
+ <div class="time-seg ls-w-42 ls-seg-green">Session 2 · Git &amp; CI Sandbox Lab (2h 30m)</div>
+ <div class="time-seg ls-w-23 ls-seg-purple">Session 3 · Diff &amp; Quiz (1h 25m)</div>
  </div>
- <div class="time-grid"><div class="time-slot"><strong style="color:var(--brand)">Session 1 · Watch &amp; Visualize (2h 05m)</strong>
+ <div class="time-grid"><div class="time-slot"><strong class="ls-text-brand">Session 1 · Watch &amp; Visualize (2h 05m)</strong>
  <span>• Fireship Git in 100s (<code>3m</code>)<br/>• freeCodeCamp Git &amp; GitHub Crash Course (<code>65m</code>)<br/>• TechWorld with Nana GitHub Actions (<code>32m</code>)<br/>• Play LearnGitBranching visual game (<code>25m</code>)</span>
  </div>
- <div class="time-slot"><strong style="color:var(--emerald)">Session 2 · Antigravity Lab 0A (2h 30m)</strong>
+ <div class="time-slot"><strong class="ls-text-emerald">Session 2 · Antigravity Lab 0A (2h 30m)</strong>
  <span>• GitHub Skills interactive repo (<code>45m</code>)<br/>• Local repo init, <code>feat/config</code> branch, intentional <code>.env</code> secret staging trap, <code>.gitignore</code> fix &amp; <code>ci.yml</code> workflow (<code>1h 45m</code>)</span>
  </div>
- <div class="time-slot"><strong style="color:var(--purple)">Session 3 · Audit &amp; Recall (1h 25m)</strong>
+ <div class="time-slot"><strong class="ls-text-purple">Session 3 · Audit &amp; Recall (1h 25m)</strong>
  <span>• Practice reading <code>git diff</code> &amp; <code>git log -p</code> (<code>35m</code>)<br/>• Run Antigravity <code>/grill-me</code> on Git secret history &amp; branch protection (<code>50m</code>)</span>
  </div>
  </div>
@@ -177,7 +180,7 @@
  <section class="section-block">
  <div class="section-title">5. Antigravity Hands-On Lab 0A (Step-by-Step · ~90 mins)</div>
  <div class="card"><h3>Build Your First Secret-Safe Repo &amp; CI Security Gate</h3>
- <p style="margin-bottom:12px;">Open a terminal inside your Antigravity scratch folder and run through these exact commands:</p>
+ <p class="ls-mb-12">Open a terminal inside your Antigravity scratch folder and run through these exact commands:</p>
 
  <div class="code-wrap"><div class="code-header"><span>1. Initialize Repo, Create Feature Branch &amp; Test Secret Hygiene</span><button class="copy-btn" data-onclick="copyCode" data-onclick-args='["__THIS__"]'>Copy</button></div>
  <pre class="code-body">mkdir phase-0a-git-lab &amp;&amp; cd phase-0a-git-lab
@@ -202,7 +205,7 @@ git status # Verify .env no longer appears as untracked or staged!
 git diff --staged</pre>
  </div>
 
- <div class="code-wrap" style="margin-top:14px;"><div class="code-header"><span>2. Create .github/workflows/ci.yml (Automated PR Secret &amp; Syntax Check)</span><button class="copy-btn" data-onclick="copyCode" data-onclick-args='["__THIS__"]'>Copy</button></div>
+ <div class="code-wrap ls-mt-14"><div class="code-header"><span>2. Create .github/workflows/ci.yml (Automated PR Secret &amp; Syntax Check)</span><button class="copy-btn" data-onclick="copyCode" data-onclick-args='["__THIS__"]'>Copy</button></div>
  <pre class="code-body">name: PR Hygiene &amp; Smoke Check
 
 on:
@@ -238,8 +241,8 @@ jobs:
 
  <!-- MASTERY CHECKLIST -->
  <section class="section-block">
- <div class="checklist-card"><div class="section-title" style="margin-bottom:6px;">Phase 0A Mastery Checklist</div>
- <p class="section-sub" style="margin-bottom:12px;">Tick every box once you can perform it without guessing—completing all 4 marks Phase 0A Done!</p>
+ <div class="checklist-card"><div class="section-title ls-mb-6">Phase 0A Mastery Checklist</div>
+ <p class="section-sub ls-mb-12">Tick every box once you can perform it without guessing—completing all 4 marks Phase 0A Done!</p>
 
  <label class="check-row">
  <input type="checkbox" class="mastery-cb" data-check-id="p0a_1" />
@@ -265,8 +268,11 @@ jobs:
  </div>
 </div>
 
-<script src="./assets/cloud-sync.js?v=1"></script>
-<script src="./assets/academy.js?v=8"></script>
+<script src="./assets/cloud-sync.js?v=5"></script>
+<script src="./assets/flow-data.js?v=1"></script>
+<script src="./assets/flow-workbench.js?v=2"></script>
+<script src="./assets/academy.js?v=14"></script>
+<script src="./assets/portal-ux.js?v=2"></script>
 
   <script src="assets/lessons/delegate.js?v=2" defer></script>
   <script src="assets/lessons/phase-0a-git-github.js?v=2" defer></script>

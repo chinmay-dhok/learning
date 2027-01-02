@@ -58,6 +58,7 @@
         claimed: parseJson("cyberskills_claimed_v3", []),
         days: parseJson("cyberskills_days_v3", []),
         perks: parseJson("cyberskills_perks_v1", []),
+        flowSteps: parseJson("cyberskills_flow_steps_v1", {}),
         mins: parseInt(localStorage.getItem("cyberskills_mins_v3") || "0", 10) || 0,
       },
       dataskills: {
@@ -93,6 +94,10 @@
     for (const [pg, obj] of Object.entries(cCs.checks || {})) {
       checks[pg] = { ...(checks[pg] || {}), ...(obj || {}) };
     }
+    const flowSteps = { ...(lCs.flowSteps || {}) };
+    for (const [fk, arr] of Object.entries(cCs.flowSteps || {})) {
+      flowSteps[fk] = unionArr(flowSteps[fk], arr);
+    }
     try {
       localStorage.setItem("cyberskills_done_v3", JSON.stringify(done));
       localStorage.setItem("cyberskills_claimed_v3", JSON.stringify(claimed));
@@ -100,6 +105,7 @@
       localStorage.setItem("cyberskills_perks_v1", JSON.stringify(perks));
       localStorage.setItem("cyberskills_mins_v3", String(mins));
       localStorage.setItem("cyberskills_checks_v3", JSON.stringify(checks));
+      localStorage.setItem("cyberskills_flow_steps_v1", JSON.stringify(flowSteps));
     } catch {}
 
     // DataSkills

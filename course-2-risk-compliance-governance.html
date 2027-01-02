@@ -1,11 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0b0d" />
   <title>Course 2: Cloud Risk Management, Hierarchy &amp; SAIF — CyberSkills</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <link rel="stylesheet" href="./assets/styles.css?v=13" />
+  <link rel="stylesheet" href="./assets/styles.css?v=16" />
+  <link rel="stylesheet" href="./assets/flow-workbench.css?v=2" />
+  <link rel="stylesheet" href="./assets/portal-ux.css?v=4" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600&family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=Google+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0..1,0&display=swap">
@@ -36,25 +39,25 @@
       <div class="section-title">1. Cloud Resource Hierarchy, Policy Inheritance &amp; Guardrails</div>
       <p class="section-sub">Cloud governance scales across thousands of servers by organizing entities like a file system so security policies cascade automatically from top to bottom:</p>
 
-      <div class="grid-4" style="margin-bottom:16px;">
+      <div class="grid-4 ls-mb-16">
         <div class="card">
           <span class="badge badge-purple">Level 1 · Root</span>
-          <h3 style="margin-top:8px;">Organization Node</h3>
+          <h3 class="ls-mt-8">Organization Node</h3>
           <p>Represents the entire company (<code>acme.com</code>). Org Policy Admins attach non-negotiable guardrails here (e.g., disable public IPs globally).</p>
         </div>
         <div class="card">
           <span class="badge badge-cyan">Level 2 · Grouping</span>
-          <h3 style="margin-top:8px;">Folders</h3>
+          <h3 class="ls-mt-8">Folders</h3>
           <p>Group departments or environments (<code>Prod</code>, <code>Staging</code>, <code>Sandbox</code>, <code>Finance</code>, <code>EU-Regulated</code>) with tailored compliance rules.</p>
         </div>
         <div class="card">
           <span class="badge badge-emerald">Level 3 · Trust Boundary</span>
-          <h3 style="margin-top:8px;">Projects / Accounts</h3>
+          <h3 class="ls-mt-8">Projects / Accounts</h3>
           <p>Isolates billing, quotas, VPCs, and service accounts per application (<code>payments-prod</code> vs <code>marketing-dev</code>).</p>
         </div>
         <div class="card">
           <span class="badge badge-amber">Level 4 · Leaf Assets</span>
-          <h3 style="margin-top:8px;">Resources</h3>
+          <h3 class="ls-mt-8">Resources</h3>
           <p>Individual VMs, Cloud Storage buckets, Cloud SQL databases, KMS keys, and Kubernetes clusters—inherit all parent rules!</p>
         </div>
       </div>
@@ -124,7 +127,7 @@
     <!-- VIDEOS & DOCS -->
     <section class="section-block">
       <div class="section-title">5. Curated Video Lessons &amp; Governance Repositories</div>
-      <div class="video-grid" style="margin-bottom:18px;">
+      <div class="video-grid ls-mb-18">
         <div class="video-card">
           <div class="video-stage">
             <div class="video-poster" data-onclick="playYouTube" data-onclick-args='["V4wmb5KVmKM", "__THIS__"]'>
@@ -175,8 +178,8 @@
     <!-- CHECKLIST -->
     <section class="section-block">
       <div class="checklist-card">
-        <div class="section-title" style="margin-bottom:6px;">Course 2 Verification Checkpoints (+250 XP)</div>
-        <p class="section-sub" style="margin-bottom:12px;">Confirm mastery of cloud governance, hierarchy inheritance, and compliance triage:</p>
+        <div class="section-title ls-mb-6">Course 2 Verification Checkpoints (+250 XP)</div>
+        <p class="section-sub ls-mb-12">Confirm mastery of cloud governance, hierarchy inheritance, and compliance triage:</p>
 
         <label class="check-row"><input type="checkbox" class="mastery-cb" data-check-id="c2_1" /><span class="check-text">Explain how IAM additive inheritance differs from restrictive Organization Policy Constraints across Org → Folder → Project → Resource.</span></label>
         <label class="check-row"><input type="checkbox" class="mastery-cb" data-check-id="c2_2" /><span class="check-text">Distinguish mandatory regulations (GDPR/HIPAA) from industry standards (PCI-DSS/ISO 27001) and voluntary frameworks (NIST CSF 2.0).</span></label>
@@ -190,8 +193,11 @@
   </main>
 </div>
 
-<script src="./assets/cloud-sync.js?v=1"></script>
-<script src="./assets/academy.js?v=8"></script>
+<script src="./assets/cloud-sync.js?v=5"></script>
+<script src="./assets/flow-data.js?v=1"></script>
+<script src="./assets/flow-workbench.js?v=2"></script>
+<script src="./assets/academy.js?v=14"></script>
+<script src="./assets/portal-ux.js?v=2"></script>
 
   <script src="assets/lessons/delegate.js?v=2" defer></script>
   <script src="assets/lessons/course-2-risk-compliance-governance.js?v=2" defer></script>
